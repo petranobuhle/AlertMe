@@ -1,0 +1,5 @@
+method,first_fires_total,first_fires_caught_by_alerts,watch_list_size,watch_list_fires_caught,watch_list_false_alarms,watch_list_correct_%,ranking_score_AP_quiet
+Same as past years,7824,1452,5000,1372,3628,27.44,0.15426369262353773
+Same as last week,7824,0,5000,133,4867,2.66,0.026909253495210745
+RF old features,7824,366,5000,1625,3375,32.5,0.22653683657132062
+RF + compared with normal,7824,362,5000,1634,3366,32.68,0.22536826461483628

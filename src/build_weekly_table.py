@@ -7,7 +7,7 @@ Usage (from the project folder):
     .venv\\Scripts\\python.exe src\\build_weekly_table.py
 
 Needs: data/processed/fires_clean.csv (src/clean_fires.py)
-       data/raw/weather/ (src/download_weather.py)
+       data/raw/weather/ and data/raw/weather/baseline/ (src/download_weather.py)
 Makes: data/processed/weekly_table.parquet
 """
 
@@ -19,6 +19,7 @@ import pandas as pd
 from features import FEATURE_COLUMNS, TARGET_DAYS, WEATHER_VARIABLES, make_weekly_rows
 from grid import WEATHER_GRID_FILE, load_grid, square_index
 from clean_fires import OUT_FILE as FIRES_FILE, PROJECT_DIR
+from normals import load_normals, normals_for_days
 
 FIRST_DAY, LAST_DAY = "2015-01-01", "2025-12-31"  # the period covered by both fires and weather
 OUT_FILE = PROJECT_DIR / "data" / "processed" / "weekly_table.parquet"
@@ -101,11 +102,13 @@ def main() -> None:
 
     fire_counts = load_fire_counts(grid, days)
     weather, weather_cell_ids = load_weather(days)
+    weather_normal = normals_for_days(load_normals(weather_cell_ids), weather_cell_ids, days)
+    print("Normal weather (1991-2014 average for each day of the year) loaded")
 
     # Every Monday whose full target week (Mon-Sun) is inside the data
     issue_dates = pd.date_range(days[1], days[-1] - pd.Timedelta(days=TARGET_DAYS - 1), freq="W-MON")
     print(f"Building rows for {len(issue_dates)} Mondays...")
-    table = make_weekly_rows(days, fire_counts, grid, weather, weather_cell_ids, issue_dates)
+    table = make_weekly_rows(days, fire_counts, grid, weather, weather_normal, weather_cell_ids, issue_dates)
     table["split"] = pd.Categorical(table["week_start"].dt.year.map(split_for_year), categories=list(SPLITS))
 
     check_and_report(table, fire_counts, days, issue_dates, len(grid))

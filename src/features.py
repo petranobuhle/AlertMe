@@ -31,7 +31,10 @@ PAST_YEARS_PAD = 7  # past-year window = target week +/- 7 days
 
 WEATHER_VARIABLES = ["T2M_MAX", "RH2M", "WS2M_MAX", "PRECTOTCORR", "GWETTOP", "GWETROOT"]
 
-FEATURE_COLUMNS = [
+# Variables that also get a "normal" (long-term average) to compare with; see src/normals.py
+NORMAL_VARIABLES = ["T2M_MAX", "RH2M", "PRECTOTCORR", "GWETTOP", "GWETROOT"]
+
+BASE_FEATURES = [
     # recent fire activity in this square
     "fires_7d", "fires_28d", "fires_90d", "days_since_fire",
     # fires in the surrounding area (centre square included), last 7 days
@@ -45,6 +48,13 @@ FEATURE_COLUMNS = [
     # calendar and place
     "week_of_year", "month", "lat", "lon",
 ]
+# "Compared with normal": actual minus this square's usual value for the same days of the year.
+# Positive = hotter / more humid / wetter / more rain than usual.
+NORMAL_FEATURES = [
+    "tmax_vs_normal_7d", "rh_vs_normal_7d", "soil_top_vs_normal_7d", "soil_root_vs_normal",
+    "rain_30d_vs_normal", "rain_90d_vs_normal", "rain_365d_vs_normal",
+]
+FEATURE_COLUMNS = BASE_FEATURES + NORMAL_FEATURES
 TARGET_COLUMNS = ["fires_next_7d", "fire_next_7d"]
 
 
@@ -88,7 +98,7 @@ def _box_sum(values: np.ndarray, rows: np.ndarray, cols: np.ndarray, half: int) 
     return integral[r1, c1] - integral[r0, c1] - integral[r1, c0] + integral[r0, c0]
 
 
-def _check_inputs(days, fire_counts, grid, weather, weather_cell_ids, issue_dates):
+def _check_inputs(days, fire_counts, grid, weather, weather_normal, weather_cell_ids, issue_dates):
     if not (pd.Series(days).diff().dropna() == pd.Timedelta(days=1)).all():
         raise ValueError("`days` must be consecutive daily dates with no gaps")
     if fire_counts.shape != (len(grid), len(days)):
@@ -101,6 +111,11 @@ def _check_inputs(days, fire_counts, grid, weather, weather_cell_ids, issue_date
             raise ValueError(f"weather {name} must be shaped [weather squares, days]")
         if np.isnan(weather[name]).any():
             raise ValueError(f"weather {name} has missing values; fix the data before forecasting")
+    for name in NORMAL_VARIABLES:
+        if weather_normal[name].shape != (len(weather_cell_ids), len(days)):
+            raise ValueError(f"weather_normal {name} must be shaped [weather squares, days]")
+        if np.isnan(weather_normal[name]).any():
+            raise ValueError(f"weather_normal {name} has missing values")
     if (issue_dates.day_of_week != 0).any():
         raise ValueError("issue dates must be Mondays")
     if issue_dates.min() <= days[0] or issue_dates.max() > days[-1] + pd.Timedelta(days=1):
@@ -112,6 +127,7 @@ def make_weekly_rows(
     fire_counts: np.ndarray,
     grid: pd.DataFrame,
     weather: dict[str, np.ndarray],
+    weather_normal: dict[str, np.ndarray],
     weather_cell_ids: list[str],
     issue_dates: pd.DatetimeIndex,
 ) -> pd.DataFrame:
@@ -121,6 +137,8 @@ def make_weekly_rows(
     fire_counts      : [square, day] number of clean fire detections
     grid             : one row per square (same order as fire_counts), from grid.load_grid()
     weather          : {variable: [weather square, day]} for WEATHER_VARIABLES
+    weather_normal   : {variable: [weather square, day]} normal value for each day, for NORMAL_VARIABLES
+                       (from normals.normals_for_days; must come from years before the data)
     weather_cell_ids : weather square id for each row of the weather arrays
     issue_dates      : the Mondays to build rows for
 
@@ -128,7 +146,7 @@ def make_weekly_rows(
     """
     days = pd.DatetimeIndex(days)
     issue_dates = pd.DatetimeIndex(issue_dates)
-    _check_inputs(days, fire_counts, grid, weather, weather_cell_ids, issue_dates)
+    _check_inputs(days, fire_counts, grid, weather, weather_normal, weather_cell_ids, issue_dates)
 
     n_days = len(days)
     rows = (grid["row"] - grid["row"].min()).to_numpy()
@@ -144,6 +162,7 @@ def make_weekly_rows(
     tmax_c = _cumsum0(weather["T2M_MAX"])
     rh_c = _cumsum0(weather["RH2M"])
     soil_top_c = _cumsum0(weather["GWETTOP"])
+    normal_c = {name: _cumsum0(weather_normal[name]) for name in ["T2M_MAX", "RH2M", "PRECTOTCORR", "GWETTOP"]}
 
     weekly_tables = []
     for issue_date in issue_dates:
@@ -189,6 +208,19 @@ def make_weekly_rows(
             "rain_365d": _window(rain_c, w_end - 365, w_end),
             "days_since_rain": _days_since(rain_last, w_end - 1, t),
         }
+
+        # compared with normal: actual minus the normal for exactly the same days
+        def normal_mean_7d(name):
+            return _window(normal_c[name], w_end - 7, w_end) / 7
+
+        w["tmax_vs_normal_7d"] = w["tmax_mean_7d"] - normal_mean_7d("T2M_MAX")
+        w["rh_vs_normal_7d"] = w["rh_mean_7d"] - normal_mean_7d("RH2M")
+        w["soil_top_vs_normal_7d"] = w["soil_top_mean_7d"] - normal_mean_7d("GWETTOP")
+        w["soil_root_vs_normal"] = w["soil_root_last"] - (
+            weather_normal["GWETROOT"][:, w_end - 1] if w_end >= 1 else np.nan
+        )
+        for k in (30, 90, 365):
+            w[f"rain_{k}d_vs_normal"] = w[f"rain_{k}d"] - _window(normal_c["PRECTOTCORR"], w_end - k, w_end)
         for name, values in w.items():
             f[name] = values[to_weather]
 

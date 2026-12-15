@@ -33,6 +33,14 @@ def make_world(size=5):
         "GWETTOP": np.full((1, len(DAYS)), 0.3),
         "GWETROOT": np.full((1, len(DAYS)), 0.4),
     }
+    # the "normal" weather each day (kept inside `weather` for convenience; build() passes it separately)
+    weather["normal"] = {
+        "T2M_MAX": np.full((1, len(DAYS)), 25.0),
+        "RH2M": np.full((1, len(DAYS)), 50.0),
+        "PRECTOTCORR": np.full((1, len(DAYS)), 1.0),
+        "GWETTOP": np.full((1, len(DAYS)), 0.5),
+        "GWETROOT": np.full((1, len(DAYS)), 0.6),
+    }
     return grid, fires, weather
 
 
@@ -45,7 +53,7 @@ def add_fire(grid, fires, cell_id, date, count=1):
 
 
 def build(grid, fires, weather, issue_dates=(MONDAY,)):
-    table = make_weekly_rows(DAYS, fires, grid, weather, ["W"], pd.DatetimeIndex(issue_dates))
+    table = make_weekly_rows(DAYS, fires, grid, weather, weather["normal"], ["W"], pd.DatetimeIndex(issue_dates))
     return table.set_index(["week_start", "cell_id"])
 
 
@@ -118,6 +126,35 @@ def test_rain_is_capped():
     grid, fires, weather = make_world()
     weather["PRECTOTCORR"][0, day(MONDAY - pd.Timedelta(days=4))] = 600.0
     assert row(build(grid, fires, weather))["rain_7d"] == RAIN_CAP_MM
+
+
+# --- compared with normal -------------------------------------------------------------------
+
+
+def test_compared_with_normal_is_actual_minus_normal():
+    grid, fires, weather = make_world()
+    r = row(build(grid, fires, weather))
+    assert r["tmax_vs_normal_7d"] == pytest.approx(30 - 25)  # 5 C hotter than usual
+    assert r["rh_vs_normal_7d"] == pytest.approx(40 - 50)  # 10 points drier air than usual
+    assert r["soil_top_vs_normal_7d"] == pytest.approx(0.3 - 0.5)
+    assert r["soil_root_vs_normal"] == pytest.approx(0.4 - 0.6)
+    assert r["rain_30d_vs_normal"] == pytest.approx(0 - 30)  # no rain, normal is 1 mm/day
+    assert r["rain_365d_vs_normal"] == pytest.approx(0 - 365)
+
+
+def test_compared_with_normal_ignores_weekend():
+    grid, fires, weather = make_world()
+    for d in (MONDAY - pd.Timedelta(days=2), MONDAY - pd.Timedelta(days=1)):  # Saturday, Sunday
+        weather["T2M_MAX"][0, day(d)] = 99.0
+        weather["normal"]["T2M_MAX"][0, day(d)] = -99.0
+    assert row(build(grid, fires, weather))["tmax_vs_normal_7d"] == pytest.approx(5.0)
+
+
+def test_rejects_missing_normal():
+    grid, fires, weather = make_world()
+    weather["normal"]["GWETTOP"][0, 10] = np.nan
+    with pytest.raises(ValueError, match="missing"):
+        build(grid, fires, weather)
 
 
 # --- past years -----------------------------------------------------------------------------

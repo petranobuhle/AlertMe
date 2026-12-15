@@ -1,8 +1,13 @@
-"""Download daily weather for Zimbabwe (2015-2025) from NASA POWER.
+"""Download daily weather for Zimbabwe from NASA POWER.
 
 NASA POWER is free and needs no key. Its weather comes on the MERRA-2 grid:
 squares of 0.5 deg latitude x 0.625 deg longitude (about 55 x 65 km). We
-download one file per grid square that touches Zimbabwe.
+download one file per grid square that touches Zimbabwe, for two periods:
+
+- recent   2015-2025: the weather the model uses
+- baseline 1991-2014: used only to work out each square's NORMAL weather for
+  each time of year. It ends before all our fire data starts, so comparing a
+  week with "normal" never uses information from the future.
 
 Usage (from the project folder):
     .venv\\Scripts\\python.exe src\\download_weather.py
@@ -19,7 +24,10 @@ import requests
 
 from clean_fires import PROJECT_DIR, download_border, inside_zimbabwe
 
-START, END = "20150101", "20251231"
+PERIODS = {  # name: (start, end, folder)
+    "recent": ("20150101", "20251231", PROJECT_DIR / "data" / "raw" / "weather"),
+    "baseline": ("19910101", "20141231", PROJECT_DIR / "data" / "raw" / "weather" / "baseline"),
+}
 
 # Daily weather variables (names as NASA POWER calls them)
 PARAMETERS = {
@@ -35,7 +43,8 @@ PARAMETERS = {
 LAT_STEP, LON_STEP = 0.5, 0.625  # MERRA-2 grid spacing
 API_URL = "https://power.larc.nasa.gov/api/temporal/daily/point"
 
-WEATHER_DIR = PROJECT_DIR / "data" / "raw" / "weather"
+WEATHER_DIR = PERIODS["recent"][2]
+BASELINE_DIR = PERIODS["baseline"][2]
 GRID_FILE = WEATHER_DIR / "grid_cells.csv"
 
 PARALLEL_DOWNLOADS = 3  # be polite to NASA's free service
@@ -62,8 +71,8 @@ def make_grid() -> pd.DataFrame:
     return grid.reset_index(drop=True)
 
 
-def download_cell(cell_id: str, lat: float, lon: float) -> None:
-    out_path = WEATHER_DIR / f"power_{cell_id}.csv"
+def download_cell(cell_id: str, lat: float, lon: float, start: str, end: str, folder) -> None:
+    out_path = folder / f"power_{cell_id}.csv"
     if out_path.exists():
         return
 
@@ -72,8 +81,8 @@ def download_cell(cell_id: str, lat: float, lon: float) -> None:
         "community": "AG",
         "latitude": lat,
         "longitude": lon,
-        "start": START,
-        "end": END,
+        "start": start,
+        "end": end,
         "format": "JSON",
     }
     response = requests.get(API_URL, params=params, timeout=300)
@@ -91,18 +100,20 @@ def download_cell(cell_id: str, lat: float, lon: float) -> None:
 
 
 def main() -> None:
-    WEATHER_DIR.mkdir(parents=True, exist_ok=True)
     download_border()
+    for _, _, folder in PERIODS.values():
+        folder.mkdir(parents=True, exist_ok=True)
 
     grid = make_grid()
     grid.to_csv(GRID_FILE, index=False)
-    print(f"{len(grid)} grid squares touch Zimbabwe. Downloading {START}-{END}...")
+    jobs = [(row, period) for period in PERIODS.values() for row in grid.itertuples()]
+    print(f"{len(grid)} grid squares touch Zimbabwe. Downloading {len(PERIODS)} periods ({len(jobs)} files)...")
 
     failed = []
     with ThreadPoolExecutor(max_workers=PARALLEL_DOWNLOADS) as pool:
         futures = {
-            pool.submit(download_cell, row.cell_id, row.lat, row.lon): row.cell_id
-            for row in grid.itertuples()
+            pool.submit(download_cell, row.cell_id, row.lat, row.lon, *period): f"{row.cell_id} {period[0][:4]}-{period[1][:4]}"
+            for row, period in jobs
         }
         for done, future in enumerate(as_completed(futures), start=1):
             try:
@@ -110,10 +121,10 @@ def main() -> None:
             except Exception as error:
                 print(f"FAILED {futures[future]}: {error}")
                 failed.append(futures[future])
-            if done % 20 == 0 or done == len(grid):
-                print(f"  {done}/{len(grid)} grid squares processed")
+            if done % 40 == 0 or done == len(jobs):
+                print(f"  {done}/{len(jobs)} files processed")
 
-    print(f"\nDone: {len(grid) - len(failed)} of {len(grid)} grid squares downloaded.")
+    print(f"\nDone: {len(jobs) - len(failed)} of {len(jobs)} files downloaded.")
     if failed:
         print("Run the script again to retry the failed squares.")
 
