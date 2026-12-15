@@ -1,14 +1,18 @@
-"""Download NASA FIRMS fire detections for Zimbabwe for one year.
+"""Download NASA FIRMS fire detections for Zimbabwe for several years.
 
 Usage (from the project folder):
     .venv\\Scripts\\python.exe src\\download_fires.py
+
+Files that are already downloaded are skipped, so if anything fails you can
+simply run the script again and it continues where it stopped.
 """
 
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
 import requests
 
-YEAR = 2023
+YEARS = range(2015, 2026)  # 2015 up to and including 2025
 COUNTRY = "Zimbabwe"
 
 SOURCES = ["modis", "viirs-snpp"]
@@ -17,10 +21,12 @@ BASE_URL = "https://firms.modaps.eosdis.nasa.gov/data/country"
 
 RAW_DIR = Path(__file__).resolve().parent.parent / "data" / "raw"
 
+PARALLEL_DOWNLOADS = 4  # NASA's server is slow per file, so fetch a few at once
 
-def download(source: str) -> Path:
-    url = f"{BASE_URL}/{source}/{YEAR}/{source}_{YEAR}_{COUNTRY}.csv"
-    out_path = RAW_DIR / f"firms_{source}_{YEAR}_{COUNTRY.lower()}.csv"
+
+def download(source: str, year: int) -> Path:
+    url = f"{BASE_URL}/{source}/{year}/{source}_{year}_{COUNTRY}.csv"
+    out_path = RAW_DIR / f"firms_{source}_{year}_{COUNTRY.lower()}.csv"
 
     if out_path.exists():
         print(f"Already have {out_path.name}, skipping.")
@@ -43,8 +49,22 @@ def download(source: str) -> Path:
 
 def main() -> None:
     RAW_DIR.mkdir(parents=True, exist_ok=True)
-    for source in SOURCES:
-        download(source)
+    jobs = [(source, year) for year in YEARS for source in SOURCES]
+    failed = []
+
+    with ThreadPoolExecutor(max_workers=PARALLEL_DOWNLOADS) as pool:
+        futures = {pool.submit(download, source, year): (source, year) for source, year in jobs}
+        for future in as_completed(futures):
+            source, year = futures[future]
+            try:
+                future.result()
+            except Exception as error:
+                print(f"FAILED {source} {year}: {error}")
+                failed.append((source, year))
+
+    print(f"\nDone: {len(jobs) - len(failed)} of {len(jobs)} files downloaded.")
+    if failed:
+        print("Run the script again to retry:", ", ".join(f"{s} {y}" for s, y in sorted(failed)))
 
 
 if __name__ == "__main__":
