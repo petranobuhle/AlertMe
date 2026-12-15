@@ -1,7 +1,8 @@
-"""Clean the raw VIIRS fire detections for Zimbabwe (2023).
+"""Clean the raw VIIRS fire detections for Zimbabwe (2015-2025).
 
-Steps: keep vegetation fires, drop low-confidence detections, keep points
-inside Zimbabwe's border, add Zimbabwe local time, save to data/processed.
+Steps: combine all yearly files, keep vegetation fires, drop low-confidence
+detections, keep points inside Zimbabwe's border, add Zimbabwe local time,
+save to data/processed.
 
 Usage (from the project folder):
     .venv\\Scripts\\python.exe src\\clean_fires.py
@@ -18,8 +19,9 @@ import requests
 from matplotlib.path import Path as Polygon
 
 PROJECT_DIR = Path(__file__).resolve().parent.parent
-RAW_FILE = PROJECT_DIR / "data" / "raw" / "firms_viirs-snpp_2023_zimbabwe.csv"
-BORDER_FILE = PROJECT_DIR / "data" / "raw" / "zimbabwe_border.geojson"
+RAW_DIR = PROJECT_DIR / "data" / "raw"
+YEARS = range(2015, 2026)  # 2015 up to and including 2025
+BORDER_FILE = RAW_DIR / "zimbabwe_border.geojson"
 OUT_FILE = PROJECT_DIR / "data" / "processed" / "fires_clean.csv"
 
 BORDER_API = "https://www.geoboundaries.org/api/current/gbOpen/ZWE/ADM0/"
@@ -55,12 +57,13 @@ def inside_zimbabwe(lons: np.ndarray, lats: np.ndarray) -> np.ndarray:
 
 
 def report(step: str, before: int, after: int) -> None:
-    print(f"{step:<32} removed {before - after:>7,}   remaining {after:>7,}")
+    print(f"{step:<32} removed {before - after:>9,}   remaining {after:>9,}")
 
 
 def main() -> None:
-    fires = pd.read_csv(RAW_FILE)
-    print(f"{'Loaded raw file':<32} {'':>15}   rows      {len(fires):>7,}")
+    yearly_files = [RAW_DIR / f"firms_viirs-snpp_{year}_zimbabwe.csv" for year in YEARS]
+    fires = pd.concat([pd.read_csv(file) for file in yearly_files], ignore_index=True)
+    print(f"Loaded {len(yearly_files)} yearly files: {len(fires):,} rows\n")
 
     before = len(fires)
     fires = fires[fires["type"] == 0]
@@ -83,6 +86,9 @@ def main() -> None:
     OUT_FILE.parent.mkdir(parents=True, exist_ok=True)
     fires.to_csv(OUT_FILE, index=False)
     print(f"\nSaved {len(fires):,} clean fires to {OUT_FILE.relative_to(PROJECT_DIR)}")
+
+    print("\nClean fires per year (Zimbabwe local date):")
+    print(fires["datetime_local"].dt.year.value_counts().sort_index().to_string())
 
 
 if __name__ == "__main__":
