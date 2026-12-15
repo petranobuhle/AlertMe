@@ -1,4 +1,8 @@
-"""Train a Random Forest fire-risk model and compare it with two simple baselines.
+"""Train Random Forest fire-risk models and compare them with two simple baselines.
+
+Two forests with identical settings are compared:
+    old features                 : fire history + raw weather
+    + compared with normal       : the same, plus "this week vs this square's usual weather"
 
 Data use (fixed in src/build_weekly_table.py):
     train    2016-2021 : the model learns from these years
@@ -8,7 +12,8 @@ Data use (fixed in src/build_weekly_table.py):
 Usage (from the project folder):
     .venv\\Scripts\\python.exe src\\train_model.py
 
-Makes: models/random_forest.joblib, reports/validation_2022_2023.csv
+Makes: models/random_forest.joblib (the KEEP_MODEL forest, saved with its feature list),
+       reports/validation_2022_2023.csv, reports/validation_2022_2023_first_fires.csv
 """
 
 import time
@@ -21,12 +26,21 @@ from sklearn.metrics import average_precision_score
 
 from build_weekly_table import OUT_FILE as TABLE_FILE
 from clean_fires import PROJECT_DIR
-from features import FEATURE_COLUMNS
+from features import BASE_FEATURES, FEATURE_COLUMNS
 
 TARGET = "fire_next_7d"
 MODEL_FILE = PROJECT_DIR / "models" / "random_forest.joblib"
 REPORT_FILE = PROJECT_DIR / "reports" / "validation_2022_2023.csv"
+FIRST_FIRES_FILE = PROJECT_DIR / "reports" / "validation_2022_2023_first_fires.csv"
+QUIET_DAYS_COLUMN = "fires_28d"  # a "quiet" square had no fire in the last 28 days
+WATCH_LIST_SIZE = 5_000  # first-fire watch list: about 50 quiet squares per week over 2 years
 SEED = 42
+
+# The forests to compare: name -> feature columns
+FORESTS = {"RF old features": BASE_FEATURES, "RF + compared with normal": FEATURE_COLUMNS}
+# The forest that gets saved. "compared with normal" added nothing on 2022-2023, so we keep the
+# simpler one: fewer inputs means fewer things that can break when it runs every week.
+KEEP_MODEL = "RF old features"
 
 
 # ---------------------------------------------------------------------------------------------
@@ -58,7 +72,7 @@ def baseline_last_week(rows: pd.DataFrame) -> np.ndarray:
 # Step 3: the Random Forest = many decision trees, each trained on a random part of the data,
 # that vote. The share of trees voting "fire" is the model's fire probability.
 # ---------------------------------------------------------------------------------------------
-def train_random_forest(train: pd.DataFrame) -> RandomForestClassifier:
+def train_random_forest(train: pd.DataFrame, features: list[str]) -> RandomForestClassifier:
     model = RandomForestClassifier(
         n_estimators=300,  # number of trees
         min_samples_leaf=50,  # every final decision is based on at least 50 square-weeks (less overfitting)
@@ -67,7 +81,7 @@ def train_random_forest(train: pd.DataFrame) -> RandomForestClassifier:
         n_jobs=-1,  # use all CPU cores
         random_state=SEED,  # same result every run
     )
-    model.fit(train[FEATURE_COLUMNS], train[TARGET])
+    model.fit(train[features], train[TARGET])
     return model
 
 
@@ -103,6 +117,32 @@ def evaluate(name: str, scores: np.ndarray, alerts: np.ndarray, rows: pd.DataFra
     }
 
 
+# ---------------------------------------------------------------------------------------------
+# Step 5: first fires. A "first fire" = a fire in a square that had NO fire in the last 28 days.
+# These are the hardest to predict (nothing is burning there yet) and the most useful to warn about.
+# Two views:
+#   a) of the alerts above, how many land on first fires?
+#   b) a separate "first-fire watch list": each method picks its WATCH_LIST_SIZE riskiest quiet
+#      square-weeks; how many really had a fire?
+# ---------------------------------------------------------------------------------------------
+def evaluate_first_fires(name: str, scores: np.ndarray, alerts: np.ndarray, rows: pd.DataFrame) -> dict:
+    quiet = rows[QUIET_DAYS_COLUMN].to_numpy() == 0
+    had_fire = rows[TARGET].to_numpy() == 1
+    first_fire = quiet & had_fire
+    watch = np.zeros(len(rows), dtype=bool)
+    watch[np.flatnonzero(quiet)[top_n_alerts(scores[quiet], WATCH_LIST_SIZE)]] = True
+    return {
+        "method": name,
+        "first_fires_total": int(first_fire.sum()),
+        "first_fires_caught_by_alerts": int((alerts & first_fire).sum()),
+        "watch_list_size": int(watch.sum()),
+        "watch_list_fires_caught": int((watch & had_fire).sum()),
+        "watch_list_false_alarms": int((watch & ~had_fire).sum()),
+        "watch_list_correct_%": 100 * (watch & had_fire).sum() / watch.sum(),
+        "ranking_score_AP_quiet": average_precision_score(had_fire[quiet], scores[quiet]),
+    }
+
+
 def explain(result: dict) -> None:
     r = result
     print(f"\n{r['method']}")
@@ -127,11 +167,13 @@ def main() -> None:
         "Same as last week": baseline_last_week(validate),
     }
 
-    print("\nStep 3: training the Random Forest on 2016-2021...")
-    t0 = time.time()
-    model = train_random_forest(train)
-    print(f"  trained {model.n_estimators} trees in {time.time() - t0:.0f} s")
-    scores["Random Forest"] = model.predict_proba(validate[FEATURE_COLUMNS])[:, 1]
+    print("\nStep 3: training two Random Forests on 2016-2021 (same settings, different features)...")
+    models = {}
+    for name, features in FORESTS.items():
+        t0 = time.time()
+        models[name] = train_random_forest(train, features)
+        print(f"  {name}: {len(features)} features, {models[name].n_estimators} trees in {time.time() - t0:.0f} s")
+        scores[name] = models[name].predict_proba(validate[features])[:, 1]
 
     print("\nStep 4: comparing on 2022-2023 with the same number of alerts for every method")
     n_alerts = int(scores["Same as last week"].sum())
@@ -143,16 +185,26 @@ def main() -> None:
     print("\nSummary table:")
     print(report.round(3).to_string())
 
-    importance = pd.Series(model.feature_importances_, index=FEATURE_COLUMNS).sort_values(ascending=False)
-    print("\nWhat the Random Forest relied on most (share of total importance):")
+    print(f"\nStep 5: first fires (fire in a square with no fire in the last 28 days)")
+    first = [evaluate_first_fires(name, s, top_n_alerts(s, n_alerts), validate) for name, s in scores.items()]
+    first_report = pd.DataFrame(first).set_index("method")
+    r = first[0]
+    print(f"  2022-2023 had {r['first_fires_total']:,} first fires. Watch list = {WATCH_LIST_SIZE:,} quiet square-weeks per method.")
+    print(first_report.round(3).to_string())
+
+    kept_model, kept_features = models[KEEP_MODEL], FORESTS[KEEP_MODEL]
+    importance = pd.Series(kept_model.feature_importances_, index=kept_features).sort_values(ascending=False)
+    print(f"\nWhat the kept forest ({KEEP_MODEL}) relied on most (share of total importance):")
     print((100 * importance.head(10)).round(1).astype(str).add("%").to_string())
 
     REPORT_FILE.parent.mkdir(parents=True, exist_ok=True)
     report.to_csv(REPORT_FILE)
+    first_report.to_csv(FIRST_FIRES_FILE)
     MODEL_FILE.parent.mkdir(parents=True, exist_ok=True)
-    joblib.dump(model, MODEL_FILE, compress=3)
+    # Save the feature list WITH the model, so whatever loads it later feeds the right columns in the right order
+    joblib.dump({"name": KEEP_MODEL, "features": kept_features, "model": kept_model}, MODEL_FILE, compress=3)
     print(f"\nSaved {REPORT_FILE.relative_to(PROJECT_DIR)} and {MODEL_FILE.relative_to(PROJECT_DIR)} "
-          f"({MODEL_FILE.stat().st_size / 1e6:.0f} MB). Total time {time.time() - start:.0f} s.")
+          f"[{KEEP_MODEL}] ({MODEL_FILE.stat().st_size / 1e6:.0f} MB). Total time {time.time() - start:.0f} s.")
 
 
 if __name__ == "__main__":
