@@ -44,3 +44,6 @@ with ui.card("account"):
         for key in ["tester", "feedback_sent"]:
             st.session_state.pop(key, None)
         st.rerun()
+
+# Small link for the AlertMe team. The dashboard page asks for its own password.
+st.page_link("page_dashboard.py", label="Team login", icon=":material/lock:")

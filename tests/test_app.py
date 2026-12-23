@@ -271,9 +271,19 @@ PAGES = ["page_overview.py", "page_map.py", "page_alerts.py", "page_weather.py",
          "page_feedback.py", "page_more.py"]
 
 
+# Tests must never use the real .streamlit/secrets.toml (real database, real password).
+# AppTest only ignores that file when a test gives it its own secrets, so every test does.
+TEST_SECRETS = {"test_only": {"note": "no database, no dashboard password"}}
+
+
+def app(file: str) -> AppTest:
+    at = AppTest.from_file(str(APP / file), default_timeout=60)
+    at.secrets.update(TEST_SECRETS)
+    return at
+
+
 def public_app() -> AppTest:
-    at = AppTest.from_file(str(APP / "streamlit_app.py"), default_timeout=60)
-    return at.run()
+    return app("streamlit_app.py").run()
 
 
 def sign_in(at: AppTest, consent: bool = True) -> AppTest:
@@ -352,8 +362,18 @@ def test_sign_out_returns_to_sign_in():
     assert at.text_input[0].label == "Your name"
 
 
+def test_more_page_has_team_login_link_to_the_locked_dashboard():
+    at = sign_in(public_app())
+    at.switch_page("page_more.py").run()
+    links = [link for link in at.get("page_link") if link.proto.label == "Team login"]
+    assert len(links) == 1 and links[0].proto.page.endswith("dashboard")
+
+    at.switch_page("page_dashboard.py").run()  # following the link: still asks for the password
+    assert not at.exception and not at.metric
+
+
 def test_dashboard_needs_the_right_password():
-    at = AppTest.from_file(str(APP / "page_dashboard.py"), default_timeout=60)
+    at = app("page_dashboard.py")
     at.secrets["dashboard"] = {"password": "correct horse"}
     at.run()
     assert not at.metric  # nothing shown before the password
@@ -370,6 +390,6 @@ def test_dashboard_needs_the_right_password():
 
 
 def test_dashboard_without_password_configured_stays_closed():
-    at = AppTest.from_file(str(APP / "page_dashboard.py"), default_timeout=60).run()
+    at = app("page_dashboard.py").run()
     assert any("No dashboard password" in e.value for e in at.error)
     assert not at.text_input
