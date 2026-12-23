@@ -1,0 +1,9 @@
+rule,value,needed,passed,decision
+"R1 model / best simple guess catches, both years",1.1139715230104246,>= 1.05,True,GO
+"R2 model / best simple guess catches, 2024",1.143103236126492,> 1,True,GO
+"R2 model / best simple guess catches, 2025",1.0825471698113207,> 1,True,GO
+"R3 model / best simple guess catches, Jul-Oct",1.103254852756661,> 1,True,GO
+R4a high-risk alerts correct %,58.75472318054871,>= 55.0,True,GO
+R4b fire square-weeks caught %,60.769387616393665,>= 55.0,True,GO
+R5a watch list correct %,28.95128300483451,>= 25.0,True,GO
+R5b watch correct % minus same-as-past-years %,5.820007437709187,> 0,True,GO
