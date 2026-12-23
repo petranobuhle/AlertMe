@@ -1,5 +1,6 @@
 # AlertMe website look and behaviour (safe to commit: no secrets here)
 [theme]
+base = "light"          # same look on every phone, also in dark mode
 primaryColor = "#c81e1e"
 
 [client]

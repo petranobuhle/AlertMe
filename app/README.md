@@ -2,10 +2,24 @@
 
 A mobile-friendly Streamlit website for testing AlertMe with farmers, AGRITEX and EMA officers.
 
-**Public page** (`page_public.py`): test notice, sign-in (name, role, district, consent; no password),
-risk map (latest forecast + a September 2026 fire-season example), Shona alert, feedback.
-**Team dashboard** (`page_dashboard.py`): password-protected numbers, comments and CSV downloads
-with names removed.
+**Public side**: test notice on every page, then sign-in (name, role, district, consent; no password).
+After sign-in: a dark green sidebar on computers, a 5-button bar at the bottom on phones, and these pages:
+
+| File | Page | What it shows |
+|---|---|---|
+| `page_overview.py` | Overview (Kumba) | alert card, legend, district map, alerts, weather and fires cards |
+| `page_map.py` | Fire Risk Map (Mepu) | district colours, or the 11 km squares |
+| `page_alerts.py` | Alerts | full Shona alert for your district, every district on alert |
+| `page_weather.py` | Weather (Mamiro) | last week's weather per district (NASA POWER) |
+| `page_fires.py` | Satellite Fires | fires NASA satellites saw last week |
+| `page_feedback.py` | Feedback | understood? change how you clear land? confusing? rating 1-5 |
+| `page_more.py` | About (Zvimwe) | accuracy, data sources, sign out |
+
+Every page can show the latest forecast or the September 2026 "Example from fire season".
+`streamlit_app.py` draws what all pages share; `app_ui.py` holds the look (colours, cards, menus, maps).
+
+**Team dashboard** (`page_dashboard.py`, address `/dashboard`, not in the menus): password-protected
+numbers, comments and CSV downloads with names removed.
 
 ## How the parts fit together
 
@@ -73,8 +87,10 @@ Streamlit Cloud picks up the new files automatically.
 ## 5. Write the Shona alert
 
 Edit `app/content/alert_sn.toml`: replace every `[PLACEHOLDER ...]`. Keep `{district}` and `{level}`
-where you want the district name and risk word to appear. Also replace `[CONTACT DETAILS]` in
-`page_public.py` with how testers can reach you to delete their data.
+where you want the district name and risk word to appear. The short card text at the top
+(`card_title`, `card_text`, `button`) was copied from the design: please check the Shona.
+Also replace `[CONTACT DETAILS]` in `app_ui.py` (sign-in form) with how testers can reach you to
+delete their data.
 
 ## Tests
 

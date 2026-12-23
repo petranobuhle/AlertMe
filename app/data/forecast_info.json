@@ -2,12 +2,20 @@
   "latest": {
     "file": "forecast_latest.csv",
     "week_start": "2026-12-21",
-    "week_end": "2026-12-27"
+    "week_end": "2026-12-27",
+    "fires_start": "2026-12-14",
+    "fires_end": "2026-12-20",
+    "weather_start": "2026-12-12",
+    "weather_end": "2026-12-18"
   },
   "example": {
     "file": "forecast_example.csv",
     "week_start": "2026-09-14",
     "week_end": "2026-09-20",
+    "fires_start": "2026-09-07",
+    "fires_end": "2026-09-13",
+    "weather_start": "2026-09-05",
+    "weather_end": "2026-09-11",
     "label": "Example from fire season"
   },
   "model": "RF old features",

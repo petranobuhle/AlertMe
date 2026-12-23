@@ -21,7 +21,9 @@ LOCAL_TZ = "Africa/Harare"
 
 RISK_ORDER = ["high", "medium", "low"]
 RISK_LABELS = {"high": "High", "medium": "Medium", "low": "Low"}
-RISK_COLOURS = {"high": [200, 30, 30, 200], "medium": [245, 150, 30, 190], "low": [120, 175, 110, 70]}
+RISK_HEX = {"high": "#d7301f", "medium": "#f08a24", "low": "#8db255"}
+RISK_COLOURS = {"high": [215, 48, 31, 215], "medium": [240, 138, 36, 205], "low": [141, 178, 85, 150]}
+TOWN_COLOUR = [200, 200, 195, 140]  # town areas too small to hold an 11 km forecast square
 DISTRICT_SHARE = 0.10  # district level: high if >= 10% of its squares are high; medium if >= 10% high+medium
 
 MAX_NAME, MAX_TEXT = 100, 1000
@@ -73,6 +75,63 @@ def district_level(forecast: pd.DataFrame, district: str) -> str | None:
     return None if match.empty else match["level"].iloc[0]
 
 
+def district_map(forecast: pd.DataFrame) -> dict:
+    """District outlines (GeoJSON) coloured by each district's level, with what the tooltip shows."""
+    shapes = json.loads((DATA_DIR / "districts.geojson").read_text())
+    summary = district_summary(forecast).set_index("district")
+    for feature in shapes["features"]:
+        props = feature["properties"]
+        if props["district"] in summary.index:
+            row = summary.loc[props["district"]]
+            props.update(level=RISK_LABELS[row["level"]], colour=RISK_COLOURS[row["level"]],
+                         detail=f"{row['high']} high, {row['medium']} medium of {row['squares']} squares")
+        else:
+            props.update(level="Town", colour=TOWN_COLOUR, detail="Town area: see the district around it")
+    return shapes
+
+
+# Towns shown as labels on the map (lat, lon)
+CITIES = pd.DataFrame([
+    ("Harare", -17.83, 31.05), ("Bulawayo", -20.15, 28.58), ("Mutare", -18.97, 32.67),
+    ("Gweru", -19.45, 29.82), ("Masvingo", -20.07, 30.83), ("Chinhoyi", -17.36, 30.20),
+    ("Kadoma", -18.33, 29.92), ("Beitbridge", -22.22, 30.00), ("Hwange", -18.36, 26.50),
+    ("Victoria Falls", -17.93, 25.83), ("Kariba", -16.52, 28.80), ("Chiredzi", -21.05, 31.67),
+], columns=["name", "lat", "lon"])
+
+
+def alerts_this_week(forecast: pd.DataFrame) -> pd.DataFrame:
+    """Districts whose level is high or medium this week, highest first."""
+    summary = district_summary(forecast)
+    alerts = summary[summary["level"].isin(["high", "medium"])].copy()
+    alerts["order"] = alerts["level"].map({"high": 0, "medium": 1})
+    return alerts.sort_values(["order", "high", "medium"], ascending=[True, False, False]).drop(columns="order")
+
+
+def load_weather(which: str) -> pd.DataFrame:
+    """Weather last week per district (NASA POWER): hottest day, humidity, strongest wind, total rain."""
+    return pd.read_csv(DATA_DIR / f"weather_{which}.csv", keep_default_na=False)
+
+
+def fires_last_week(forecast: pd.DataFrame) -> dict:
+    """Fires the satellite saw in the 7 days before the forecast week."""
+    burned = forecast[forecast["fires_last_week"] > 0]
+    by_district = burned.groupby("district")["fires_last_week"].sum().sort_values(ascending=False)
+    return {"fires": int(forecast["fires_last_week"].sum()), "squares": len(burned),
+            "districts": len(by_district), "by_district": by_district.rename("fires")}
+
+
+def nice_week(start: str, end: str) -> str:
+    """'2026-12-21', '2026-12-27' -> '21 – 27 Dec 2026'."""
+    a, b = pd.Timestamp(start), pd.Timestamp(end)
+    first = f"{a.day}" if a.month == b.month else f"{a.day} {a:%b}"
+    return f"{first} – {b.day} {b:%b %Y}"
+
+
+def nice_date(day: str) -> str:
+    d = pd.Timestamp(day)
+    return f"{d.day} {d:%b %Y}"
+
+
 # --- alert text ----------------------------------------------------------------------------
 
 
@@ -87,9 +146,13 @@ def load_alert() -> dict:
 
 def fill_alert(alert: dict, district: str, level: str | None) -> tuple[str, str]:
     """Title and message with {district} and {level} filled in (unknown placeholders are left as they are)."""
+    return fill_text(alert, "title", district, level), fill_text(alert, "message", district, level)
+
+
+def fill_text(alert: dict, part: str, district: str, level: str | None) -> str:
+    """One part of the alert file (title, message, card_title, card_text, button) with the slots filled."""
     level_text = alert.get("levels", {}).get(level or "", "")
-    values = _KeepMissing(district=district, level=level_text)
-    return alert.get("title", "").format_map(values), alert.get("message", "").format_map(values)
+    return alert.get(part, "").format_map(_KeepMissing(district=district, level=level_text))
 
 
 # --- testers -------------------------------------------------------------------------------

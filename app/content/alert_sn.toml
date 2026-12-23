@@ -1,11 +1,18 @@
 # AlertMe Shona alert. Petra: replace every [PLACEHOLDER ...] with your own Shona text.
 #
-# You can use these slots anywhere in the title or message; the app fills them in:
+# You can use these slots anywhere below; the app fills them in:
 #   {district} -> the tester's district, e.g. Makoni
-#   {level}    -> your Shona word for the risk level, from [levels] below
+#   {level}    -> your Shona word for the risk level, from [levels] at the bottom
 #
-# The message can use simple formatting: **bold**, and new lines. Keep the quotes as they are.
+# Formatting: **bold** and new lines work in `message`. Keep the quotes as they are.
 
+# --- Short card at the top of the Overview page -------------------------------------------
+# The card text below was copied from the AlertMe design. Please check the Shona is right.
+card_title = "NJODZI YEMOTO!"
+card_text = "Ngozi yemoto yakanyanya kumatunhu akatsvuka. Dzivisa kupisa mashanga kana kuita moto muminda."
+button = "Tarisa Mepu"
+
+# --- Full alert on the Alerts page ---------------------------------------------------------
 title = "[PLACEHOLDER: Shona title, e.g. warning about veld fires in {district}]"
 
 message = """

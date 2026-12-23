@@ -34,3 +34,18 @@ def session_id() -> str:
     if "session_id" not in st.session_state:
         st.session_state.session_id = str(uuid.uuid4())
     return st.session_state.session_id
+
+
+def save(table: str, row: dict) -> bool:
+    """Add one row to the database. Shows a friendly message (never the technical error) if it fails."""
+    try:
+        storage().insert(table, row | {"session_id": session_id()})
+        return True
+    except Exception:
+        st.error("Sorry, we couldn't save that just now. Please try again in a minute.")
+        return False
+
+
+def tester() -> dict:
+    """The signed-in tester (the router only runs public pages after sign-in)."""
+    return st.session_state.tester

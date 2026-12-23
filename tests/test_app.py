@@ -35,7 +35,7 @@ def test_forecast_files_are_small_and_complete(which):
     path = APP / "data" / f"forecast_{which}.csv"
     assert path.stat().st_size < 500_000
     forecast = logic.load_forecast(which)
-    assert list(forecast.columns) == ["lat", "lon", "district", "province", "probability", "risk"]
+    assert list(forecast.columns) == ["lat", "lon", "district", "province", "probability", "risk", "fires_last_week"]
     assert len(forecast) == 3518 and set(forecast["risk"]) <= set(logic.RISK_ORDER)
     assert (forecast["district"] != "").all()
 
@@ -63,6 +63,51 @@ def test_squares_drawn_as_0_1_degree_polygons():
     assert squares["polygon"][0][0] == pytest.approx([31.0, -18.1])
     assert squares["polygon"][0][2] == pytest.approx([31.1, -18.0])
     assert squares["colour"][0] == logic.RISK_COLOURS["high"]
+
+
+def test_district_map_colours_every_district_and_greys_towns():
+    forecast = logic.load_forecast("example")
+    shapes = logic.district_map(forecast)
+    assert (APP / "data" / "districts.geojson").stat().st_size < 400_000
+    props = [f["properties"] for f in shapes["features"]]
+    named = {p["district"] for p in props if p["level"] != "Town"}
+    assert named == set(logic.load_districts()["district"])  # every sign-in district is on the map
+    levels = {p["district"]: p["level"] for p in props}
+    summary = logic.district_summary(forecast).set_index("district")
+    assert all(levels[d] == logic.RISK_LABELS[summary.loc[d, "level"]] for d in named)
+    assert all(p["colour"] == logic.TOWN_COLOUR for p in props if p["level"] == "Town")
+
+
+@pytest.mark.parametrize("which", ["latest", "example"])
+def test_weather_files_cover_every_district_with_sensible_values(which):
+    weather = logic.load_weather(which)
+    assert set(weather["district"]) == set(logic.load_districts()["district"])
+    assert weather["hottest_c"].between(5, 50).all() and weather["humidity_pct"].between(0, 100).all()
+    assert (weather["wind_max_kmh"] >= 0).all() and (weather["rain_mm"] >= 0).all()
+    info = logic.load_info()[which]
+    # the weather week ends on the Friday before the forecast Monday (the last day the model saw)
+    assert pd.Timestamp(info["weather_end"]) == pd.Timestamp(info["week_start"]) - pd.Timedelta(days=3)
+
+
+def test_fires_last_week_summary():
+    forecast = pd.DataFrame({"district": ["A", "A", "B", "C"], "fires_last_week": [3, 0, 5, 0]})
+    fires = logic.fires_last_week(forecast)
+    assert (fires["fires"], fires["squares"], fires["districts"]) == (8, 2, 2)
+    assert fires["by_district"].index[0] == "B"
+
+
+def test_alerts_this_week_lists_high_before_medium():
+    forecast = pd.DataFrame({
+        "district": ["A"] * 10 + ["B"] * 10 + ["C"] * 10, "province": ["P"] * 30,
+        "risk": ["medium"] * 5 + ["low"] * 5 + ["high"] + ["low"] * 9 + ["low"] * 10,
+    })
+    assert logic.alerts_this_week(forecast)["district"].tolist() == ["B", "A"]
+
+
+def test_nice_dates():
+    assert logic.nice_week("2026-12-21", "2026-12-27") == "21 \u2013 27 Dec 2026"
+    assert logic.nice_week("2026-09-28", "2026-10-04") == "28 Sep \u2013 4 Oct 2026"
+    assert logic.nice_date("2026-12-23") == "23 Dec 2026"
 
 
 # --- alert text ----------------------------------------------------------------------------------
@@ -222,8 +267,12 @@ def test_app_code_contains_no_keys_or_passwords():
 # --- the real pages, driven like a user would ---------------------------------------------------------
 
 
+PAGES = ["page_overview.py", "page_map.py", "page_alerts.py", "page_weather.py", "page_fires.py",
+         "page_feedback.py", "page_more.py"]
+
+
 def public_app() -> AppTest:
-    at = AppTest.from_file(str(APP / "page_public.py"), default_timeout=60)
+    at = AppTest.from_file(str(APP / "streamlit_app.py"), default_timeout=60)
     return at.run()
 
 
@@ -242,39 +291,65 @@ def test_notice_is_first_on_the_page():
     assert at.error[0].value.strip("* ") == logic.NOTICE
 
 
+def test_nothing_but_sign_in_before_signing_in():
+    at = public_app()
+    assert at.text_input[0].label == "Your name"
+    assert not at.metric and not at.get("deck_gl_json_chart")
+
+
 def test_sign_in_without_consent_is_refused():
     at = sign_in(public_app(), consent=False)
     assert any("consent" in w.value for w in at.warning)
     assert app_storage.MEMORY.rows["sign_ins"] == []
 
 
+def test_every_page_works_and_starts_with_the_notice():
+    at = sign_in(public_app())
+    for week in ["latest", "example"]:
+        at.session_state["week_choice"] = week
+        for page in PAGES:
+            at.switch_page(page).run()
+            assert not at.exception, (week, page)
+            assert at.error[0].value.strip("* ") == logic.NOTICE, page
+            example_label = any("Example from fire season" in w.value for w in at.warning)
+            assert example_label == (week == "example"), (week, page)
+
+
 def test_full_tester_journey_saves_only_known_columns():
     at = sign_in(public_app())
     assert not at.exception
-    assert len(at.tabs) == 3
     saved = app_storage.MEMORY.rows["sign_ins"][0]
     assert saved["name"] == "Tendai Moyo" and saved["consent"] is True and len(saved["tester_key"]) == 16
+    assert len(app_storage.MEMORY.rows["visits"]) == 1
 
-    # switch to the fire-season example: the label must be shown
-    at.radio[0].set_value("example").run()
-    assert any("Example from fire season" in w.value for w in at.warning)
-
-    # feedback
-    at.radio[1].set_value("Yes")
-    at.radio[2].set_value("Maybe")
+    # look at the fire-season example, then give feedback
+    at.session_state["week_choice"] = "example"
+    at.switch_page("page_feedback.py").run()
+    at.radio[0].set_value("Yes")
+    at.radio[1].set_value("Maybe")
     at.text_area[0].set_value("The colours")
-    at.radio[3].set_value(4)
+    at.radio[2].set_value(4)
     [b for b in at.button if b.label == "Send feedback"][0].click()
     at.run()
     assert not at.exception
     feedback = app_storage.MEMORY.rows["feedback"][0]
     assert feedback["rating"] == 4 and feedback["week_shown"].startswith("2026-09") and "name" not in feedback
     assert any("Thank you" in s.value for s in at.success)
+    assert len(app_storage.MEMORY.rows["visits"]) == 1  # still one visit per session
 
     # every saved row fits the Supabase tables exactly (apart from id/created_at, filled by the database)
     for table in app_storage.TABLES:
         for row in app_storage.MEMORY.rows[table]:
             assert set(row) - {"id", "created_at"} <= sql_columns(table), table
+
+
+def test_sign_out_returns_to_sign_in():
+    at = sign_in(public_app())
+    at.switch_page("page_more.py").run()
+    [b for b in at.button if b.label == "Sign out"][0].click()
+    at.run()
+    assert "tester" not in at.session_state
+    assert at.text_input[0].label == "Your name"
 
 
 def test_dashboard_needs_the_right_password():
