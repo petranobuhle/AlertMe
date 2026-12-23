@@ -1,0 +1,4 @@
+scenario,high_risk_alerts,fire_weeks,caught,false_alarms,caught_%,alerts_correct_%,watch_list,watch_correct_%
+"A. S-NPP in, S-NPP truth (validated setup)",37672,37659,23734,13938,63.02344725032529,63.001698874495645,5000,32.5
+"B. NOAA-20 in, S-NPP truth (input change only)",39103,37659,24247,14856,64.38567141984652,62.00803007441884,4990,27.87575150300601
+"C. NOAA-20 in, NOAA-20 truth (live reality)",39103,39452,25031,14072,63.44672006488898,64.01299133058845,4990,34.04809619238477

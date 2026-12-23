@@ -25,7 +25,7 @@ FIRST_PREDICTED_DAY = pd.Timestamp("2015-01-01")
 
 def _day_of_year_366(dates: pd.DatetimeIndex) -> np.ndarray:
     """Day of year on a 366-day calendar (29 Feb = day 60), so leap years line up."""
-    return pd.to_datetime({"year": 2000, "month": dates.month, "day": dates.day}).dt.dayofyear.to_numpy()
+    return pd.to_datetime({"year": 2000, "month": dates.month, "day": dates.day}).dt.day_of_year.to_numpy()
 
 
 def make_normals(cell_ids: list[str]) -> pd.DataFrame:

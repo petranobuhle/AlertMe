@@ -201,8 +201,29 @@ def main() -> None:
     report.to_csv(REPORT_FILE)
     first_report.to_csv(FIRST_FIRES_FILE)
     MODEL_FILE.parent.mkdir(parents=True, exist_ok=True)
-    # Save the feature list WITH the model, so whatever loads it later feeds the right columns in the right order
-    joblib.dump({"name": KEEP_MODEL, "features": kept_features, "model": kept_model}, MODEL_FILE, compress=3)
+    # The probability cut-offs that produced the validated results above. The weekly forecast uses
+    # them, so its "high risk" and "first-fire watch" lists mean exactly what this report measured.
+    kept_scores = scores[KEEP_MODEL]
+    quiet = validate[QUIET_DAYS_COLUMN].to_numpy() == 0
+    alert_cutoff = float(np.sort(kept_scores)[::-1][n_alerts - 1])
+    watch_cutoff = float(np.sort(kept_scores[quiet])[::-1][WATCH_LIST_SIZE - 1])
+    print(f"\nCut-offs for weekly lists: high risk >= {alert_cutoff:.3f}, first-fire watch >= {watch_cutoff:.3f}")
+
+    # Save the feature list and cut-offs WITH the model, so the forecast uses the right columns and lists
+    bundle = {
+        "name": KEEP_MODEL,
+        "features": kept_features,
+        "model": kept_model,
+        "alert_cutoff": alert_cutoff,
+        "watch_cutoff": watch_cutoff,
+        "quiet_column": QUIET_DAYS_COLUMN,
+        "validated": {
+            "high_risk_correct_%": report.loc[KEEP_MODEL, "alerts_correct_%"],
+            "high_risk_caught_%": report.loc[KEEP_MODEL, "caught_%"],
+            "watch_correct_%": first_report.loc[KEEP_MODEL, "watch_list_correct_%"],
+        },
+    }
+    joblib.dump(bundle, MODEL_FILE, compress=3)
     print(f"\nSaved {REPORT_FILE.relative_to(PROJECT_DIR)} and {MODEL_FILE.relative_to(PROJECT_DIR)} "
           f"[{KEEP_MODEL}] ({MODEL_FILE.stat().st_size / 1e6:.0f} MB). Total time {time.time() - start:.0f} s.")
 

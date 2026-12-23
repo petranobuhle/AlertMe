@@ -29,11 +29,8 @@ OUT_FILE = PROJECT_DIR / "data" / "processed" / "weekly_table.parquet"
 SPLITS = {"warmup": [2015], "train": range(2016, 2022), "validate": [2022, 2023], "test": [2024, 2025]}
 
 
-def load_fire_counts(grid: pd.DataFrame, days: pd.DatetimeIndex) -> np.ndarray:
-    """Clean fires -> array [square, day] of detection counts."""
-    fires = pd.read_csv(FIRES_FILE, usecols=["latitude", "longitude", "date_local"])
-    print(f"Clean fires loaded: {len(fires):,}")
-
+def count_fires(fires: pd.DataFrame, grid: pd.DataFrame, days: pd.DatetimeIndex, verbose: bool = True) -> np.ndarray:
+    """Clean fires (latitude, longitude, date_local) -> array [square, day] of detection counts."""
     day_index = days.get_indexer(pd.to_datetime(fires["date_local"]))
     rows, cols = square_index(fires["latitude"], fires["longitude"])
     square_position = pd.Series(np.arange(len(grid)), index=pd.MultiIndex.from_arrays([grid["row"], grid["col"]]))
@@ -41,8 +38,10 @@ def load_fire_counts(grid: pd.DataFrame, days: pd.DatetimeIndex) -> np.ndarray:
 
     outside_dates = day_index < 0
     outside_grid = np.isnan(square)
-    print(f"  dropped {outside_dates.sum():,} outside {FIRST_DAY}..{LAST_DAY}, {outside_grid.sum():,} outside the grid")
-    if outside_grid.sum() > 0.001 * len(fires):
+    if verbose:
+        print(f"  dropped {outside_dates.sum():,} outside {days[0].date()}..{days[-1].date()}, "
+              f"{outside_grid.sum():,} outside the grid")
+    if outside_grid.sum() > 0.001 * max(len(fires), 1):
         raise RuntimeError("Too many fires fall outside the grid: check grid.py")
 
     keep = ~outside_dates & ~outside_grid
@@ -51,16 +50,32 @@ def load_fire_counts(grid: pd.DataFrame, days: pd.DatetimeIndex) -> np.ndarray:
     return counts
 
 
-def load_weather(days: pd.DatetimeIndex) -> tuple[dict[str, np.ndarray], list[str]]:
-    """NASA POWER files -> {variable: array [weather square, day]}."""
+def load_fire_counts(grid: pd.DataFrame, days: pd.DatetimeIndex) -> np.ndarray:
+    """The cleaned archive file -> array [square, day] of detection counts."""
+    fires = pd.read_csv(FIRES_FILE, usecols=["latitude", "longitude", "date_local"])
+    print(f"Clean fires loaded: {len(fires):,}")
+    return count_fires(fires, grid, days)
+
+
+def load_weather(days: pd.DatetimeIndex, folders=None, verbose: bool = True) -> tuple[dict[str, np.ndarray], list[str]]:
+    """NASA POWER files -> {variable: array [weather square, day]}.
+
+    `folders`: where to look for power_<cell>.csv files. Files for the same square from
+    several folders are joined (e.g. the 2015-2025 archive + this year's live download).
+    """
+    folders = folders or [WEATHER_GRID_FILE.parent]
     cell_ids = pd.read_csv(WEATHER_GRID_FILE)["cell_id"].tolist()
     stacks = {name: [] for name in WEATHER_VARIABLES}
     for cell_id in cell_ids:
-        table = pd.read_csv(WEATHER_GRID_FILE.parent / f"power_{cell_id}.csv", parse_dates=["date"], index_col="date")
+        parts = [pd.read_csv(folder / f"power_{cell_id}.csv", parse_dates=["date"], index_col="date")
+                 for folder in folders if (folder / f"power_{cell_id}.csv").exists()]
+        table = pd.concat(parts)
+        table = table[~table.index.duplicated(keep="last")].sort_index()
         table = table.reindex(days)  # missing days become NaN, which features.py rejects loudly
         for name in WEATHER_VARIABLES:
             stacks[name].append(table[name].to_numpy())
-    print(f"Weather loaded: {len(cell_ids)} weather squares x {len(days):,} days")
+    if verbose:
+        print(f"Weather loaded: {len(cell_ids)} weather squares x {len(days):,} days")
     return {name: np.vstack(values) for name, values in stacks.items()}, cell_ids
 
 
