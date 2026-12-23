@@ -9,24 +9,25 @@
 # --- Short card at the top of the Overview page -------------------------------------------
 # The card text below was copied from the AlertMe design. Please check the Shona is right.
 card_title = "NJODZI YEMOTO!"
-card_text = "Ngozi yemoto yakanyanya kumatunhu akatsvuka. Dzivisa kupisa mashanga kana kuita moto muminda."
+card_text = "Ngozi yemoto yakanyanya kumatunhu akatsvuka. Zamai kusapisa mashanga kana kuita moto muminda."
 button = "Tarisa Mepu"
 
 # --- Full alert on the Alerts page ---------------------------------------------------------
-title = "[PLACEHOLDER: Shona title, e.g. warning about veld fires in {district}]"
+title = "Yambiro yemoto wemusango mu{district}"
 
 message = """
-[PLACEHOLDER: Shona sentence saying the fire risk this week in {district} is {level}.]
+Njodzi yemoto svondo rino mu{district} {level}.
 
-[PLACEHOLDER: Shona advice on safer ways to clear land, e.g.:]
-- [PLACEHOLDER: point 1]
-- [PLACEHOLDER: point 2]
-- [PLACEHOLDER: point 3]
+Panzvimbo Pekusisa:
+- Munokwanisa kucherera pasi masora kana mashanga enyu mushure mekunge mabvisa neTractor
+- Munokwanisa kucherera pasi woita mufudze wenyu.
 
-[PLACEHOLDER: Shona line saying this is a test and not to use it to decide when to burn.]
+
+Uyu mucherechedzo chete. Musachishandise kusarudza nguva yekupisa.
+
 """
 
 [levels]
-high = "[PLACEHOLDER: Shona for HIGH]"
-medium = "[PLACEHOLDER: Shona for MEDIUM]"
-low = "[PLACEHOLDER: Shona for LOW]"
+high = "Yakakwira"
+medium = "Pakati nepakati"
+low = "Yakadzikira"
