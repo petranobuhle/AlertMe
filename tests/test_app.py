@@ -1,0 +1,300 @@
+"""Tests for the AlertMe website (app/). Nothing here talks to the real Supabase.
+
+Run from the project folder:  .venv\\Scripts\\python.exe -m pytest tests
+"""
+
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+import pandas as pd
+import pytest
+
+PROJECT = Path(__file__).resolve().parents[1]
+APP = PROJECT / "app"
+sys.path.insert(0, str(APP))
+import app_logic as logic  # noqa: E402
+import app_storage  # noqa: E402
+
+from streamlit.testing.v1 import AppTest  # noqa: E402
+
+SQL = (APP / "supabase_schema.sql").read_text()
+
+
+@pytest.fixture(autouse=True)
+def empty_memory():
+    app_storage.MEMORY.rows = {table: [] for table in app_storage.TABLES}
+
+
+# --- forecast files the app reads --------------------------------------------------------------
+
+
+@pytest.mark.parametrize("which", ["latest", "example"])
+def test_forecast_files_are_small_and_complete(which):
+    path = APP / "data" / f"forecast_{which}.csv"
+    assert path.stat().st_size < 500_000
+    forecast = logic.load_forecast(which)
+    assert list(forecast.columns) == ["lat", "lon", "district", "province", "probability", "risk"]
+    assert len(forecast) == 3518 and set(forecast["risk"]) <= set(logic.RISK_ORDER)
+    assert (forecast["district"] != "").all()
+
+
+def test_example_is_september_fire_season():
+    info = logic.load_info()
+    assert info["example"]["week_start"].startswith("2026-09")
+    assert info["example"]["label"] == "Example from fire season"
+    assert (logic.load_forecast("example")["risk"] == "high").sum() > 100
+
+
+def test_district_level_rule():
+    forecast = pd.DataFrame({
+        "district": ["A"] * 10 + ["B"] * 10 + ["C"] * 10, "province": ["P"] * 30,
+        "risk": ["high"] + ["low"] * 9 + ["medium"] + ["low"] * 9 + ["low"] * 10,
+    })
+    assert logic.district_level(forecast, "A") == "high"  # 10% high
+    assert logic.district_level(forecast, "B") == "medium"  # 10% high+medium
+    assert logic.district_level(forecast, "C") == "low"
+    assert logic.district_level(forecast, "nowhere") is None
+
+
+def test_squares_drawn_as_0_1_degree_polygons():
+    squares = logic.square_polygons(pd.DataFrame({"lat": [-18.05], "lon": [31.05], "risk": ["high"]}))
+    assert squares["polygon"][0][0] == pytest.approx([31.0, -18.1])
+    assert squares["polygon"][0][2] == pytest.approx([31.1, -18.0])
+    assert squares["colour"][0] == logic.RISK_COLOURS["high"]
+
+
+# --- alert text ----------------------------------------------------------------------------------
+
+
+def test_alert_fills_district_and_level():
+    alert = {"title": "Moto: {district}", "message": "Njodzi {level} {unknown}", "levels": {"high": "HURU"}}
+    title, message = logic.fill_alert(alert, "Makoni", "high")
+    assert title == "Moto: Makoni"
+    assert message == "Njodzi HURU {unknown}"  # unknown placeholders stay visible instead of crashing
+
+
+def test_alert_file_loads_and_has_all_levels():
+    alert = logic.load_alert()
+    assert {"title", "message", "levels"} <= set(alert)
+    assert set(alert["levels"]) == {"high", "medium", "low"}
+
+
+# --- testers and privacy -------------------------------------------------------------------------
+
+
+def test_tester_key_same_person_same_code_without_the_name():
+    a = logic.tester_key("Tendai  Moyo", "Makoni", "salt-1")
+    assert a == logic.tester_key("tendai moyo", "makoni", "salt-1")
+    assert a != logic.tester_key("Tendai Moyo", "Makoni", "salt-2")  # depends on the secret salt
+    assert a != logic.tester_key("Tendai Moyo", "Mutare", "salt-1")
+    assert len(a) == 16 and "tendai" not in a.lower()
+
+
+def test_sign_in_needs_consent_and_all_fields():
+    assert logic.sign_in_errors("Tendai", "Other", "Makoni", True) == []
+    assert any("consent" in e for e in logic.sign_in_errors("Tendai", "Other", "Makoni", False))
+    assert len(logic.sign_in_errors(" ", None, None, False)) == 4
+
+
+def test_feedback_checks():
+    assert logic.feedback_errors("Yes", "Maybe", "", 4) == []
+    assert len(logic.feedback_errors(None, None, "x" * 1001, None)) == 4
+
+
+def test_anonymised_csv_has_no_names():
+    table = pd.DataFrame({"tester_key": ["abc"], "name": ["Tendai Moyo"], "district": ["Makoni"]})
+    csv = logic.anonymised_csv(table).decode()
+    assert "Tendai" not in csv and "name" not in csv.splitlines()[0].split(",")
+    assert "abc" in csv and "Makoni" in csv
+
+
+# --- dashboard numbers ---------------------------------------------------------------------------
+
+
+def test_dashboard_numbers():
+    sign_ins = pd.DataFrame({
+        "created_at": ["2026-12-20T08:00:00+00:00", "2026-12-21T08:00:00+00:00", "2026-12-21T09:00:00+00:00"],
+        "tester_key": ["k1", "k1", "k2"], "role": ["EMA officer", "EMA officer", "Other"],
+        "district": ["Makoni", "Makoni", "Hurungwe"],
+    })
+    feedback = pd.DataFrame({"understood": ["Yes", "No", "Yes", "Partly"], "rating": [5, 2, 4, 3]})
+    visits = pd.DataFrame({"created_at": ["2026-12-20T21:30:00+00:00", "2026-12-20T23:30:00+00:00"]})
+    numbers = logic.summarise(sign_ins, visits, feedback)
+    assert numbers["sign_ins"] == 3 and numbers["unique_testers"] == 2
+    assert numbers["understood_%"] == 50 and numbers["average_rating"] == 3.5
+    per_day = logic.visits_per_day(visits)  # 23:30 UTC is already the next day in Zimbabwe
+    assert per_day.to_dict() == {pd.Timestamp("2026-12-20").date(): 1, pd.Timestamp("2026-12-21").date(): 1}
+    assert logic.testers_by(sign_ins, "role").to_dict() == {"EMA officer": 1, "Other": 1}
+
+
+# --- Supabase requests (faked) ---------------------------------------------------------------------
+
+
+class FakeResponse:
+    def __init__(self, data=None):
+        self.data = data or []
+
+    def raise_for_status(self):
+        pass
+
+    def json(self):
+        return self.data
+
+
+def test_insert_uses_public_key_and_does_not_read_back(monkeypatch):
+    calls = {}
+    monkeypatch.setattr(app_storage.requests, "post",
+                        lambda url, **kw: calls.update(url=url, **kw) or FakeResponse())
+    store = app_storage.SupabaseStorage("https://x.supabase.co/", "sb_publishable_abc", "sb_secret_xyz")
+    store.insert("feedback", {"rating": 5})
+    assert calls["url"] == "https://x.supabase.co/rest/v1/feedback"
+    assert calls["headers"]["apikey"] == "sb_publishable_abc"
+    assert "sb_secret" not in str(calls["headers"])
+    assert calls["headers"]["Prefer"] == "return=minimal"
+
+
+def test_fetch_uses_secret_key_and_pages(monkeypatch):
+    pages = [[{"created_at": "t"}] * app_storage.PAGE_SIZE, [{"created_at": "t"}] * 3]
+    seen = []
+
+    def fake_get(url, **kw):
+        seen.append(kw)
+        return FakeResponse(pages[len(seen) - 1])
+
+    monkeypatch.setattr(app_storage.requests, "get", fake_get)
+    store = app_storage.SupabaseStorage("https://x.supabase.co", "pub", "eyJsecret")
+    assert len(store.fetch("visits")) == app_storage.PAGE_SIZE + 3
+    assert seen[0]["headers"]["apikey"] == "eyJsecret" and seen[0]["headers"]["Authorization"] == "Bearer eyJsecret"
+    assert seen[1]["params"]["offset"] == app_storage.PAGE_SIZE
+
+
+def test_fetch_without_secret_key_refuses():
+    with pytest.raises(PermissionError):
+        app_storage.SupabaseStorage("https://x.supabase.co", "pub").fetch("visits")
+
+
+def test_storage_choice_from_secrets():
+    assert app_storage.get_storage({}) is app_storage.MEMORY
+    chosen = app_storage.get_storage({"supabase": {"url": "https://x.supabase.co", "public_key": "p"}})
+    assert isinstance(chosen, app_storage.SupabaseStorage) and not chosen.can_read
+
+
+# --- database SQL ----------------------------------------------------------------------------------
+
+
+def sql_columns(table: str) -> set[str]:
+    body = re.search(rf"create table public\.{table} \((.*?)\n\);", SQL, re.S).group(1)
+    return {line.split()[0] for line in body.strip().splitlines() if line.strip() and not line.strip().startswith("--")}
+
+
+def test_sql_turns_on_row_level_security_and_never_lets_public_read():
+    for table in app_storage.TABLES:
+        assert f"alter table public.{table} enable row level security" in SQL.replace("   ", " ").replace("  ", " ")
+    assert "for select" not in SQL.lower()
+    assert "grant insert on public.sign_ins, public.visits, public.feedback to anon" in SQL
+    assert re.search(r"revoke all on .* from anon, authenticated", SQL)
+
+
+def test_sql_allowed_values_match_the_app():
+    for value in logic.ROLES + logic.UNDERSTOOD + logic.WOULD_CHANGE:
+        assert f"'{value}'" in SQL
+
+
+# --- secrets stay out of GitHub ---------------------------------------------------------------------
+
+
+def test_secrets_files_are_git_ignored_and_untracked():
+    for path in [".streamlit/secrets.toml", "app/.streamlit/secrets.toml", ".env"]:
+        assert subprocess.run(["git", "check-ignore", "-q", path], cwd=PROJECT).returncode == 0, path
+    tracked = subprocess.run(["git", "ls-files"], cwd=PROJECT, capture_output=True, text=True).stdout.split()
+    assert not [f for f in tracked if f.endswith("secrets.toml") or f.endswith(".env")]
+
+
+def test_app_code_contains_no_keys_or_passwords():
+    for path in APP.rglob("*.py"):
+        text = path.read_text(encoding="utf-8")
+        assert not re.search(r"(sb_secret_|sb_publishable_|eyJhbGci)[A-Za-z0-9_\-]{10,}", text), path
+        assert not re.search(r"password\s*=\s*[\"'][^\"']+[\"']", text), path
+
+
+# --- the real pages, driven like a user would ---------------------------------------------------------
+
+
+def public_app() -> AppTest:
+    at = AppTest.from_file(str(APP / "page_public.py"), default_timeout=60)
+    return at.run()
+
+
+def sign_in(at: AppTest, consent: bool = True) -> AppTest:
+    at.text_input[0].set_value("Tendai Moyo")
+    at.selectbox[0].set_value("Small-scale farmer")
+    at.selectbox[1].set_value("Makoni")
+    at.checkbox[0].set_value(consent)
+    at.button[0].click()
+    return at.run()
+
+
+def test_notice_is_first_on_the_page():
+    at = public_app()
+    assert not at.exception
+    assert at.error[0].value.strip("* ") == logic.NOTICE
+
+
+def test_sign_in_without_consent_is_refused():
+    at = sign_in(public_app(), consent=False)
+    assert any("consent" in w.value for w in at.warning)
+    assert app_storage.MEMORY.rows["sign_ins"] == []
+
+
+def test_full_tester_journey_saves_only_known_columns():
+    at = sign_in(public_app())
+    assert not at.exception
+    assert len(at.tabs) == 3
+    saved = app_storage.MEMORY.rows["sign_ins"][0]
+    assert saved["name"] == "Tendai Moyo" and saved["consent"] is True and len(saved["tester_key"]) == 16
+
+    # switch to the fire-season example: the label must be shown
+    at.radio[0].set_value("example").run()
+    assert any("Example from fire season" in w.value for w in at.warning)
+
+    # feedback
+    at.radio[1].set_value("Yes")
+    at.radio[2].set_value("Maybe")
+    at.text_area[0].set_value("The colours")
+    at.radio[3].set_value(4)
+    [b for b in at.button if b.label == "Send feedback"][0].click()
+    at.run()
+    assert not at.exception
+    feedback = app_storage.MEMORY.rows["feedback"][0]
+    assert feedback["rating"] == 4 and feedback["week_shown"].startswith("2026-09") and "name" not in feedback
+    assert any("Thank you" in s.value for s in at.success)
+
+    # every saved row fits the Supabase tables exactly (apart from id/created_at, filled by the database)
+    for table in app_storage.TABLES:
+        for row in app_storage.MEMORY.rows[table]:
+            assert set(row) - {"id", "created_at"} <= sql_columns(table), table
+
+
+def test_dashboard_needs_the_right_password():
+    at = AppTest.from_file(str(APP / "page_dashboard.py"), default_timeout=60)
+    at.secrets["dashboard"] = {"password": "correct horse"}
+    at.run()
+    assert not at.metric  # nothing shown before the password
+    at.text_input[0].set_value("wrong")
+    at.button[0].click()
+    at.run()
+    assert any("Wrong password" in e.value for e in at.error) and not at.metric
+
+    at.text_input[0].set_value("correct horse")
+    at.button[0].click()
+    at.run()
+    assert not at.exception
+    assert [m.label for m in at.metric] == ["Total sign-ins", "Unique testers", "Understood the alert", "Average rating"]
+
+
+def test_dashboard_without_password_configured_stays_closed():
+    at = AppTest.from_file(str(APP / "page_dashboard.py"), default_timeout=60).run()
+    assert any("No dashboard password" in e.value for e in at.error)
+    assert not at.text_input

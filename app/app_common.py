@@ -1,0 +1,36 @@
+"""Small Streamlit helpers shared by the pages."""
+
+import uuid
+
+import streamlit as st
+
+from app_storage import get_storage
+
+LOCAL_SALT = "local-test-only"  # used only when no Supabase is configured (nothing is saved then)
+
+
+def secrets() -> dict:
+    """Streamlit secrets as a plain dict ({} if there is no secrets file)."""
+    try:
+        return st.secrets.to_dict()
+    except Exception:
+        return {}
+
+
+def storage():
+    return get_storage(secrets())
+
+
+def privacy_salt() -> str | None:
+    """Secret ingredient for tester codes. Required when data is saved permanently."""
+    salt = secrets().get("privacy", {}).get("salt")
+    if salt:
+        return salt
+    return None if storage().saves_permanently else LOCAL_SALT
+
+
+def session_id() -> str:
+    """A random id for this browser visit (not linked to a person until they sign in)."""
+    if "session_id" not in st.session_state:
+        st.session_state.session_id = str(uuid.uuid4())
+    return st.session_state.session_id

@@ -1,0 +1,25 @@
+# AlertMe Shona alert. Petra: replace every [PLACEHOLDER ...] with your own Shona text.
+#
+# You can use these slots anywhere in the title or message; the app fills them in:
+#   {district} -> the tester's district, e.g. Makoni
+#   {level}    -> your Shona word for the risk level, from [levels] below
+#
+# The message can use simple formatting: **bold**, and new lines. Keep the quotes as they are.
+
+title = "[PLACEHOLDER: Shona title, e.g. warning about veld fires in {district}]"
+
+message = """
+[PLACEHOLDER: Shona sentence saying the fire risk this week in {district} is {level}.]
+
+[PLACEHOLDER: Shona advice on safer ways to clear land, e.g.:]
+- [PLACEHOLDER: point 1]
+- [PLACEHOLDER: point 2]
+- [PLACEHOLDER: point 3]
+
+[PLACEHOLDER: Shona line saying this is a test and not to use it to decide when to burn.]
+"""
+
+[levels]
+high = "[PLACEHOLDER: Shona for HIGH]"
+medium = "[PLACEHOLDER: Shona for MEDIUM]"
+low = "[PLACEHOLDER: Shona for LOW]"

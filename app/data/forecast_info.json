@@ -1,0 +1,24 @@
+{
+  "latest": {
+    "file": "forecast_latest.csv",
+    "week_start": "2026-12-21",
+    "week_end": "2026-12-27"
+  },
+  "example": {
+    "file": "forecast_example.csv",
+    "week_start": "2026-09-14",
+    "week_end": "2026-09-20",
+    "label": "Example from fire season"
+  },
+  "model": "RF old features",
+  "cutoffs": {
+    "high": 0.359,
+    "medium": 0.208
+  },
+  "tested_2024_2025": {
+    "high_correct_%": 58.8,
+    "fires_caught_%": 60.8,
+    "watch_correct_%": 29.0
+  },
+  "generated": "2026-12-23"
+}

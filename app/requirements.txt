@@ -1,0 +1,6 @@
+# Only what the website needs (Streamlit Community Cloud installs this file).
+# The model, scikit-learn and NASA data are NOT needed online.
+streamlit==1.69.0
+pandas==3.1.2
+pydeck==0.9.4
+requests==2.34.2

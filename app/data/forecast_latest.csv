@@ -1,0 +1,3519 @@
+lat,lon,district,province,probability,risk
+-19.95,32.95,Chimanimani,Manicaland,0.45,high
+-17.95,32.75,Nyanga,Manicaland,0.35,medium
+-19.95,32.75,Chimanimani,Manicaland,0.34,medium
+-22.35,31.35,Chiredzi,Masvingo,0.33,medium
+-18.95,30.25,Kwekwe,Midlands,0.28,medium
+-20.05,32.75,Chimanimani,Manicaland,0.27,medium
+-22.35,31.25,Chiredzi,Masvingo,0.25,medium
+-20.15,32.65,Chipinge,Manicaland,0.24,medium
+-19.85,32.75,Chimanimani,Manicaland,0.24,medium
+-20.05,32.65,Chimanimani,Manicaland,0.23,medium
+-20.25,32.75,Chipinge,Manicaland,0.22,medium
+-21.05,31.75,Chiredzi,Masvingo,0.22,medium
+-22.15,31.55,Chiredzi,Masvingo,0.22,medium
+-16.45,32.25,Rushinga,Mashonaland Central,0.21,medium
+-20.15,32.75,Chipinge,Manicaland,0.21,medium
+-18.15,32.85,Nyanga,Manicaland,0.21,medium
+-20.75,31.55,Chiredzi,Masvingo,0.21,medium
+-17.55,30.15,Makonde,Mashonaland West,0.21,medium
+-20.05,32.85,Chimanimani,Manicaland,0.21,medium
+-19.85,32.85,Chimanimani,Manicaland,0.21,low
+-21.15,31.45,Chiredzi,Masvingo,0.2,low
+-18.75,32.85,Mutasa,Manicaland,0.2,low
+-16.55,32.05,Rushinga,Mashonaland Central,0.2,low
+-21.05,31.65,Chiredzi,Masvingo,0.19,low
+-21.85,31.05,Mwenezi,Masvingo,0.19,low
+-16.45,32.15,Rushinga,Mashonaland Central,0.19,low
+-19.95,32.85,Chimanimani,Manicaland,0.19,low
+-21.15,31.75,Chiredzi,Masvingo,0.19,low
+-18.55,26.25,Hwange,Matabeleland North,0.18,low
+-19.75,32.95,Chimanimani,Manicaland,0.18,low
+-16.45,29.55,Hurungwe,Mashonaland West,0.18,low
+-21.15,31.55,Chiredzi,Masvingo,0.18,low
+-19.45,32.75,Chimanimani,Manicaland,0.18,low
+-19.85,32.95,Chimanimani,Manicaland,0.17,low
+-19.15,29.65,Kwekwe,Midlands,0.16,low
+-19.95,32.65,Chimanimani,Manicaland,0.16,low
+-16.45,29.45,Hurungwe,Mashonaland West,0.16,low
+-16.75,30.25,Makonde,Mashonaland West,0.16,low
+-18.35,32.75,Nyanga,Manicaland,0.16,low
+-17.95,32.85,Nyanga,Manicaland,0.15,low
+-17.45,32.55,Mutoko,Mashonaland East,0.14,low
+-17.85,32.75,Nyanga,Manicaland,0.13,low
+-19.55,32.85,Chimanimani,Manicaland,0.13,low
+-20.05,32.95,Chimanimani,Manicaland,0.13,low
+-18.45,31.85,Makoni,Manicaland,0.13,low
+-17.25,30.35,Zvimba,Mashonaland West,0.13,low
+-16.55,31.95,Rushinga,Mashonaland Central,0.13,low
+-22.15,29.85,Beitbridge,Matabeleland South,0.13,low
+-19.15,32.75,Mutare,Manicaland,0.13,low
+-18.45,32.65,Nyanga,Manicaland,0.13,low
+-18.05,32.75,Nyanga,Manicaland,0.12,low
+-17.45,32.25,Mutoko,Mashonaland East,0.12,low
+-20.15,32.85,Chipinge,Manicaland,0.12,low
+-18.05,32.85,Nyanga,Manicaland,0.12,low
+-16.75,30.85,Guruve,Mashonaland Central,0.12,low
+-16.85,31.45,Shamva,Mashonaland Central,0.12,low
+-18.25,32.95,Nyanga,Manicaland,0.11,low
+-18.45,32.75,Nyanga,Manicaland,0.11,low
+-20.25,29.75,Insiza,Matabeleland South,0.11,low
+-20.35,32.85,Chipinge,Manicaland,0.11,low
+-21.95,29.75,Beitbridge,Matabeleland South,0.11,low
+-18.25,29.95,Sanyati,Mashonaland West,0.11,low
+-17.45,30.25,Zvimba,Mashonaland West,0.11,low
+-18.35,26.45,Hwange,Matabeleland North,0.1,low
+-21.05,31.55,Chiredzi,Masvingo,0.1,low
+-18.75,32.75,Mutasa,Manicaland,0.1,low
+-21.15,31.65,Chiredzi,Masvingo,0.1,low
+-18.65,32.85,Mutasa,Manicaland,0.1,low
+-19.35,32.75,Mutare,Manicaland,0.1,low
+-22.15,29.95,Beitbridge,Matabeleland South,0.1,low
+-21.15,31.35,Chiredzi,Masvingo,0.1,low
+-16.75,29.65,Hurungwe,Mashonaland West,0.1,low
+-18.35,32.65,Nyanga,Manicaland,0.1,low
+-20.25,32.55,Chipinge,Manicaland,0.09,low
+-16.55,29.45,Hurungwe,Mashonaland West,0.09,low
+-20.35,32.75,Chipinge,Manicaland,0.09,low
+-17.85,32.85,Nyanga,Manicaland,0.09,low
+-18.65,31.45,Hwedza,Mashonaland East,0.09,low
+-19.05,32.85,Mutare,Manicaland,0.09,low
+-20.25,32.65,Chipinge,Manicaland,0.09,low
+-16.75,29.55,Hurungwe,Mashonaland West,0.08,low
+-20.35,32.55,Chipinge,Manicaland,0.08,low
+-18.25,31.55,Marondera,Mashonaland East,0.08,low
+-19.05,32.75,Mutare,Manicaland,0.08,low
+-22.25,31.35,Chiredzi,Masvingo,0.08,low
+-20.65,29.75,Mberengwa,Midlands,0.08,low
+-20.25,32.85,Chipinge,Manicaland,0.08,low
+-20.45,32.75,Chipinge,Manicaland,0.08,low
+-17.85,31.05,Harare,Harare,0.08,low
+-21.25,31.45,Mwenezi,Masvingo,0.08,low
+-22.45,31.35,Chiredzi,Masvingo,0.08,low
+-19.05,29.65,Kwekwe,Midlands,0.08,low
+-19.75,32.85,Chimanimani,Manicaland,0.08,low
+-21.25,31.65,Chiredzi,Masvingo,0.08,low
+-16.55,29.55,Hurungwe,Mashonaland West,0.08,low
+-20.15,32.55,Chipinge,Manicaland,0.08,low
+-20.75,31.85,Chiredzi,Masvingo,0.08,low
+-17.85,32.65,Nyanga,Manicaland,0.08,low
+-20.35,32.65,Chipinge,Manicaland,0.08,low
+-17.25,30.45,Zvimba,Mashonaland West,0.08,low
+-19.35,29.05,Bubi,Matabeleland North,0.08,low
+-17.55,32.05,Mutoko,Mashonaland East,0.08,low
+-19.95,33.05,Chimanimani,Manicaland,0.08,low
+-17.55,30.25,Zvimba,Mashonaland West,0.08,low
+-17.65,30.15,Zvimba,Mashonaland West,0.08,low
+-17.55,30.45,Zvimba,Mashonaland West,0.08,low
+-22.15,30.05,Beitbridge,Matabeleland South,0.08,low
+-19.65,30.35,Shurugwi,Midlands,0.07,low
+-16.65,29.65,Hurungwe,Mashonaland West,0.07,low
+-17.45,30.05,Makonde,Mashonaland West,0.07,low
+-17.45,31.75,Uzumba Maramba Pfungwe,Mashonaland East,0.07,low
+-21.95,30.95,Mwenezi,Masvingo,0.07,low
+-16.55,32.15,Rushinga,Mashonaland Central,0.07,low
+-18.55,31.55,Hwedza,Mashonaland East,0.07,low
+-19.25,31.05,Gutu,Masvingo,0.07,low
+-19.75,32.75,Chimanimani,Manicaland,0.07,low
+-17.65,30.85,Mazowe,Mashonaland Central,0.07,low
+-21.05,31.45,Chiredzi,Masvingo,0.07,low
+-19.65,32.85,Chimanimani,Manicaland,0.07,low
+-17.65,31.95,Murehwa,Mashonaland East,0.07,low
+-20.35,28.75,Umzingwane,Matabeleland South,0.07,low
+-16.75,32.05,Rushinga,Mashonaland Central,0.07,low
+-22.15,31.65,Chiredzi,Masvingo,0.07,low
+-18.05,32.65,Nyanga,Manicaland,0.07,low
+-17.45,28.25,Gokwe North,Midlands,0.07,low
+-16.75,32.45,Uzumba Maramba Pfungwe,Mashonaland East,0.06,low
+-17.65,30.65,Zvimba,Mashonaland West,0.06,low
+-19.95,32.55,Chipinge,Manicaland,0.06,low
+-19.85,32.65,Chimanimani,Manicaland,0.06,low
+-21.65,31.15,Mwenezi,Masvingo,0.06,low
+-18.25,32.45,Nyanga,Manicaland,0.06,low
+-18.35,32.55,Nyanga,Manicaland,0.06,low
+-20.45,32.65,Chipinge,Manicaland,0.06,low
+-17.35,30.35,Zvimba,Mashonaland West,0.06,low
+-16.75,30.35,Makonde,Mashonaland West,0.06,low
+-18.45,26.55,Hwange,Matabeleland North,0.06,low
+-19.35,28.25,Bubi,Matabeleland North,0.06,low
+-20.85,31.95,Chiredzi,Masvingo,0.06,low
+-18.85,32.05,Makoni,Manicaland,0.06,low
+-17.55,32.15,Mutoko,Mashonaland East,0.06,low
+-18.85,30.35,Kwekwe,Midlands,0.06,low
+-18.35,26.55,Hwange,Matabeleland North,0.06,low
+-21.75,31.05,Mwenezi,Masvingo,0.06,low
+-22.25,29.95,Beitbridge Urban,Matabeleland South,0.06,low
+-16.55,32.25,Rushinga,Mashonaland Central,0.06,low
+-18.55,31.25,Hwedza,Mashonaland East,0.06,low
+-19.45,30.65,Chirumhanzu,Midlands,0.06,low
+-16.75,29.75,Hurungwe,Mashonaland West,0.06,low
+-17.55,32.25,Mutoko,Mashonaland East,0.06,low
+-20.75,31.75,Chiredzi,Masvingo,0.06,low
+-19.45,29.85,Gweru,Midlands,0.06,low
+-17.05,29.05,Hurungwe,Mashonaland West,0.06,low
+-18.55,32.55,Mutasa,Manicaland,0.06,low
+-17.75,31.45,Goromonzi,Mashonaland East,0.06,low
+-18.85,30.25,Kwekwe,Midlands,0.06,low
+-16.85,31.75,Mount Darwin,Mashonaland Central,0.06,low
+-20.05,32.55,Chipinge,Manicaland,0.06,low
+-18.05,32.15,Makoni,Manicaland,0.06,low
+-16.65,29.55,Hurungwe,Mashonaland West,0.06,low
+-21.75,31.15,Mwenezi,Masvingo,0.06,low
+-18.45,26.45,Hwange,Matabeleland North,0.06,low
+-21.55,31.05,Mwenezi,Masvingo,0.06,low
+-18.85,30.65,Chikomba,Mashonaland East,0.06,low
+-18.95,30.65,Chirumhanzu,Midlands,0.06,low
+-21.25,31.55,Mwenezi,Masvingo,0.06,low
+-18.15,32.95,Nyanga,Manicaland,0.06,low
+-16.75,32.35,Uzumba Maramba Pfungwe,Mashonaland East,0.06,low
+-17.55,31.75,Murehwa,Mashonaland East,0.06,low
+-19.65,32.95,Chimanimani,Manicaland,0.05,low
+-20.85,31.75,Chiredzi,Masvingo,0.05,low
+-17.95,31.85,Murehwa,Mashonaland East,0.05,low
+-16.55,32.45,Rushinga,Mashonaland Central,0.05,low
+-17.65,28.25,Gokwe North,Midlands,0.05,low
+-22.45,31.25,Chiredzi,Masvingo,0.05,low
+-19.45,29.75,Gweru,Midlands,0.05,low
+-22.05,31.65,Chiredzi,Masvingo,0.05,low
+-16.65,32.35,Rushinga,Mashonaland Central,0.05,low
+-16.95,31.45,Shamva,Mashonaland Central,0.05,low
+-18.45,31.75,Marondera,Mashonaland East,0.05,low
+-16.45,32.05,Mount Darwin,Mashonaland Central,0.05,low
+-16.45,31.15,Centenary/ Muzarabani,Mashonaland Central,0.05,low
+-17.45,32.15,Mutoko,Mashonaland East,0.05,low
+-17.95,32.65,Nyanga,Manicaland,0.05,low
+-17.45,28.15,Binga,Matabeleland North,0.05,low
+-16.45,32.35,Rushinga,Mashonaland Central,0.05,low
+-18.65,29.85,Mhondoro-Ngezi,Mashonaland West,0.05,low
+-21.05,31.35,Chiredzi,Masvingo,0.05,low
+-19.15,30.05,Gweru,Midlands,0.05,low
+-18.65,30.95,Chikomba,Mashonaland East,0.05,low
+-19.55,32.75,Chimanimani,Manicaland,0.05,low
+-18.25,30.85,Seke,Mashonaland East,0.05,low
+-17.65,32.95,Nyanga,Manicaland,0.05,low
+-20.15,28.85,Umzingwane,Matabeleland South,0.05,low
+-16.55,31.45,Mount Darwin,Mashonaland Central,0.05,low
+-20.95,31.85,Chiredzi,Masvingo,0.05,low
+-18.95,30.35,Kwekwe,Midlands,0.05,low
+-16.75,31.95,Mount Darwin,Mashonaland Central,0.05,low
+-20.75,31.65,Chiredzi,Masvingo,0.05,low
+-16.85,31.35,Bindura,Mashonaland Central,0.05,low
+-19.05,30.35,Chirumhanzu,Midlands,0.05,low
+-19.55,29.55,Gweru,Midlands,0.05,low
+-16.55,32.35,Rushinga,Mashonaland Central,0.05,low
+-17.55,31.95,Mutoko,Mashonaland East,0.05,low
+-20.95,31.75,Chiredzi,Masvingo,0.05,low
+-20.85,31.45,Chiredzi,Masvingo,0.05,low
+-16.65,29.75,Hurungwe,Mashonaland West,0.05,low
+-22.05,31.55,Chiredzi,Masvingo,0.05,low
+-16.85,29.05,Kariba,Mashonaland West,0.05,low
+-17.65,30.05,Zvimba,Mashonaland West,0.05,low
+-16.55,29.35,Hurungwe,Mashonaland West,0.05,low
+-16.85,32.65,Mudzi,Mashonaland East,0.05,low
+-20.25,28.15,Bulilima,Matabeleland South,0.05,low
+-19.05,29.75,Kwekwe,Midlands,0.05,low
+-19.05,30.25,Kwekwe,Midlands,0.05,low
+-20.75,30.25,Mberengwa,Midlands,0.05,low
+-17.85,31.15,Harare,Harare,0.05,low
+-17.55,30.55,Zvimba,Mashonaland West,0.05,low
+-20.05,29.55,Insiza,Matabeleland South,0.05,low
+-19.35,30.65,Chirumhanzu,Midlands,0.05,low
+-18.55,32.65,Mutasa,Manicaland,0.05,low
+-18.25,32.85,Nyanga,Manicaland,0.05,low
+-18.75,31.25,Chikomba,Mashonaland East,0.05,low
+-17.95,32.95,Nyanga,Manicaland,0.05,low
+-16.75,31.55,Mount Darwin,Mashonaland Central,0.05,low
+-17.35,30.65,Mazowe,Mashonaland Central,0.05,low
+-17.85,31.85,Murehwa,Mashonaland East,0.05,low
+-19.55,30.35,Shurugwi,Midlands,0.05,low
+-17.35,30.45,Zvimba,Mashonaland West,0.05,low
+-16.85,29.15,Hurungwe,Mashonaland West,0.05,low
+-18.15,32.55,Nyanga,Manicaland,0.05,low
+-17.95,30.95,Harare Rural,Harare,0.05,low
+-19.65,30.75,Gutu,Masvingo,0.04,low
+-17.65,32.05,Mutoko,Mashonaland East,0.04,low
+-20.75,28.25,Matobo,Matabeleland South,0.04,low
+-18.85,30.15,Kwekwe,Midlands,0.04,low
+-19.05,30.65,Chirumhanzu,Midlands,0.04,low
+-22.15,31.45,Chiredzi,Masvingo,0.04,low
+-16.65,30.15,Makonde,Mashonaland West,0.04,low
+-17.45,30.15,Makonde,Mashonaland West,0.04,low
+-19.05,29.85,Kwekwe,Midlands,0.04,low
+-16.85,29.55,Hurungwe,Mashonaland West,0.04,low
+-21.05,31.85,Chiredzi,Masvingo,0.04,low
+-18.95,29.75,Kwekwe,Midlands,0.04,low
+-16.45,29.65,Hurungwe,Mashonaland West,0.04,low
+-19.15,31.15,Chikomba,Mashonaland East,0.04,low
+-18.15,32.75,Nyanga,Manicaland,0.04,low
+-18.75,30.35,Mhondoro-Ngezi,Mashonaland West,0.04,low
+-18.75,30.95,Chikomba,Mashonaland East,0.04,low
+-18.35,31.95,Makoni,Manicaland,0.04,low
+-18.35,31.85,Marondera,Mashonaland East,0.04,low
+-22.25,30.05,Beitbridge Urban,Matabeleland South,0.04,low
+-18.25,32.65,Nyanga,Manicaland,0.04,low
+-17.35,31.05,Mazowe,Mashonaland Central,0.04,low
+-19.75,29.85,Gweru,Midlands,0.04,low
+-18.95,31.85,Hwedza,Mashonaland East,0.04,low
+-20.65,29.85,Mberengwa,Midlands,0.04,low
+-16.35,29.25,Hurungwe,Mashonaland West,0.04,low
+-19.85,29.85,Shurugwi,Midlands,0.04,low
+-17.75,30.65,Zvimba,Mashonaland West,0.04,low
+-17.45,32.65,Mutoko,Mashonaland East,0.04,low
+-19.35,29.85,Gweru,Midlands,0.04,low
+-16.85,30.15,Makonde,Mashonaland West,0.04,low
+-16.65,30.85,Guruve,Mashonaland Central,0.04,low
+-18.95,30.15,Kwekwe,Midlands,0.04,low
+-17.15,30.55,Zvimba,Mashonaland West,0.04,low
+-18.65,31.25,Chikomba,Mashonaland East,0.04,low
+-19.25,29.55,Gweru,Midlands,0.04,low
+-17.95,31.35,Goromonzi,Mashonaland East,0.04,low
+-18.65,31.65,Hwedza,Mashonaland East,0.04,low
+-18.25,31.65,Marondera,Mashonaland East,0.04,low
+-16.85,30.25,Makonde,Mashonaland West,0.04,low
+-17.75,30.45,Zvimba,Mashonaland West,0.04,low
+-17.45,30.35,Zvimba,Mashonaland West,0.04,low
+-17.75,32.15,Mutoko,Mashonaland East,0.04,low
+-18.25,32.75,Nyanga,Manicaland,0.04,low
+-22.05,31.45,Chiredzi,Masvingo,0.04,low
+-18.75,30.85,Chikomba,Mashonaland East,0.04,low
+-17.05,32.05,Uzumba Maramba Pfungwe,Mashonaland East,0.04,low
+-16.65,30.95,Guruve,Mashonaland Central,0.04,low
+-17.55,30.05,Makonde,Mashonaland West,0.04,low
+-18.25,31.85,Marondera,Mashonaland East,0.04,low
+-17.75,30.25,Zvimba,Mashonaland West,0.04,low
+-18.35,26.35,Hwange,Matabeleland North,0.04,low
+-18.65,31.35,Chikomba,Mashonaland East,0.04,low
+-20.05,30.45,Masvingo,Masvingo,0.04,low
+-17.75,31.95,Murehwa,Mashonaland East,0.04,low
+-18.65,29.95,Mhondoro-Ngezi,Mashonaland West,0.04,low
+-19.45,30.35,Chirumhanzu,Midlands,0.04,low
+-16.65,30.25,Makonde,Mashonaland West,0.04,low
+-20.85,31.65,Chiredzi,Masvingo,0.04,low
+-21.85,30.95,Mwenezi,Masvingo,0.04,low
+-16.85,30.35,Makonde,Mashonaland West,0.04,low
+-17.85,30.95,Harare,Harare,0.04,low
+-19.85,30.55,Masvingo,Masvingo,0.04,low
+-17.95,32.05,Murehwa,Mashonaland East,0.04,low
+-17.35,30.25,Zvimba,Mashonaland West,0.04,low
+-19.75,33.05,Chimanimani,Manicaland,0.04,low
+-17.55,32.35,Mutoko,Mashonaland East,0.04,low
+-17.65,30.45,Zvimba,Mashonaland West,0.04,low
+-16.55,30.85,Centenary/ Muzarabani,Mashonaland Central,0.04,low
+-16.55,30.65,Guruve,Mashonaland Central,0.04,low
+-18.45,32.85,Mutasa,Manicaland,0.04,low
+-18.55,31.75,Marondera,Mashonaland East,0.04,low
+-18.25,32.55,Nyanga,Manicaland,0.04,low
+-16.65,32.05,Rushinga,Mashonaland Central,0.04,low
+-17.95,32.45,Makoni,Manicaland,0.04,low
+-16.85,32.45,Mudzi,Mashonaland East,0.04,low
+-16.25,29.85,Hurungwe,Mashonaland West,0.04,low
+-18.95,30.05,Kwekwe,Midlands,0.04,low
+-16.65,31.95,Mount Darwin,Mashonaland Central,0.04,low
+-18.05,32.95,Nyanga,Manicaland,0.04,low
+-16.65,30.75,Guruve,Mashonaland Central,0.04,low
+-18.35,31.55,Marondera,Mashonaland East,0.04,low
+-17.35,30.15,Makonde,Mashonaland West,0.04,low
+-16.75,30.15,Makonde,Mashonaland West,0.04,low
+-16.55,30.35,Makonde,Mashonaland West,0.04,low
+-19.75,29.95,Shurugwi,Midlands,0.04,low
+-17.75,31.85,Murehwa,Mashonaland East,0.04,low
+-17.65,30.35,Zvimba,Mashonaland West,0.04,low
+-17.85,30.75,Zvimba,Mashonaland West,0.04,low
+-17.05,30.05,Makonde,Mashonaland West,0.04,low
+-19.95,29.85,Shurugwi,Midlands,0.04,low
+-17.55,30.35,Zvimba,Mashonaland West,0.04,low
+-16.75,31.15,Centenary/ Muzarabani,Mashonaland Central,0.04,low
+-18.55,30.05,Mhondoro-Ngezi,Mashonaland West,0.04,low
+-17.45,30.45,Zvimba,Mashonaland West,0.04,low
+-19.35,30.55,Chirumhanzu,Midlands,0.04,low
+-18.35,31.75,Marondera,Mashonaland East,0.04,low
+-18.85,32.65,Mutasa,Manicaland,0.04,low
+-21.15,31.25,Chiredzi,Masvingo,0.04,low
+-18.25,30.45,Chegutu,Mashonaland West,0.04,low
+-17.75,31.35,Goromonzi,Mashonaland East,0.04,low
+-17.75,32.05,Murehwa,Mashonaland East,0.04,low
+-21.95,31.05,Mwenezi,Masvingo,0.04,low
+-17.65,30.25,Zvimba,Mashonaland West,0.04,low
+-22.25,31.25,Chiredzi,Masvingo,0.04,low
+-16.75,31.85,Mount Darwin,Mashonaland Central,0.04,low
+-17.75,32.65,Nyanga,Manicaland,0.04,low
+-16.65,30.35,Makonde,Mashonaland West,0.04,low
+-18.55,31.65,Hwedza,Mashonaland East,0.04,low
+-20.95,31.35,Chiredzi,Masvingo,0.04,low
+-17.55,31.85,Murehwa,Mashonaland East,0.04,low
+-22.35,31.45,Chiredzi,Masvingo,0.04,low
+-22.25,31.45,Chiredzi,Masvingo,0.04,low
+-20.95,31.65,Chiredzi,Masvingo,0.04,low
+-18.95,30.55,Chirumhanzu,Midlands,0.04,low
+-21.35,30.65,Mwenezi,Masvingo,0.04,low
+-20.35,32.35,Chipinge,Manicaland,0.04,low
+-18.65,32.75,Mutasa,Manicaland,0.04,low
+-18.95,29.85,Kwekwe,Midlands,0.04,low
+-16.45,31.95,Mount Darwin,Mashonaland Central,0.04,low
+-21.25,31.35,Mwenezi,Masvingo,0.04,low
+-16.15,30.45,Mbire,Mashonaland Central,0.04,low
+-18.55,31.35,Hwedza,Mashonaland East,0.04,low
+-19.05,30.15,Kwekwe,Midlands,0.04,low
+-19.35,30.75,Chirumhanzu,Midlands,0.04,low
+-21.45,31.65,Chiredzi,Masvingo,0.04,low
+-20.15,31.15,Masvingo,Masvingo,0.03,low
+-21.35,31.45,Chiredzi,Masvingo,0.03,low
+-19.25,32.75,Mutare,Manicaland,0.03,low
+-20.25,28.65,Umguza,Matabeleland North,0.03,low
+-17.25,30.75,Mazowe,Mashonaland Central,0.03,low
+-18.35,32.85,Nyanga,Manicaland,0.03,low
+-20.55,29.75,Mberengwa,Midlands,0.03,low
+-22.15,29.55,Beitbridge,Matabeleland South,0.03,low
+-17.55,31.65,Murehwa,Mashonaland East,0.03,low
+-19.15,29.75,Kwekwe,Midlands,0.03,low
+-20.45,28.05,Bulilima,Matabeleland South,0.03,low
+-16.35,30.35,Makonde,Mashonaland West,0.03,low
+-18.85,32.75,Mutasa,Manicaland,0.03,low
+-20.85,31.55,Chiredzi,Masvingo,0.03,low
+-19.05,30.55,Chirumhanzu,Midlands,0.03,low
+-18.85,30.55,Mhondoro-Ngezi,Mashonaland West,0.03,low
+-18.75,31.35,Chikomba,Mashonaland East,0.03,low
+-18.45,31.15,Marondera,Mashonaland East,0.03,low
+-17.45,32.05,Mutoko,Mashonaland East,0.03,low
+-18.15,32.45,Makoni,Manicaland,0.03,low
+-18.55,32.75,Mutasa,Manicaland,0.03,low
+-17.85,32.55,Makoni,Manicaland,0.03,low
+-17.35,32.25,Mutoko,Mashonaland East,0.03,low
+-17.95,32.55,Makoni,Manicaland,0.03,low
+-18.05,32.55,Makoni,Manicaland,0.03,low
+-19.85,29.35,Insiza,Matabeleland South,0.03,low
+-20.85,31.85,Chiredzi,Masvingo,0.03,low
+-17.25,30.65,Zvimba,Mashonaland West,0.03,low
+-18.25,30.95,Seke,Mashonaland East,0.03,low
+-18.25,30.05,Mhondoro-Ngezi,Mashonaland West,0.03,low
+-17.55,31.05,Mazowe,Mashonaland Central,0.03,low
+-21.35,31.55,Chiredzi,Masvingo,0.03,low
+-16.45,30.65,Guruve,Mashonaland Central,0.03,low
+-18.85,29.95,Kwekwe,Midlands,0.03,low
+-20.45,29.25,Insiza,Matabeleland South,0.03,low
+-17.15,30.35,Zvimba,Mashonaland West,0.03,low
+-20.05,33.05,Chimanimani,Manicaland,0.03,low
+-18.85,30.75,Chikomba,Mashonaland East,0.03,low
+-16.65,32.15,Rushinga,Mashonaland Central,0.03,low
+-17.85,32.95,Nyanga,Manicaland,0.03,low
+-17.75,30.95,Harare,Harare,0.03,low
+-21.25,31.75,Chiredzi,Masvingo,0.03,low
+-16.35,29.55,Hurungwe,Mashonaland West,0.03,low
+-16.65,31.25,Centenary/ Muzarabani,Mashonaland Central,0.03,low
+-17.05,31.35,Shamva,Mashonaland Central,0.03,low
+-21.95,31.15,Chiredzi,Masvingo,0.03,low
+-21.75,29.65,Beitbridge,Matabeleland South,0.03,low
+-17.75,32.75,Nyanga,Manicaland,0.03,low
+-22.35,31.15,Chiredzi,Masvingo,0.03,low
+-17.45,31.85,Murehwa,Mashonaland East,0.03,low
+-17.35,30.85,Mazowe,Mashonaland Central,0.03,low
+-20.75,29.05,Gwanda,Matabeleland South,0.03,low
+-18.55,31.85,Makoni,Manicaland,0.03,low
+-17.45,31.95,Mutoko,Mashonaland East,0.03,low
+-19.05,32.65,Mutare Urban,Manicaland,0.03,low
+-17.05,32.15,Mutoko,Mashonaland East,0.03,low
+-17.15,30.45,Zvimba,Mashonaland West,0.03,low
+-19.95,29.75,Gweru,Midlands,0.03,low
+-18.05,32.45,Makoni,Manicaland,0.03,low
+-17.55,30.75,Mazowe,Mashonaland Central,0.03,low
+-17.05,30.95,Mazowe,Mashonaland Central,0.03,low
+-19.25,29.75,Gweru,Midlands,0.03,low
+-18.15,33.05,Nyanga,Manicaland,0.03,low
+-19.85,32.55,Chimanimani,Manicaland,0.03,low
+-18.15,31.65,Marondera,Mashonaland East,0.03,low
+-16.55,31.35,Mount Darwin,Mashonaland Central,0.03,low
+-18.25,33.05,Mutasa,Manicaland,0.03,low
+-18.55,29.85,Mhondoro-Ngezi,Mashonaland West,0.03,low
+-20.45,32.45,Chipinge,Manicaland,0.03,low
+-16.35,29.45,Hurungwe,Mashonaland West,0.03,low
+-20.25,29.85,Zvishavane,Midlands,0.03,low
+-19.55,29.75,Gweru,Midlands,0.03,low
+-17.75,32.55,Nyanga,Manicaland,0.03,low
+-17.35,31.55,Shamva,Mashonaland Central,0.03,low
+-20.05,31.25,Masvingo,Masvingo,0.03,low
+-16.45,30.55,Guruve,Mashonaland Central,0.03,low
+-18.05,31.05,Seke,Mashonaland East,0.03,low
+-17.75,32.85,Nyanga,Manicaland,0.03,low
+-18.45,31.95,Makoni,Manicaland,0.03,low
+-17.65,30.75,Zvimba,Mashonaland West,0.03,low
+-19.85,33.05,Chimanimani,Manicaland,0.03,low
+-18.15,32.65,Nyanga,Manicaland,0.03,low
+-20.65,29.95,Mberengwa,Midlands,0.03,low
+-19.25,30.95,Gutu,Masvingo,0.03,low
+-17.95,31.75,Murehwa,Mashonaland East,0.03,low
+-17.85,31.95,Murehwa,Mashonaland East,0.03,low
+-17.65,32.75,Nyanga,Manicaland,0.03,low
+-16.85,30.55,Guruve,Mashonaland Central,0.03,low
+-17.25,30.55,Zvimba,Mashonaland West,0.03,low
+-20.15,30.65,Masvingo,Masvingo,0.03,low
+-18.65,31.55,Hwedza,Mashonaland East,0.03,low
+-17.65,33.05,Nyanga,Manicaland,0.03,low
+-17.75,30.75,Zvimba,Mashonaland West,0.03,low
+-16.25,29.45,Hurungwe,Mashonaland West,0.03,low
+-19.15,29.85,Gweru,Midlands,0.03,low
+-20.65,31.55,Chiredzi,Masvingo,0.03,low
+-20.15,32.95,Chimanimani,Manicaland,0.03,low
+-19.35,31.05,Gutu,Masvingo,0.03,low
+-18.15,32.05,Makoni,Manicaland,0.03,low
+-16.75,32.25,Rushinga,Mashonaland Central,0.03,low
+-17.45,30.65,Mazowe,Mashonaland Central,0.03,low
+-16.25,29.95,Hurungwe,Mashonaland West,0.03,low
+-19.65,32.75,Chimanimani,Manicaland,0.03,low
+-19.45,30.05,Gweru,Midlands,0.03,low
+-18.65,32.05,Makoni,Manicaland,0.03,low
+-19.75,32.65,Chimanimani,Manicaland,0.03,low
+-16.25,30.05,Hurungwe,Mashonaland West,0.03,low
+-18.85,32.55,Mutasa,Manicaland,0.03,low
+-18.15,30.35,Chegutu,Mashonaland West,0.03,low
+-19.25,32.85,Mutare,Manicaland,0.03,low
+-19.15,32.65,Mutare,Manicaland,0.03,low
+-18.95,31.15,Chikomba,Mashonaland East,0.03,low
+-22.25,31.55,Chiredzi,Masvingo,0.03,low
+-16.45,29.35,Hurungwe,Mashonaland West,0.03,low
+-20.25,29.55,Insiza,Matabeleland South,0.03,low
+-16.35,29.85,Hurungwe,Mashonaland West,0.03,low
+-17.55,28.25,Gokwe North,Midlands,0.03,low
+-19.05,30.95,Chikomba,Mashonaland East,0.03,low
+-16.45,29.75,Hurungwe,Mashonaland West,0.03,low
+-19.05,30.45,Chirumhanzu,Midlands,0.03,low
+-16.65,31.85,Mount Darwin,Mashonaland Central,0.03,low
+-17.55,32.45,Mutoko,Mashonaland East,0.03,low
+-18.65,31.05,Chikomba,Mashonaland East,0.03,low
+-20.25,29.65,Insiza,Matabeleland South,0.03,low
+-21.35,31.35,Mwenezi,Masvingo,0.03,low
+-19.35,29.75,Gweru,Midlands,0.03,low
+-19.25,30.75,Chirumhanzu,Midlands,0.03,low
+-16.75,32.15,Rushinga,Mashonaland Central,0.03,low
+-17.05,32.55,Mudzi,Mashonaland East,0.03,low
+-17.65,32.45,Mutoko,Mashonaland East,0.03,low
+-18.75,31.15,Chikomba,Mashonaland East,0.03,low
+-20.45,30.95,Masvingo,Masvingo,0.03,low
+-16.55,29.75,Hurungwe,Mashonaland West,0.03,low
+-16.95,30.25,Makonde,Mashonaland West,0.03,low
+-16.85,30.85,Guruve,Mashonaland Central,0.03,low
+-18.95,30.95,Chikomba,Mashonaland East,0.03,low
+-17.95,31.05,Harare Rural,Harare,0.03,low
+-18.25,31.45,Marondera,Mashonaland East,0.03,low
+-17.35,31.95,Uzumba Maramba Pfungwe,Mashonaland East,0.03,low
+-19.35,29.95,Gweru,Midlands,0.03,low
+-17.75,30.85,Zvimba,Mashonaland West,0.03,low
+-18.75,30.05,Kwekwe,Midlands,0.03,low
+-19.95,29.45,Insiza,Matabeleland South,0.03,low
+-18.55,32.85,Mutasa,Manicaland,0.03,low
+-18.95,30.75,Chikomba,Mashonaland East,0.03,low
+-16.45,31.85,Mount Darwin,Mashonaland Central,0.03,low
+-20.85,29.85,Mberengwa,Midlands,0.03,low
+-21.45,30.85,Mwenezi,Masvingo,0.03,low
+-17.85,32.15,Makoni,Manicaland,0.03,low
+-16.95,30.35,Makonde,Mashonaland West,0.03,low
+-18.95,30.45,Chirumhanzu,Midlands,0.03,low
+-19.75,30.25,Shurugwi,Midlands,0.03,low
+-18.75,30.25,Mhondoro-Ngezi,Mashonaland West,0.03,low
+-16.75,31.45,Mount Darwin,Mashonaland Central,0.03,low
+-16.95,31.35,Bindura,Mashonaland Central,0.03,low
+-18.45,31.45,Marondera,Mashonaland East,0.03,low
+-20.45,32.55,Chipinge,Manicaland,0.03,low
+-16.95,29.45,Hurungwe,Mashonaland West,0.03,low
+-20.65,29.65,Mberengwa,Midlands,0.03,low
+-16.95,30.15,Makonde,Mashonaland West,0.03,low
+-17.25,30.25,Makonde,Mashonaland West,0.03,low
+-16.95,31.75,Shamva,Mashonaland Central,0.03,low
+-20.35,29.95,Zvishavane,Midlands,0.03,low
+-16.75,31.75,Mount Darwin,Mashonaland Central,0.03,low
+-16.75,31.35,Mount Darwin,Mashonaland Central,0.03,low
+-16.85,29.75,Hurungwe,Mashonaland West,0.03,low
+-19.05,31.55,Chikomba,Mashonaland East,0.03,low
+-17.85,30.35,Zvimba,Mashonaland West,0.03,low
+-21.35,31.75,Chiredzi,Masvingo,0.03,low
+-18.85,30.95,Chikomba,Mashonaland East,0.03,low
+-18.15,31.05,Seke,Mashonaland East,0.03,low
+-18.95,32.65,Mutare Urban,Manicaland,0.03,low
+-16.85,30.95,Mazowe,Mashonaland Central,0.03,low
+-17.15,30.25,Makonde,Mashonaland West,0.03,low
+-20.05,30.55,Masvingo,Masvingo,0.03,low
+-16.55,30.75,Guruve,Mashonaland Central,0.03,low
+-17.15,30.95,Mazowe,Mashonaland Central,0.03,low
+-17.65,30.55,Zvimba,Mashonaland West,0.03,low
+-19.45,32.85,Chimanimani,Manicaland,0.03,low
+-16.85,31.55,Mount Darwin,Mashonaland Central,0.03,low
+-19.25,29.65,Gweru,Midlands,0.03,low
+-17.05,32.35,Mudzi,Mashonaland East,0.03,low
+-16.75,30.75,Guruve,Mashonaland Central,0.03,low
+-16.75,30.45,Makonde,Mashonaland West,0.03,low
+-18.85,30.45,Mhondoro-Ngezi,Mashonaland West,0.03,low
+-20.75,31.45,Chiredzi,Masvingo,0.03,low
+-20.25,28.75,Umzingwane,Matabeleland South,0.03,low
+-21.35,31.65,Chiredzi,Masvingo,0.03,low
+-17.35,30.75,Mazowe,Mashonaland Central,0.03,low
+-17.25,29.95,Makonde,Mashonaland West,0.03,low
+-17.25,30.05,Makonde,Mashonaland West,0.03,low
+-16.35,29.35,Hurungwe,Mashonaland West,0.03,low
+-19.35,32.85,Mutare,Manicaland,0.03,low
+-16.75,29.35,Hurungwe,Mashonaland West,0.03,low
+-19.35,31.15,Gutu,Masvingo,0.03,low
+-17.55,29.95,Makonde,Mashonaland West,0.03,low
+-19.15,30.25,Chirumhanzu,Midlands,0.03,low
+-16.85,32.35,Uzumba Maramba Pfungwe,Mashonaland East,0.03,low
+-17.35,32.45,Mutoko,Mashonaland East,0.03,low
+-18.85,29.75,Kwekwe,Midlands,0.03,low
+-18.55,32.45,Makoni,Manicaland,0.03,low
+-16.25,29.55,Hurungwe,Mashonaland West,0.03,low
+-20.65,31.45,Zaka,Masvingo,0.03,low
+-17.75,31.15,Harare,Harare,0.03,low
+-17.65,32.85,Nyanga,Manicaland,0.03,low
+-17.65,31.35,Goromonzi,Mashonaland East,0.03,low
+-17.55,30.85,Mazowe,Mashonaland Central,0.03,low
+-17.25,30.95,Mazowe,Mashonaland Central,0.03,low
+-22.05,29.85,Beitbridge,Matabeleland South,0.03,low
+-19.55,32.65,Chimanimani,Manicaland,0.03,low
+-16.65,32.25,Rushinga,Mashonaland Central,0.03,low
+-17.45,30.55,Zvimba,Mashonaland West,0.03,low
+-16.95,29.95,Hurungwe,Mashonaland West,0.03,low
+-17.35,30.05,Chinhoyi,Mashonaland West,0.03,low
+-17.35,32.55,Mutoko,Mashonaland East,0.03,low
+-16.35,29.65,Hurungwe,Mashonaland West,0.03,low
+-18.45,25.65,Hwange,Matabeleland North,0.03,low
+-19.25,30.15,Gweru,Midlands,0.03,low
+-19.15,30.75,Chikomba,Mashonaland East,0.03,low
+-18.45,31.65,Marondera,Mashonaland East,0.03,low
+-21.45,31.25,Mwenezi,Masvingo,0.03,low
+-17.85,29.45,Sanyati,Mashonaland West,0.03,low
+-17.75,30.15,Zvimba,Mashonaland West,0.03,low
+-18.05,30.75,Chegutu,Mashonaland West,0.03,low
+-20.55,29.85,Mberengwa,Midlands,0.03,low
+-17.15,32.15,Mutoko,Mashonaland East,0.03,low
+-16.25,30.35,Mbire,Mashonaland Central,0.03,low
+-18.95,29.95,Kwekwe,Midlands,0.03,low
+-20.65,30.25,Mberengwa,Midlands,0.03,low
+-18.45,32.05,Makoni,Manicaland,0.03,low
+-17.15,30.75,Mazowe,Mashonaland Central,0.03,low
+-20.45,28.65,Matobo,Matabeleland South,0.03,low
+-20.55,30.05,Mberengwa,Midlands,0.03,low
+-17.65,32.65,Nyanga,Manicaland,0.03,low
+-19.45,29.95,Gweru,Midlands,0.03,low
+-20.25,28.85,Umzingwane,Matabeleland South,0.03,low
+-17.85,32.45,Makoni,Manicaland,0.03,low
+-17.85,30.65,Chegutu,Mashonaland West,0.03,low
+-16.55,29.65,Hurungwe,Mashonaland West,0.03,low
+-17.75,29.15,Gokwe North,Midlands,0.03,low
+-18.65,30.45,Mhondoro-Ngezi,Mashonaland West,0.03,low
+-18.55,31.45,Hwedza,Mashonaland East,0.03,low
+-18.65,32.65,Mutasa,Manicaland,0.03,low
+-21.85,31.65,Chiredzi,Masvingo,0.03,low
+-19.15,29.55,Kwekwe,Midlands,0.03,low
+-17.95,30.65,Chegutu,Mashonaland West,0.03,low
+-20.95,31.15,Chiredzi,Masvingo,0.03,low
+-18.65,25.95,Hwange,Matabeleland North,0.03,low
+-20.95,31.55,Chiredzi,Masvingo,0.03,low
+-17.55,32.65,Nyanga,Manicaland,0.03,low
+-20.35,31.05,Masvingo,Masvingo,0.03,low
+-21.85,29.75,Beitbridge,Matabeleland South,0.03,low
+-17.95,30.35,Chegutu,Mashonaland West,0.03,low
+-16.45,29.95,Hurungwe,Mashonaland West,0.03,low
+-17.55,30.65,Mazowe,Mashonaland Central,0.03,low
+-16.65,29.45,Hurungwe,Mashonaland West,0.03,low
+-16.95,31.25,Bindura,Mashonaland Central,0.03,low
+-20.95,31.45,Chiredzi,Masvingo,0.03,low
+-16.65,32.45,Rushinga,Mashonaland Central,0.02,low
+-21.65,31.75,Chiredzi,Masvingo,0.02,low
+-17.35,32.35,Mutoko,Mashonaland East,0.02,low
+-16.55,31.25,Centenary/ Muzarabani,Mashonaland Central,0.02,low
+-18.15,30.85,Seke,Mashonaland East,0.02,low
+-16.65,32.75,Rushinga,Mashonaland Central,0.02,low
+-18.65,32.15,Makoni,Manicaland,0.02,low
+-18.75,32.45,Mutare,Manicaland,0.02,low
+-20.05,28.55,Umguza,Matabeleland North,0.02,low
+-22.15,31.35,Chiredzi,Masvingo,0.02,low
+-17.15,32.75,Mudzi,Mashonaland East,0.02,low
+-18.45,26.15,Hwange,Matabeleland North,0.02,low
+-22.05,31.05,Mwenezi,Masvingo,0.02,low
+-18.85,32.45,Mutare,Manicaland,0.02,low
+-20.35,29.05,Umzingwane,Matabeleland South,0.02,low
+-20.15,29.65,Insiza,Matabeleland South,0.02,low
+-16.45,32.45,Rushinga,Mashonaland Central,0.02,low
+-17.75,29.95,Zvimba,Mashonaland West,0.02,low
+-17.95,30.25,Chegutu,Mashonaland West,0.02,low
+-16.25,29.25,Hurungwe,Mashonaland West,0.02,low
+-18.65,30.75,Chikomba,Mashonaland East,0.02,low
+-18.75,30.55,Mhondoro-Ngezi,Mashonaland West,0.02,low
+-18.55,31.95,Makoni,Manicaland,0.02,low
+-21.85,30.85,Mwenezi,Masvingo,0.02,low
+-17.45,32.35,Mutoko,Mashonaland East,0.02,low
+-18.25,32.15,Makoni,Manicaland,0.02,low
+-17.05,31.25,Bindura,Mashonaland Central,0.02,low
+-20.65,31.65,Chiredzi,Masvingo,0.02,low
+-18.15,30.45,Chegutu,Mashonaland West,0.02,low
+-21.75,31.25,Chiredzi,Masvingo,0.02,low
+-17.75,32.25,Mutoko,Mashonaland East,0.02,low
+-18.25,31.35,Marondera,Mashonaland East,0.02,low
+-18.15,30.95,Seke,Mashonaland East,0.02,low
+-16.55,30.15,Makonde,Mashonaland West,0.02,low
+-18.75,30.45,Mhondoro-Ngezi,Mashonaland West,0.02,low
+-17.65,29.95,Makonde,Mashonaland West,0.02,low
+-16.75,30.95,Guruve,Mashonaland Central,0.02,low
+-20.55,29.65,Mberengwa,Midlands,0.02,low
+-17.75,31.75,Murehwa,Mashonaland East,0.02,low
+-18.65,30.35,Mhondoro-Ngezi,Mashonaland West,0.02,low
+-21.55,31.75,Chiredzi,Masvingo,0.02,low
+-18.95,32.45,Mutasa,Manicaland,0.02,low
+-17.05,31.65,Shamva,Mashonaland Central,0.02,low
+-20.15,29.05,Umzingwane,Matabeleland South,0.02,low
+-16.55,30.25,Makonde,Mashonaland West,0.02,low
+-17.85,30.55,Zvimba,Mashonaland West,0.02,low
+-18.55,31.15,Chikomba,Mashonaland East,0.02,low
+-20.05,30.75,Masvingo,Masvingo,0.02,low
+-19.05,29.55,Kwekwe,Midlands,0.02,low
+-19.05,30.05,Kwekwe,Midlands,0.02,low
+-21.95,31.65,Chiredzi,Masvingo,0.02,low
+-17.35,32.15,Mutoko,Mashonaland East,0.02,low
+-18.45,32.15,Makoni,Manicaland,0.02,low
+-17.85,31.35,Goromonzi,Mashonaland East,0.02,low
+-18.95,29.55,Kwekwe,Midlands,0.02,low
+-19.45,31.25,Gutu,Masvingo,0.02,low
+-18.85,32.15,Makoni,Manicaland,0.02,low
+-19.25,30.65,Chirumhanzu,Midlands,0.02,low
+-18.45,31.25,Marondera,Mashonaland East,0.02,low
+-17.25,31.85,Uzumba Maramba Pfungwe,Mashonaland East,0.02,low
+-16.95,30.45,Zvimba,Mashonaland West,0.02,low
+-17.05,30.55,Guruve,Mashonaland Central,0.02,low
+-18.55,29.95,Mhondoro-Ngezi,Mashonaland West,0.02,low
+-19.25,28.25,Bubi,Matabeleland North,0.02,low
+-18.65,30.05,Mhondoro-Ngezi,Mashonaland West,0.02,low
+-22.15,30.95,Beitbridge,Matabeleland South,0.02,low
+-16.95,30.55,Guruve,Mashonaland Central,0.02,low
+-18.45,30.15,Mhondoro-Ngezi,Mashonaland West,0.02,low
+-16.85,32.15,Uzumba Maramba Pfungwe,Mashonaland East,0.02,low
+-18.45,31.55,Hwedza,Mashonaland East,0.02,low
+-17.95,29.95,Chegutu,Mashonaland West,0.02,low
+-17.05,30.45,Zvimba,Mashonaland West,0.02,low
+-19.95,29.95,Shurugwi,Midlands,0.02,low
+-16.25,31.25,Centenary/ Muzarabani,Mashonaland Central,0.02,low
+-20.35,30.05,Zvishavane,Midlands,0.02,low
+-22.05,30.15,Beitbridge,Matabeleland South,0.02,low
+-18.65,30.15,Mhondoro-Ngezi,Mashonaland West,0.02,low
+-18.35,29.85,Kadoma Urban,Mashonaland West,0.02,low
+-17.45,32.45,Mutoko,Mashonaland East,0.02,low
+-16.95,30.85,Mazowe,Mashonaland Central,0.02,low
+-18.05,30.85,Seke,Mashonaland East,0.02,low
+-20.35,28.85,Umzingwane,Matabeleland South,0.02,low
+-19.05,29.95,Kwekwe,Midlands,0.02,low
+-18.75,32.65,Mutasa,Manicaland,0.02,low
+-17.95,31.15,Goromonzi,Mashonaland East,0.02,low
+-16.65,31.45,Mount Darwin,Mashonaland Central,0.02,low
+-18.55,26.15,Hwange,Matabeleland North,0.02,low
+-19.35,30.85,Gutu,Masvingo,0.02,low
+-18.95,32.35,Mutare,Manicaland,0.02,low
+-20.15,30.55,Masvingo,Masvingo,0.02,low
+-19.25,30.05,Gweru,Midlands,0.02,low
+-19.15,31.05,Chikomba,Mashonaland East,0.02,low
+-19.35,30.25,Chirumhanzu,Midlands,0.02,low
+-16.95,31.15,Mazowe,Mashonaland Central,0.02,low
+-19.45,31.05,Gutu,Masvingo,0.02,low
+-16.85,31.05,Mazowe,Mashonaland Central,0.02,low
+-18.95,31.95,Hwedza,Mashonaland East,0.02,low
+-16.45,30.45,Guruve,Mashonaland Central,0.02,low
+-16.85,29.65,Hurungwe,Mashonaland West,0.02,low
+-18.75,31.55,Hwedza,Mashonaland East,0.02,low
+-18.55,26.35,Hwange,Matabeleland North,0.02,low
+-18.05,29.95,Chegutu,Mashonaland West,0.02,low
+-17.85,29.55,Sanyati,Mashonaland West,0.02,low
+-18.35,31.65,Marondera,Mashonaland East,0.02,low
+-18.75,29.85,Kwekwe,Midlands,0.02,low
+-18.45,29.95,Mhondoro-Ngezi,Mashonaland West,0.02,low
+-20.95,30.35,Mberengwa,Midlands,0.02,low
+-22.05,30.05,Beitbridge,Matabeleland South,0.02,low
+-20.05,29.25,Insiza,Matabeleland South,0.02,low
+-19.25,29.95,Gweru,Midlands,0.02,low
+-17.35,31.35,Bindura,Mashonaland Central,0.02,low
+-18.05,29.75,Sanyati,Mashonaland West,0.02,low
+-19.25,28.35,Bubi,Matabeleland North,0.02,low
+-16.95,31.55,Shamva,Mashonaland Central,0.02,low
+-19.15,32.85,Mutare,Manicaland,0.02,low
+-18.45,32.55,Mutasa,Manicaland,0.02,low
+-17.45,30.85,Mazowe,Mashonaland Central,0.02,low
+-18.35,30.35,Chegutu,Mashonaland West,0.02,low
+-19.45,31.45,Gutu,Masvingo,0.02,low
+-17.35,32.65,Mudzi,Mashonaland East,0.02,low
+-20.55,29.55,Insiza,Matabeleland South,0.02,low
+-18.75,32.15,Makoni,Manicaland,0.02,low
+-20.75,29.85,Mberengwa,Midlands,0.02,low
+-22.05,30.85,Beitbridge,Matabeleland South,0.02,low
+-20.15,28.45,Bulawayo,Bulawayo,0.02,low
+-19.15,30.35,Chirumhanzu,Midlands,0.02,low
+-16.75,31.05,Centenary/ Muzarabani,Mashonaland Central,0.02,low
+-18.75,29.95,Kwekwe,Midlands,0.02,low
+-20.05,29.65,Insiza,Matabeleland South,0.02,low
+-16.75,31.65,Mount Darwin,Mashonaland Central,0.02,low
+-16.25,29.35,Hurungwe,Mashonaland West,0.02,low
+-18.25,30.15,Chegutu,Mashonaland West,0.02,low
+-18.95,29.65,Kwekwe,Midlands,0.02,low
+-20.15,28.15,Bulilima,Matabeleland South,0.02,low
+-18.95,31.05,Chikomba,Mashonaland East,0.02,low
+-18.15,30.75,Chegutu,Mashonaland West,0.02,low
+-19.15,30.15,Chirumhanzu,Midlands,0.02,low
+-17.35,30.55,Zvimba,Mashonaland West,0.02,low
+-16.55,31.15,Centenary/ Muzarabani,Mashonaland Central,0.02,low
+-21.45,31.55,Chiredzi,Masvingo,0.02,low
+-19.15,29.95,Gweru,Midlands,0.02,low
+-16.75,29.45,Hurungwe,Mashonaland West,0.02,low
+-18.15,29.85,Sanyati,Mashonaland West,0.02,low
+-19.45,29.55,Gweru,Midlands,0.02,low
+-20.35,29.85,Zvishavane,Midlands,0.02,low
+-19.05,31.05,Chikomba,Mashonaland East,0.02,low
+-16.75,29.85,Hurungwe,Mashonaland West,0.02,low
+-16.95,30.95,Mazowe,Mashonaland Central,0.02,low
+-19.85,30.75,Masvingo,Masvingo,0.02,low
+-16.95,29.05,Kariba,Mashonaland West,0.02,low
+-20.55,28.55,Matobo,Matabeleland South,0.02,low
+-17.05,30.35,Zvimba,Mashonaland West,0.02,low
+-20.15,29.25,Insiza,Matabeleland South,0.02,low
+-19.45,28.95,Bubi,Matabeleland North,0.02,low
+-16.75,29.95,Hurungwe,Mashonaland West,0.02,low
+-16.75,32.55,Mudzi,Mashonaland East,0.02,low
+-18.65,31.75,Hwedza,Mashonaland East,0.02,low
+-20.15,32.45,Chipinge,Manicaland,0.02,low
+-18.35,30.95,Seke,Mashonaland East,0.02,low
+-17.25,30.15,Makonde,Mashonaland West,0.02,low
+-18.45,32.25,Makoni,Manicaland,0.02,low
+-17.35,31.75,Uzumba Maramba Pfungwe,Mashonaland East,0.02,low
+-16.95,30.65,Guruve,Mashonaland Central,0.02,low
+-19.45,32.65,Mutare,Manicaland,0.02,low
+-18.75,29.75,Kwekwe,Midlands,0.02,low
+-16.15,29.35,Hurungwe,Mashonaland West,0.02,low
+-17.85,33.05,Nyanga,Manicaland,0.02,low
+-18.15,30.25,Chegutu,Mashonaland West,0.02,low
+-17.05,31.55,Shamva,Mashonaland Central,0.02,low
+-18.05,31.75,Marondera,Mashonaland East,0.02,low
+-19.65,29.85,Shurugwi,Midlands,0.02,low
+-19.15,30.55,Chirumhanzu,Midlands,0.02,low
+-17.05,30.25,Makonde,Mashonaland West,0.02,low
+-17.65,31.75,Murehwa,Mashonaland East,0.02,low
+-18.65,30.65,Mhondoro-Ngezi,Mashonaland West,0.02,low
+-20.35,28.65,Matobo,Matabeleland South,0.02,low
+-16.85,30.75,Guruve,Mashonaland Central,0.02,low
+-19.75,30.75,Masvingo,Masvingo,0.02,low
+-19.25,30.45,Chirumhanzu,Midlands,0.02,low
+-16.55,31.85,Mount Darwin,Mashonaland Central,0.02,low
+-17.95,30.15,Chegutu,Mashonaland West,0.02,low
+-16.95,29.75,Hurungwe,Mashonaland West,0.02,low
+-20.55,31.35,Zaka,Masvingo,0.02,low
+-17.75,31.05,Harare,Harare,0.02,low
+-16.35,31.05,Centenary/ Muzarabani,Mashonaland Central,0.02,low
+-17.85,31.45,Goromonzi,Mashonaland East,0.02,low
+-21.95,31.45,Chiredzi,Masvingo,0.02,low
+-19.65,30.05,Shurugwi,Midlands,0.02,low
+-18.75,30.15,Kwekwe,Midlands,0.02,low
+-20.45,30.85,Masvingo,Masvingo,0.02,low
+-16.75,30.55,Guruve,Mashonaland Central,0.02,low
+-17.05,30.65,Zvimba,Mashonaland West,0.02,low
+-18.15,28.55,Gokwe South,Midlands,0.02,low
+-20.15,30.75,Masvingo,Masvingo,0.02,low
+-19.65,29.75,Gweru,Midlands,0.02,low
+-20.95,32.15,Chiredzi,Masvingo,0.02,low
+-19.25,30.55,Chirumhanzu,Midlands,0.02,low
+-18.75,30.65,Chikomba,Mashonaland East,0.02,low
+-16.65,30.55,Guruve,Mashonaland Central,0.02,low
+-18.45,29.65,Mhondoro-Ngezi,Mashonaland West,0.02,low
+-18.95,32.55,Mutasa,Manicaland,0.02,low
+-17.75,31.25,Goromonzi,Mashonaland East,0.02,low
+-16.95,29.55,Hurungwe,Mashonaland West,0.02,low
+-18.05,31.55,Marondera,Mashonaland East,0.02,low
+-19.45,30.15,Gweru,Midlands,0.02,low
+-16.65,29.95,Hurungwe,Mashonaland West,0.02,low
+-18.55,30.85,Seke,Mashonaland East,0.02,low
+-19.45,30.25,Chirumhanzu,Midlands,0.02,low
+-16.55,31.75,Mount Darwin,Mashonaland Central,0.02,low
+-16.65,29.35,Hurungwe,Mashonaland West,0.02,low
+-18.65,30.25,Mhondoro-Ngezi,Mashonaland West,0.02,low
+-18.45,26.25,Hwange,Matabeleland North,0.02,low
+-18.85,27.25,Hwange,Matabeleland North,0.02,low
+-20.75,29.75,Mberengwa,Midlands,0.02,low
+-16.45,30.35,Makonde,Mashonaland West,0.02,low
+-21.75,30.95,Mwenezi,Masvingo,0.02,low
+-17.55,32.55,Mutoko,Mashonaland East,0.02,low
+-19.75,30.15,Shurugwi,Midlands,0.02,low
+-18.85,31.15,Chikomba,Mashonaland East,0.02,low
+-20.75,29.65,Insiza,Matabeleland South,0.02,low
+-21.65,31.25,Mwenezi,Masvingo,0.02,low
+-17.75,32.95,Nyanga,Manicaland,0.02,low
+-21.85,31.15,Mwenezi,Masvingo,0.02,low
+-18.75,30.75,Chikomba,Mashonaland East,0.02,low
+-19.35,28.15,Bubi,Matabeleland North,0.02,low
+-20.55,28.45,Matobo,Matabeleland South,0.02,low
+-18.15,30.05,Chegutu,Mashonaland West,0.02,low
+-18.35,29.95,Kadoma Urban,Mashonaland West,0.02,low
+-19.35,32.65,Mutare,Manicaland,0.02,low
+-18.95,30.85,Chikomba,Mashonaland East,0.02,low
+-16.95,28.95,Kariba,Mashonaland West,0.02,low
+-19.55,30.15,Shurugwi,Midlands,0.02,low
+-20.65,28.15,Mangwe,Matabeleland South,0.02,low
+-16.85,29.95,Hurungwe,Mashonaland West,0.02,low
+-17.05,30.15,Makonde,Mashonaland West,0.02,low
+-20.15,29.35,Insiza,Matabeleland South,0.02,low
+-18.35,30.65,Chegutu,Mashonaland West,0.02,low
+-19.15,30.95,Chikomba,Mashonaland East,0.02,low
+-18.65,26.25,Hwange,Matabeleland North,0.02,low
+-20.15,28.25,Umguza,Matabeleland North,0.02,low
+-20.25,29.45,Insiza,Matabeleland South,0.02,low
+-18.75,31.45,Chikomba,Mashonaland East,0.02,low
+-17.65,31.85,Murehwa,Mashonaland East,0.02,low
+-18.35,33.05,Mutasa,Manicaland,0.02,low
+-19.25,31.25,Buhera,Manicaland,0.02,low
+-16.55,29.95,Hurungwe,Mashonaland West,0.02,low
+-21.95,29.85,Beitbridge,Matabeleland South,0.02,low
+-19.75,29.75,Gweru,Midlands,0.02,low
+-18.65,32.95,Mutasa,Manicaland,0.02,low
+-17.15,31.15,Bindura,Mashonaland Central,0.02,low
+-21.15,30.75,Mwenezi,Masvingo,0.02,low
+-17.45,28.35,Gokwe North,Midlands,0.02,low
+-16.65,30.45,Guruve,Mashonaland Central,0.02,low
+-16.75,29.25,Hurungwe,Mashonaland West,0.02,low
+-16.85,29.45,Hurungwe,Mashonaland West,0.02,low
+-16.15,30.75,Mbire,Mashonaland Central,0.02,low
+-16.35,31.45,Centenary/ Muzarabani,Mashonaland Central,0.02,low
+-16.85,31.95,Shamva,Mashonaland Central,0.02,low
+-17.75,33.05,Nyanga,Manicaland,0.02,low
+-18.35,32.95,Mutasa,Manicaland,0.02,low
+-18.45,32.45,Mutasa,Manicaland,0.02,low
+-16.45,30.25,Makonde,Mashonaland West,0.02,low
+-16.95,29.85,Hurungwe,Mashonaland West,0.02,low
+-18.65,30.55,Mhondoro-Ngezi,Mashonaland West,0.02,low
+-20.15,30.85,Masvingo,Masvingo,0.02,low
+-17.95,32.25,Makoni,Manicaland,0.02,low
+-16.85,30.45,Zvimba,Mashonaland West,0.02,low
+-16.45,30.05,Makonde,Mashonaland West,0.02,low
+-17.35,32.75,Mudzi,Mashonaland East,0.02,low
+-17.15,31.25,Bindura,Mashonaland Central,0.02,low
+-20.35,29.65,Insiza,Matabeleland South,0.02,low
+-19.05,30.75,Chikomba,Mashonaland East,0.02,low
+-21.45,31.05,Mwenezi,Masvingo,0.02,low
+-16.55,30.45,Guruve,Mashonaland Central,0.02,low
+-20.35,29.75,Mberengwa,Midlands,0.02,low
+-18.35,30.05,Mhondoro-Ngezi,Mashonaland West,0.02,low
+-18.25,29.85,Sanyati,Mashonaland West,0.02,low
+-16.55,29.85,Hurungwe,Mashonaland West,0.02,low
+-20.25,31.35,Zaka,Masvingo,0.02,low
+-20.05,31.05,Masvingo,Masvingo,0.02,low
+-19.65,32.65,Chimanimani,Manicaland,0.02,low
+-16.45,30.15,Makonde,Mashonaland West,0.02,low
+-18.65,26.15,Hwange,Matabeleland North,0.02,low
+-16.65,30.05,Makonde,Mashonaland West,0.02,low
+-19.45,30.95,Gutu,Masvingo,0.02,low
+-17.95,32.35,Makoni,Manicaland,0.02,low
+-19.45,28.25,Umguza,Matabeleland North,0.02,low
+-17.75,30.35,Zvimba,Mashonaland West,0.02,low
+-18.45,32.95,Mutasa,Manicaland,0.02,low
+-18.05,30.35,Chegutu,Mashonaland West,0.02,low
+-21.75,29.75,Beitbridge,Matabeleland South,0.02,low
+-19.45,29.05,Bubi,Matabeleland North,0.02,low
+-20.45,28.85,Umzingwane,Matabeleland South,0.02,low
+-21.55,30.95,Mwenezi,Masvingo,0.02,low
+-16.75,30.05,Makonde,Mashonaland West,0.02,low
+-18.15,29.95,Chegutu,Mashonaland West,0.02,low
+-16.65,29.25,Hurungwe,Mashonaland West,0.02,low
+-17.85,30.45,Chegutu,Mashonaland West,0.02,low
+-17.85,32.05,Murehwa,Mashonaland East,0.02,low
+-18.65,31.85,Makoni,Manicaland,0.02,low
+-18.85,27.35,Hwange,Matabeleland North,0.02,low
+-20.45,27.95,Bulilima,Matabeleland South,0.02,low
+-20.35,32.45,Chipinge,Manicaland,0.02,low
+-19.65,32.55,Chimanimani,Manicaland,0.02,low
+-21.95,29.95,Beitbridge,Matabeleland South,0.02,low
+-18.85,29.55,Kwekwe,Midlands,0.02,low
+-20.35,30.95,Masvingo,Masvingo,0.02,low
+-18.35,30.85,Seke,Mashonaland East,0.02,low
+-20.35,28.25,Bulilima,Matabeleland South,0.02,low
+-16.75,32.75,Mudzi,Mashonaland East,0.02,low
+-20.65,32.15,Chiredzi,Masvingo,0.02,low
+-20.35,31.25,Zaka,Masvingo,0.02,low
+-19.35,30.95,Gutu,Masvingo,0.02,low
+-17.15,31.35,Bindura,Mashonaland Central,0.02,low
+-19.25,29.45,Gweru,Midlands,0.02,low
+-17.85,30.25,Zvimba,Mashonaland West,0.02,low
+-20.45,28.45,Matobo,Matabeleland South,0.02,low
+-20.05,31.15,Masvingo,Masvingo,0.02,low
+-18.85,29.45,Kwekwe,Midlands,0.02,low
+-20.15,29.45,Insiza,Matabeleland South,0.02,low
+-19.35,28.95,Bubi,Matabeleland North,0.02,low
+-18.45,25.55,Hwange,Matabeleland North,0.02,low
+-18.85,30.85,Chikomba,Mashonaland East,0.02,low
+-18.25,30.75,Seke,Mashonaland East,0.02,low
+-17.95,30.45,Chegutu,Mashonaland West,0.02,low
+-16.55,31.05,Centenary/ Muzarabani,Mashonaland Central,0.02,low
+-20.25,30.25,Zvishavane,Midlands,0.02,low
+-20.15,28.95,Umzingwane,Matabeleland South,0.02,low
+-18.55,30.15,Mhondoro-Ngezi,Mashonaland West,0.02,low
+-17.45,31.45,Bindura,Mashonaland Central,0.02,low
+-17.45,31.65,Murehwa,Mashonaland East,0.02,low
+-19.55,29.85,Gweru,Midlands,0.02,low
+-21.25,31.25,Mwenezi,Masvingo,0.02,low
+-16.35,29.75,Hurungwe,Mashonaland West,0.02,low
+-16.85,30.05,Makonde,Mashonaland West,0.02,low
+-19.25,29.05,Kwekwe,Midlands,0.02,low
+-18.05,31.35,Goromonzi,Mashonaland East,0.02,low
+-16.45,30.85,Centenary/ Muzarabani,Mashonaland Central,0.02,low
+-18.45,26.35,Hwange,Matabeleland North,0.02,low
+-20.45,29.75,Mberengwa,Midlands,0.02,low
+-19.25,31.15,Gutu,Masvingo,0.02,low
+-16.75,29.15,Hurungwe,Mashonaland West,0.02,low
+-17.65,32.15,Mutoko,Mashonaland East,0.02,low
+-16.25,29.65,Hurungwe,Mashonaland West,0.02,low
+-19.25,29.85,Gweru,Midlands,0.02,low
+-17.95,30.75,Chegutu,Mashonaland West,0.02,low
+-20.85,30.25,Mberengwa,Midlands,0.02,low
+-17.55,28.35,Gokwe North,Midlands,0.02,low
+-21.45,31.45,Chiredzi,Masvingo,0.02,low
+-18.35,30.75,Chegutu,Mashonaland West,0.02,low
+-21.45,30.95,Mwenezi,Masvingo,0.02,low
+-18.15,32.25,Makoni,Manicaland,0.02,low
+-16.55,32.55,Rushinga,Mashonaland Central,0.02,low
+-19.25,28.95,Bubi,Matabeleland North,0.02,low
+-17.35,29.95,Makonde,Mashonaland West,0.02,low
+-16.65,31.15,Centenary/ Muzarabani,Mashonaland Central,0.02,low
+-16.95,30.05,Makonde,Mashonaland West,0.02,low
+-16.95,29.15,Hurungwe,Mashonaland West,0.02,low
+-19.25,32.65,Mutare,Manicaland,0.02,low
+-19.65,28.35,Umguza,Matabeleland North,0.02,low
+-19.55,29.95,Shurugwi,Midlands,0.02,low
+-16.15,29.65,Hurungwe,Mashonaland West,0.02,low
+-19.25,30.85,Chikomba,Mashonaland East,0.02,low
+-17.85,30.15,Zvimba,Mashonaland West,0.02,low
+-19.45,30.75,Gutu,Masvingo,0.02,low
+-17.55,30.95,Mazowe,Mashonaland Central,0.02,low
+-20.25,30.15,Zvishavane,Midlands,0.02,low
+-17.95,32.15,Makoni,Manicaland,0.02,low
+-19.75,31.15,Gutu,Masvingo,0.02,low
+-20.55,32.65,Chipinge,Manicaland,0.02,low
+-16.45,30.75,Guruve,Mashonaland Central,0.02,low
+-19.45,28.35,Bubi,Matabeleland North,0.02,low
+-20.45,29.55,Insiza,Matabeleland South,0.02,low
+-19.25,28.15,Bubi,Matabeleland North,0.02,low
+-18.85,30.05,Kwekwe,Midlands,0.02,low
+-18.05,32.25,Makoni,Manicaland,0.02,low
+-19.15,30.45,Chirumhanzu,Midlands,0.02,low
+-17.95,31.25,Goromonzi,Mashonaland East,0.02,low
+-20.75,31.95,Chiredzi,Masvingo,0.02,low
+-20.05,31.85,Bikita,Masvingo,0.02,low
+-17.35,32.95,Nyanga,Manicaland,0.02,low
+-17.05,29.65,Hurungwe,Mashonaland West,0.02,low
+-18.45,33.05,Mutasa,Manicaland,0.02,low
+-19.45,28.15,Umguza,Matabeleland North,0.02,low
+-21.95,31.75,Chiredzi,Masvingo,0.02,low
+-20.25,28.25,Bulilima,Matabeleland South,0.02,low
+-20.45,28.55,Matobo,Matabeleland South,0.02,low
+-19.45,30.45,Chirumhanzu,Midlands,0.02,low
+-18.15,32.15,Makoni,Manicaland,0.02,low
+-18.65,30.85,Chikomba,Mashonaland East,0.02,low
+-17.65,30.95,Mazowe,Mashonaland Central,0.02,low
+-19.95,30.45,Masvingo,Masvingo,0.02,low
+-17.15,30.85,Mazowe,Mashonaland Central,0.02,low
+-16.95,29.35,Hurungwe,Mashonaland West,0.02,low
+-18.15,31.55,Marondera,Mashonaland East,0.02,low
+-20.15,29.85,Zvishavane,Midlands,0.02,low
+-21.25,31.85,Chiredzi,Masvingo,0.02,low
+-16.65,32.55,Rushinga,Mashonaland Central,0.02,low
+-18.05,32.35,Makoni,Manicaland,0.02,low
+-19.25,30.25,Chirumhanzu,Midlands,0.02,low
+-21.15,31.85,Chiredzi,Masvingo,0.02,low
+-20.85,30.15,Mberengwa,Midlands,0.02,low
+-17.45,29.85,Makonde,Mashonaland West,0.02,low
+-16.45,31.05,Centenary/ Muzarabani,Mashonaland Central,0.02,low
+-19.75,29.45,Gweru,Midlands,0.02,low
+-16.25,29.75,Hurungwe,Mashonaland West,0.02,low
+-19.75,30.45,Shurugwi,Midlands,0.02,low
+-17.65,32.35,Mutoko,Mashonaland East,0.02,low
+-18.35,26.65,Hwange,Matabeleland North,0.02,low
+-20.25,32.45,Chipinge,Manicaland,0.02,low
+-18.85,32.35,Mutare,Manicaland,0.02,low
+-20.15,29.75,Insiza,Matabeleland South,0.02,low
+-18.25,31.75,Marondera,Mashonaland East,0.02,low
+-19.45,29.65,Gweru,Midlands,0.02,low
+-18.75,31.85,Makoni,Manicaland,0.02,low
+-19.15,31.25,Chikomba,Mashonaland East,0.02,low
+-20.65,28.35,Matobo,Matabeleland South,0.02,low
+-21.85,31.85,Chiredzi,Masvingo,0.02,low
+-17.35,28.35,Kariba,Mashonaland West,0.02,low
+-17.35,28.15,Binga,Matabeleland North,0.02,low
+-19.65,28.65,Bubi,Matabeleland North,0.02,low
+-16.55,30.05,Makonde,Mashonaland West,0.02,low
+-20.35,30.15,Zvishavane,Midlands,0.02,low
+-18.65,32.25,Makoni,Manicaland,0.02,low
+-20.45,29.85,Mberengwa,Midlands,0.02,low
+-21.35,31.85,Chiredzi,Masvingo,0.02,low
+-16.85,32.75,Mudzi,Mashonaland East,0.02,low
+-17.85,31.55,Murehwa,Mashonaland East,0.02,low
+-18.05,31.85,Murehwa,Mashonaland East,0.02,low
+-16.55,30.55,Guruve,Mashonaland Central,0.02,low
+-17.75,30.05,Zvimba,Mashonaland West,0.02,low
+-17.75,32.45,Makoni,Manicaland,0.02,low
+-19.25,30.35,Chirumhanzu,Midlands,0.02,low
+-20.55,32.55,Chipinge,Manicaland,0.02,low
+-20.95,32.25,Chipinge,Manicaland,0.02,low
+-17.65,31.45,Goromonzi,Mashonaland East,0.02,low
+-21.35,31.15,Mwenezi,Masvingo,0.02,low
+-19.45,27.95,Umguza,Matabeleland North,0.02,low
+-18.25,26.45,Hwange,Matabeleland North,0.02,low
+-18.85,29.85,Kwekwe,Midlands,0.02,low
+-16.75,31.25,Centenary/ Muzarabani,Mashonaland Central,0.02,low
+-16.65,31.35,Mount Darwin,Mashonaland Central,0.02,low
+-20.45,28.75,Matobo,Matabeleland South,0.02,low
+-16.95,30.75,Guruve,Mashonaland Central,0.02,low
+-17.95,31.95,Murehwa,Mashonaland East,0.02,low
+-18.95,31.75,Hwedza,Mashonaland East,0.02,low
+-17.35,28.25,Kariba,Mashonaland West,0.02,low
+-18.65,26.35,Hwange,Matabeleland North,0.02,low
+-16.15,29.55,Hurungwe,Mashonaland West,0.02,low
+-16.15,29.25,Hurungwe,Mashonaland West,0.02,low
+-16.55,29.25,Hurungwe,Mashonaland West,0.02,low
+-19.35,31.25,Gutu,Masvingo,0.02,low
+-20.15,28.35,Umguza,Matabeleland North,0.02,low
+-18.05,31.25,Goromonzi,Mashonaland East,0.02,low
+-17.05,29.95,Hurungwe,Mashonaland West,0.02,low
+-17.05,29.25,Hurungwe,Mashonaland West,0.02,low
+-20.05,28.25,Umguza,Matabeleland North,0.02,low
+-21.55,31.25,Chiredzi,Masvingo,0.02,low
+-17.65,32.25,Mutoko,Mashonaland East,0.02,low
+-16.75,32.65,Mudzi,Mashonaland East,0.02,low
+-17.65,32.55,Nyanga,Manicaland,0.02,low
+-18.25,32.35,Makoni,Manicaland,0.02,low
+-16.15,29.75,Hurungwe,Mashonaland West,0.02,low
+-21.45,31.35,Chiredzi,Masvingo,0.02,low
+-18.35,32.45,Nyanga,Manicaland,0.02,low
+-17.55,28.15,Binga,Matabeleland North,0.02,low
+-17.45,29.95,Makonde,Mashonaland West,0.02,low
+-19.05,32.25,Mutare,Manicaland,0.02,low
+-17.85,30.05,Zvimba,Mashonaland West,0.02,low
+-21.55,31.55,Chiredzi,Masvingo,0.02,low
+-20.25,30.65,Masvingo,Masvingo,0.02,low
+-17.35,31.85,Uzumba Maramba Pfungwe,Mashonaland East,0.02,low
+-17.15,30.15,Makonde,Mashonaland West,0.02,low
+-17.05,31.15,Mazowe,Mashonaland Central,0.02,low
+-16.45,29.85,Hurungwe,Mashonaland West,0.02,low
+-18.75,32.95,Mutasa,Manicaland,0.02,low
+-17.15,30.65,Zvimba,Mashonaland West,0.02,low
+-18.15,32.35,Makoni,Manicaland,0.02,low
+-17.05,29.55,Hurungwe,Mashonaland West,0.02,low
+-17.35,32.85,Nyanga,Manicaland,0.02,low
+-17.15,29.55,Hurungwe,Mashonaland West,0.02,low
+-17.85,31.75,Murehwa,Mashonaland East,0.02,low
+-17.05,29.15,Hurungwe,Mashonaland West,0.02,low
+-17.95,30.85,Seke,Mashonaland East,0.02,low
+-18.75,32.35,Mutare,Manicaland,0.02,low
+-17.25,32.35,Mutoko,Mashonaland East,0.02,low
+-16.35,30.65,Mbire,Mashonaland Central,0.02,low
+-18.45,32.35,Makoni,Manicaland,0.02,low
+-21.35,31.25,Mwenezi,Masvingo,0.02,low
+-19.85,28.25,Umguza,Matabeleland North,0.02,low
+-20.05,29.15,Insiza,Matabeleland South,0.02,low
+-17.65,29.15,Gokwe North,Midlands,0.02,low
+-20.05,31.45,Zaka,Masvingo,0.02,low
+-19.95,32.45,Chipinge,Manicaland,0.02,low
+-18.65,31.95,Makoni,Manicaland,0.02,low
+-18.55,31.05,Chikomba,Mashonaland East,0.02,low
+-20.05,31.35,Zaka,Masvingo,0.02,low
+-17.45,30.75,Mazowe,Mashonaland Central,0.02,low
+-19.95,30.35,Shurugwi,Midlands,0.02,low
+-20.15,32.35,Chipinge,Manicaland,0.02,low
+-18.95,32.25,Mutare,Manicaland,0.02,low
+-17.55,28.45,Gokwe North,Midlands,0.02,low
+-22.25,30.15,Beitbridge,Matabeleland South,0.02,low
+-18.05,32.05,Makoni,Manicaland,0.02,low
+-20.55,30.75,Masvingo,Masvingo,0.02,low
+-17.25,32.85,Mudzi,Mashonaland East,0.02,low
+-17.95,31.45,Goromonzi,Mashonaland East,0.02,low
+-16.85,31.65,Mount Darwin,Mashonaland Central,0.02,low
+-18.15,31.75,Murehwa,Mashonaland East,0.02,low
+-20.85,30.85,Chivi,Masvingo,0.02,low
+-17.35,31.65,Shamva,Mashonaland Central,0.02,low
+-19.15,32.25,Mutare,Manicaland,0.02,low
+-17.25,31.55,Shamva,Mashonaland Central,0.02,low
+-17.45,31.55,Shamva,Mashonaland Central,0.02,low
+-20.95,29.05,Gwanda,Matabeleland South,0.02,low
+-17.35,30.95,Mazowe,Mashonaland Central,0.02,low
+-17.85,29.95,Zvimba,Mashonaland West,0.02,low
+-19.85,29.75,Gweru,Midlands,0.02,low
+-21.85,30.25,Beitbridge,Matabeleland South,0.02,low
+-20.65,30.35,Mberengwa,Midlands,0.02,low
+-18.55,29.15,Gokwe South,Midlands,0.02,low
+-17.25,29.85,Makonde,Mashonaland West,0.02,low
+-17.25,31.95,Uzumba Maramba Pfungwe,Mashonaland East,0.02,low
+-16.85,28.75,Kariba,Mashonaland West,0.02,low
+-17.85,29.85,Makonde,Mashonaland West,0.02,low
+-18.75,32.25,Makoni,Manicaland,0.02,low
+-16.85,32.05,Uzumba Maramba Pfungwe,Mashonaland East,0.02,low
+-20.25,28.45,Umguza,Matabeleland North,0.02,low
+-19.65,29.55,Gweru,Midlands,0.02,low
+-19.75,31.55,Gutu,Masvingo,0.02,low
+-18.05,31.95,Murehwa,Mashonaland East,0.02,low
+-16.85,32.55,Mudzi,Mashonaland East,0.02,low
+-18.85,32.25,Mutare,Manicaland,0.02,low
+-17.35,32.05,Uzumba Maramba Pfungwe,Mashonaland East,0.02,low
+-20.15,31.05,Masvingo,Masvingo,0.02,low
+-17.95,30.55,Chegutu,Mashonaland West,0.02,low
+-19.05,32.55,Mutare,Manicaland,0.02,low
+-21.75,30.75,Mwenezi,Masvingo,0.02,low
+-17.85,32.25,Makoni,Manicaland,0.02,low
+-16.65,29.85,Hurungwe,Mashonaland West,0.02,low
+-17.65,31.65,Murehwa,Mashonaland East,0.02,low
+-16.45,31.25,Centenary/ Muzarabani,Mashonaland Central,0.02,low
+-17.15,31.95,Uzumba Maramba Pfungwe,Mashonaland East,0.02,low
+-17.15,32.45,Mudzi,Mashonaland East,0.02,low
+-17.15,32.85,Mudzi,Mashonaland East,0.02,low
+-18.65,32.55,Mutasa,Manicaland,0.02,low
+-20.85,30.35,Mberengwa,Midlands,0.02,low
+-22.15,31.25,Chiredzi,Masvingo,0.02,low
+-16.85,31.15,Mazowe,Mashonaland Central,0.02,low
+-20.75,30.35,Mberengwa,Midlands,0.02,low
+-22.05,31.35,Chiredzi,Masvingo,0.02,low
+-19.65,30.95,Gutu,Masvingo,0.02,low
+-16.95,32.75,Mudzi,Mashonaland East,0.02,low
+-19.15,32.55,Mutare,Manicaland,0.02,low
+-21.05,30.35,Mwenezi,Masvingo,0.02,low
+-17.25,30.85,Mazowe,Mashonaland Central,0.02,low
+-18.05,30.45,Chegutu,Mashonaland West,0.02,low
+-18.85,31.95,Makoni,Manicaland,0.02,low
+-22.05,31.25,Chiredzi,Masvingo,0.02,low
+-19.85,30.45,Shurugwi,Midlands,0.02,low
+-18.15,31.15,Seke,Mashonaland East,0.02,low
+-19.55,27.95,Umguza,Matabeleland North,0.02,low
+-16.75,32.95,Mudzi,Mashonaland East,0.02,low
+-20.75,30.85,Chivi,Masvingo,0.02,low
+-20.75,30.75,Chivi,Masvingo,0.02,low
+-16.25,30.75,Mbire,Mashonaland Central,0.02,low
+-18.35,31.45,Marondera,Mashonaland East,0.02,low
+-19.95,31.15,Gutu,Masvingo,0.02,low
+-20.45,30.05,Mberengwa,Midlands,0.02,low
+-17.25,32.75,Mudzi,Mashonaland East,0.02,low
+-17.25,32.05,Mutoko,Mashonaland East,0.02,low
+-20.75,30.15,Mberengwa,Midlands,0.02,low
+-20.95,31.25,Chiredzi,Masvingo,0.02,low
+-22.15,31.15,Chiredzi,Masvingo,0.02,low
+-17.85,31.25,Goromonzi,Mashonaland East,0.02,low
+-16.85,32.25,Uzumba Maramba Pfungwe,Mashonaland East,0.02,low
+-18.45,30.65,Chegutu,Mashonaland West,0.02,low
+-22.05,29.75,Beitbridge,Matabeleland South,0.02,low
+-19.75,31.45,Gutu,Masvingo,0.02,low
+-19.75,28.75,Bubi,Matabeleland North,0.02,low
+-17.25,32.65,Mudzi,Mashonaland East,0.02,low
+-18.85,31.75,Hwedza,Mashonaland East,0.02,low
+-17.85,32.35,Makoni,Manicaland,0.02,low
+-17.75,30.55,Zvimba,Mashonaland West,0.01,low
+-16.05,30.65,Mbire,Mashonaland Central,0.01,low
+-22.05,31.15,Chiredzi,Masvingo,0.01,low
+-20.55,31.85,Chiredzi,Masvingo,0.01,low
+-17.25,32.45,Mutoko,Mashonaland East,0.01,low
+-18.55,30.95,Chikomba,Mashonaland East,0.01,low
+-18.75,32.55,Mutasa,Manicaland,0.01,low
+-20.95,29.45,Insiza,Matabeleland South,0.01,low
+-17.55,32.75,Nyanga,Manicaland,0.01,low
+-17.35,28.55,Kariba,Mashonaland West,0.01,low
+-16.45,31.45,Centenary/ Muzarabani,Mashonaland Central,0.01,low
+-20.55,28.75,Umzingwane,Matabeleland South,0.01,low
+-22.25,31.15,Chiredzi,Masvingo,0.01,low
+-22.15,31.05,Chiredzi,Masvingo,0.01,low
+-16.25,29.15,Hurungwe,Mashonaland West,0.01,low
+-21.65,29.55,Beitbridge,Matabeleland South,0.01,low
+-18.35,32.35,Makoni,Manicaland,0.01,low
+-17.05,30.75,Guruve,Mashonaland Central,0.01,low
+-19.05,32.35,Mutare,Manicaland,0.01,low
+-18.55,32.25,Makoni,Manicaland,0.01,low
+-16.05,30.45,Mbire,Mashonaland Central,0.01,low
+-20.65,29.55,Insiza,Matabeleland South,0.01,low
+-18.25,32.25,Makoni,Manicaland,0.01,low
+-17.15,32.35,Mutoko,Mashonaland East,0.01,low
+-19.95,30.55,Masvingo,Masvingo,0.01,low
+-21.05,28.45,Matobo,Matabeleland South,0.01,low
+-20.15,28.55,Bulawayo,Bulawayo,0.01,low
+-22.35,31.05,Beitbridge,Matabeleland South,0.01,low
+-20.85,31.05,Masvingo,Masvingo,0.01,low
+-16.55,31.55,Mount Darwin,Mashonaland Central,0.01,low
+-22.25,31.05,Chiredzi,Masvingo,0.01,low
+-18.75,31.95,Makoni,Manicaland,0.01,low
+-18.45,31.35,Hwedza,Mashonaland East,0.01,low
+-17.45,32.85,Nyanga,Manicaland,0.01,low
+-20.15,31.25,Masvingo,Masvingo,0.01,low
+-21.75,30.25,Beitbridge,Matabeleland South,0.01,low
+-19.95,27.65,Tsholotsho,Matabeleland North,0.01,low
+-17.25,32.25,Mutoko,Mashonaland East,0.01,low
+-18.55,30.25,Mhondoro-Ngezi,Mashonaland West,0.01,low
+-22.15,29.75,Beitbridge,Matabeleland South,0.01,low
+-22.05,31.75,Chiredzi,Masvingo,0.01,low
+-21.75,30.45,Beitbridge,Matabeleland South,0.01,low
+-18.15,31.85,Murehwa,Mashonaland East,0.01,low
+-22.05,29.95,Beitbridge,Matabeleland South,0.01,low
+-20.05,32.35,Chipinge,Manicaland,0.01,low
+-18.55,32.05,Makoni,Manicaland,0.01,low
+-18.95,31.25,Chikomba,Mashonaland East,0.01,low
+-18.75,32.05,Makoni,Manicaland,0.01,low
+-17.55,29.85,Makonde,Mashonaland West,0.01,low
+-21.55,31.15,Mwenezi,Masvingo,0.01,low
+-17.45,32.75,Nyanga,Manicaland,0.01,low
+-19.35,28.05,Bubi,Matabeleland North,0.01,low
+-18.65,32.35,Makoni,Manicaland,0.01,low
+-20.65,31.85,Chiredzi,Masvingo,0.01,low
+-21.65,31.65,Chiredzi,Masvingo,0.01,low
+-19.15,32.45,Mutare,Manicaland,0.01,low
+-18.35,32.25,Makoni,Manicaland,0.01,low
+-16.05,31.15,Centenary/ Muzarabani,Mashonaland Central,0.01,low
+-18.35,32.15,Makoni,Manicaland,0.01,low
+-20.95,32.35,Chipinge,Manicaland,0.01,low
+-18.05,31.45,Goromonzi,Mashonaland East,0.01,low
+-19.05,32.45,Mutare,Manicaland,0.01,low
+-17.65,29.85,Makonde,Mashonaland West,0.01,low
+-17.35,29.85,Makonde,Mashonaland West,0.01,low
+-17.15,30.05,Makonde,Mashonaland West,0.01,low
+-21.85,31.75,Chiredzi,Masvingo,0.01,low
+-19.85,30.65,Chirumhanzu,Midlands,0.01,low
+-20.55,28.65,Matobo,Matabeleland South,0.01,low
+-16.95,31.65,Shamva,Mashonaland Central,0.01,low
+-18.15,31.35,Seke,Mashonaland East,0.01,low
+-20.65,30.05,Mberengwa,Midlands,0.01,low
+-20.85,29.05,Gwanda,Matabeleland South,0.01,low
+-16.95,32.35,Mudzi,Mashonaland East,0.01,low
+-20.65,31.75,Chiredzi,Masvingo,0.01,low
+-16.65,31.55,Mount Darwin,Mashonaland Central,0.01,low
+-20.65,29.35,Insiza,Matabeleland South,0.01,low
+-19.75,29.25,Insiza,Matabeleland South,0.01,low
+-20.25,28.95,Umzingwane,Matabeleland South,0.01,low
+-16.65,31.75,Mount Darwin,Mashonaland Central,0.01,low
+-18.55,32.35,Makoni,Manicaland,0.01,low
+-20.65,28.55,Matobo,Matabeleland South,0.01,low
+-18.85,27.45,Lupane,Matabeleland North,0.01,low
+-16.85,31.85,Shamva,Mashonaland Central,0.01,low
+-21.25,30.45,Mwenezi,Masvingo,0.01,low
+-16.95,31.05,Mazowe,Mashonaland Central,0.01,low
+-17.75,32.35,Makoni,Manicaland,0.01,low
+-19.65,28.05,Umguza,Matabeleland North,0.01,low
+-16.95,29.65,Hurungwe,Mashonaland West,0.01,low
+-21.65,31.05,Mwenezi,Masvingo,0.01,low
+-16.45,29.25,Hurungwe,Mashonaland West,0.01,low
+-20.85,30.95,Chivi,Masvingo,0.01,low
+-17.15,31.45,Shamva,Mashonaland Central,0.01,low
+-18.15,31.45,Marondera,Mashonaland East,0.01,low
+-18.25,31.95,Makoni,Manicaland,0.01,low
+-20.15,28.05,Bulilima,Matabeleland South,0.01,low
+-19.85,30.05,Shurugwi,Midlands,0.01,low
+-19.65,26.35,Hwange,Matabeleland North,0.01,low
+-16.45,31.35,Centenary/ Muzarabani,Mashonaland Central,0.01,low
+-16.35,30.75,Mbire,Mashonaland Central,0.01,low
+-16.85,29.85,Hurungwe,Mashonaland West,0.01,low
+-18.55,32.15,Makoni,Manicaland,0.01,low
+-16.85,31.25,Mazowe,Mashonaland Central,0.01,low
+-19.25,27.95,Lupane,Matabeleland North,0.01,low
+-19.35,28.35,Bubi,Matabeleland North,0.01,low
+-17.25,31.75,Uzumba Maramba Pfungwe,Mashonaland East,0.01,low
+-20.45,29.95,Mberengwa,Midlands,0.01,low
+-20.85,28.85,Gwanda,Matabeleland South,0.01,low
+-16.95,32.65,Mudzi,Mashonaland East,0.01,low
+-17.15,31.65,Shamva,Mashonaland Central,0.01,low
+-21.95,31.85,Chiredzi,Masvingo,0.01,low
+-17.15,29.35,Hurungwe,Mashonaland West,0.01,low
+-21.35,32.05,Chiredzi,Masvingo,0.01,low
+-21.25,29.95,Mwenezi,Masvingo,0.01,low
+-16.35,29.15,Hurungwe,Mashonaland West,0.01,low
+-17.25,31.65,Shamva,Mashonaland Central,0.01,low
+-22.35,30.15,Beitbridge,Matabeleland South,0.01,low
+-18.25,30.55,Chegutu,Mashonaland West,0.01,low
+-19.75,32.35,Buhera,Manicaland,0.01,low
+-19.45,30.85,Gutu,Masvingo,0.01,low
+-18.05,29.65,Sanyati,Mashonaland West,0.01,low
+-20.95,29.35,Gwanda,Matabeleland South,0.01,low
+-21.25,32.05,Chiredzi,Masvingo,0.01,low
+-18.15,29.45,Sanyati,Mashonaland West,0.01,low
+-18.05,31.15,Seke,Mashonaland East,0.01,low
+-19.55,30.25,Shurugwi,Midlands,0.01,low
+-19.35,29.65,Gweru,Midlands,0.01,low
+-19.75,27.75,Tsholotsho,Matabeleland North,0.01,low
+-16.65,30.65,Guruve,Mashonaland Central,0.01,low
+-21.25,29.15,Gwanda,Matabeleland South,0.01,low
+-16.35,30.45,Mbire,Mashonaland Central,0.01,low
+-19.45,27.85,Lupane,Matabeleland North,0.01,low
+-16.15,29.15,Hurungwe,Mashonaland West,0.01,low
+-21.15,32.05,Chiredzi,Masvingo,0.01,low
+-20.05,30.65,Masvingo,Masvingo,0.01,low
+-17.75,29.85,Makonde,Mashonaland West,0.01,low
+-19.65,30.25,Shurugwi,Midlands,0.01,low
+-16.95,32.55,Mudzi,Mashonaland East,0.01,low
+-17.85,29.65,Sanyati,Mashonaland West,0.01,low
+-16.85,29.35,Hurungwe,Mashonaland West,0.01,low
+-18.85,31.85,Hwedza,Mashonaland East,0.01,low
+-17.05,29.75,Hurungwe,Mashonaland West,0.01,low
+-21.05,29.85,Mwenezi,Masvingo,0.01,low
+-16.25,30.45,Mbire,Mashonaland Central,0.01,low
+-20.35,29.55,Insiza,Matabeleland South,0.01,low
+-18.45,29.75,Mhondoro-Ngezi,Mashonaland West,0.01,low
+-20.45,29.65,Insiza,Matabeleland South,0.01,low
+-21.05,32.25,Chipinge,Manicaland,0.01,low
+-19.25,32.55,Mutare,Manicaland,0.01,low
+-20.25,29.05,Umzingwane,Matabeleland South,0.01,low
+-18.35,32.05,Makoni,Manicaland,0.01,low
+-21.05,28.15,Mangwe,Matabeleland South,0.01,low
+-19.15,28.25,Lupane,Matabeleland North,0.01,low
+-21.05,28.05,Mangwe,Matabeleland South,0.01,low
+-19.05,30.85,Chikomba,Mashonaland East,0.01,low
+-17.85,29.35,Sanyati,Mashonaland West,0.01,low
+-16.85,30.65,Guruve,Mashonaland Central,0.01,low
+-19.65,31.05,Gutu,Masvingo,0.01,low
+-19.75,27.85,Umguza,Matabeleland North,0.01,low
+-21.85,29.85,Beitbridge,Matabeleland South,0.01,low
+-19.15,30.65,Chirumhanzu,Midlands,0.01,low
+-18.45,29.85,Mhondoro-Ngezi,Mashonaland West,0.01,low
+-18.35,31.15,Marondera,Mashonaland East,0.01,low
+-20.55,32.25,Chiredzi,Masvingo,0.01,low
+-20.45,30.65,Chivi,Masvingo,0.01,low
+-18.65,31.15,Chikomba,Mashonaland East,0.01,low
+-17.05,31.75,Shamva,Mashonaland Central,0.01,low
+-18.85,28.15,Lupane,Matabeleland North,0.01,low
+-18.05,30.95,Seke,Mashonaland East,0.01,low
+-19.75,29.55,Gweru,Midlands,0.01,low
+-20.95,28.75,Gwanda,Matabeleland South,0.01,low
+-16.05,31.35,Centenary/ Muzarabani,Mashonaland Central,0.01,low
+-16.35,31.15,Centenary/ Muzarabani,Mashonaland Central,0.01,low
+-18.05,31.65,Marondera,Mashonaland East,0.01,low
+-20.45,32.35,Chipinge,Manicaland,0.01,low
+-16.55,30.95,Centenary/ Muzarabani,Mashonaland Central,0.01,low
+-18.15,30.55,Chegutu,Mashonaland West,0.01,low
+-20.55,31.55,Zaka,Masvingo,0.01,low
+-16.45,29.15,Kariba,Mashonaland West,0.01,low
+-20.25,31.45,Zaka,Masvingo,0.01,low
+-19.35,29.55,Gweru,Midlands,0.01,low
+-18.45,30.05,Mhondoro-Ngezi,Mashonaland West,0.01,low
+-16.35,30.85,Centenary/ Muzarabani,Mashonaland Central,0.01,low
+-17.15,31.55,Shamva,Mashonaland Central,0.01,low
+-17.05,29.35,Hurungwe,Mashonaland West,0.01,low
+-19.55,28.05,Umguza,Matabeleland North,0.01,low
+-21.75,29.55,Beitbridge,Matabeleland South,0.01,low
+-18.45,30.75,Chegutu,Mashonaland West,0.01,low
+-16.35,31.25,Centenary/ Muzarabani,Mashonaland Central,0.01,low
+-17.05,29.85,Hurungwe,Mashonaland West,0.01,low
+-21.05,31.15,Chiredzi,Masvingo,0.01,low
+-17.05,32.45,Mudzi,Mashonaland East,0.01,low
+-18.85,29.65,Kwekwe,Midlands,0.01,low
+-22.15,30.15,Beitbridge,Matabeleland South,0.01,low
+-19.25,28.55,Bubi,Matabeleland North,0.01,low
+-18.35,31.05,Seke,Mashonaland East,0.01,low
+-17.05,32.25,Mudzi,Mashonaland East,0.01,low
+-18.15,31.95,Makoni,Manicaland,0.01,low
+-18.25,32.05,Makoni,Manicaland,0.01,low
+-19.75,30.55,Chirumhanzu,Midlands,0.01,low
+-21.65,28.85,Gwanda,Matabeleland South,0.01,low
+-20.15,28.75,Umguza,Matabeleland North,0.01,low
+-19.55,29.05,Bubi,Matabeleland North,0.01,low
+-20.55,32.45,Chipinge,Manicaland,0.01,low
+-19.95,30.65,Masvingo,Masvingo,0.01,low
+-16.65,29.15,Hurungwe,Mashonaland West,0.01,low
+-17.65,29.25,Gokwe North,Midlands,0.01,low
+-18.95,28.55,Nkayi,Matabeleland North,0.01,low
+-19.35,27.95,Lupane,Matabeleland North,0.01,low
+-18.55,30.65,Mhondoro-Ngezi,Mashonaland West,0.01,low
+-21.05,30.05,Mwenezi,Masvingo,0.01,low
+-21.65,30.05,Beitbridge,Matabeleland South,0.01,low
+-21.25,32.45,Chiredzi,Masvingo,0.01,low
+-20.05,30.35,Chivi,Masvingo,0.01,low
+-17.95,29.25,Sanyati,Mashonaland West,0.01,low
+-20.95,31.05,Chiredzi,Masvingo,0.01,low
+-18.55,29.75,Mhondoro-Ngezi,Mashonaland West,0.01,low
+-18.45,30.25,Mhondoro-Ngezi,Mashonaland West,0.01,low
+-20.65,32.25,Chiredzi,Masvingo,0.01,low
+-21.35,28.65,Matobo,Matabeleland South,0.01,low
+-17.65,31.25,Goromonzi,Mashonaland East,0.01,low
+-20.15,30.35,Chivi,Masvingo,0.01,low
+-20.75,32.45,Chipinge,Manicaland,0.01,low
+-18.45,28.75,Gokwe South,Midlands,0.01,low
+-16.45,31.75,Mount Darwin,Mashonaland Central,0.01,low
+-19.25,31.45,Buhera,Manicaland,0.01,low
+-19.35,32.55,Mutare,Manicaland,0.01,low
+-16.15,29.45,Hurungwe,Mashonaland West,0.01,low
+-18.55,28.75,Gokwe South,Midlands,0.01,low
+-16.85,29.25,Hurungwe,Mashonaland West,0.01,low
+-16.85,28.95,Kariba,Mashonaland West,0.01,low
+-18.95,32.75,Mutasa,Manicaland,0.01,low
+-17.55,33.05,Nyanga,Manicaland,0.01,low
+-18.25,30.35,Chegutu,Mashonaland West,0.01,low
+-21.75,31.95,Chiredzi,Masvingo,0.01,low
+-18.65,32.45,Makoni,Manicaland,0.01,low
+-18.25,30.25,Chegutu,Mashonaland West,0.01,low
+-19.05,31.95,Hwedza,Mashonaland East,0.01,low
+-17.95,30.05,Chegutu,Mashonaland West,0.01,low
+-16.65,31.05,Centenary/ Muzarabani,Mashonaland Central,0.01,low
+-17.65,27.95,Binga,Matabeleland North,0.01,low
+-18.15,31.25,Seke,Mashonaland East,0.01,low
+-19.65,27.95,Umguza,Matabeleland North,0.01,low
+-18.05,29.25,Sanyati,Mashonaland West,0.01,low
+-18.75,31.65,Hwedza,Mashonaland East,0.01,low
+-17.05,31.05,Mazowe,Mashonaland Central,0.01,low
+-17.25,32.95,Mudzi,Mashonaland East,0.01,low
+-17.25,29.45,Hurungwe,Mashonaland West,0.01,low
+-19.75,30.35,Shurugwi,Midlands,0.01,low
+-19.55,30.05,Shurugwi,Midlands,0.01,low
+-18.35,31.25,Marondera,Mashonaland East,0.01,low
+-17.95,31.55,Goromonzi,Mashonaland East,0.01,low
+-18.95,28.15,Lupane,Matabeleland North,0.01,low
+-21.45,31.15,Mwenezi,Masvingo,0.01,low
+-20.65,30.15,Mberengwa,Midlands,0.01,low
+-18.15,28.65,Gokwe South,Midlands,0.01,low
+-17.55,32.95,Nyanga,Manicaland,0.01,low
+-17.45,32.95,Nyanga,Manicaland,0.01,low
+-18.35,30.55,Chegutu,Mashonaland West,0.01,low
+-18.35,30.15,Mhondoro-Ngezi,Mashonaland West,0.01,low
+-18.45,30.55,Chegutu,Mashonaland West,0.01,low
+-17.15,28.95,Hurungwe,Mashonaland West,0.01,low
+-20.85,31.25,Masvingo,Masvingo,0.01,low
+-20.75,28.95,Gwanda,Matabeleland South,0.01,low
+-20.75,29.95,Mberengwa,Midlands,0.01,low
+-20.65,28.75,Gwanda,Matabeleland South,0.01,low
+-20.25,30.75,Masvingo,Masvingo,0.01,low
+-19.45,27.15,Tsholotsho,Matabeleland North,0.01,low
+-20.55,29.35,Insiza,Matabeleland South,0.01,low
+-17.65,31.05,Mazowe,Mashonaland Central,0.01,low
+-20.25,29.25,Insiza,Matabeleland South,0.01,low
+-17.15,32.05,Uzumba Maramba Pfungwe,Mashonaland East,0.01,low
+-20.45,31.15,Masvingo,Masvingo,0.01,low
+-17.25,32.15,Mutoko,Mashonaland East,0.01,low
+-21.85,30.35,Beitbridge,Matabeleland South,0.01,low
+-20.45,31.25,Zaka,Masvingo,0.01,low
+-20.15,30.45,Chivi,Masvingo,0.01,low
+-19.35,31.45,Buhera,Manicaland,0.01,low
+-20.85,30.05,Mberengwa,Midlands,0.01,low
+-19.05,31.75,Buhera,Manicaland,0.01,low
+-16.15,29.85,Hurungwe,Mashonaland West,0.01,low
+-17.55,31.15,Goromonzi,Mashonaland East,0.01,low
+-20.35,28.55,Matobo,Matabeleland South,0.01,low
+-21.95,30.35,Beitbridge,Matabeleland South,0.01,low
+-18.15,28.95,Gokwe South,Midlands,0.01,low
+-18.95,31.35,Chikomba,Mashonaland East,0.01,low
+-20.65,28.85,Umzingwane,Matabeleland South,0.01,low
+-17.95,31.65,Marondera,Mashonaland East,0.01,low
+-17.95,27.45,Binga,Matabeleland North,0.01,low
+-18.15,28.85,Gokwe South,Midlands,0.01,low
+-17.85,31.65,Murehwa,Mashonaland East,0.01,low
+-20.75,30.05,Mberengwa,Midlands,0.01,low
+-20.05,28.95,Umzingwane,Matabeleland South,0.01,low
+-20.25,31.25,Zaka,Masvingo,0.01,low
+-18.75,31.75,Hwedza,Mashonaland East,0.01,low
+-16.95,32.25,Uzumba Maramba Pfungwe,Mashonaland East,0.01,low
+-19.75,30.65,Chirumhanzu,Midlands,0.01,low
+-20.05,27.35,Bulilima,Matabeleland South,0.01,low
+-18.45,30.85,Seke,Mashonaland East,0.01,low
+-20.05,28.05,Tsholotsho,Matabeleland North,0.01,low
+-19.65,32.35,Mutare,Manicaland,0.01,low
+-21.45,31.75,Chiredzi,Masvingo,0.01,low
+-18.15,29.65,Sanyati,Mashonaland West,0.01,low
+-18.25,26.35,Hwange,Matabeleland North,0.01,low
+-19.85,30.35,Shurugwi,Midlands,0.01,low
+-17.15,29.05,Hurungwe,Mashonaland West,0.01,low
+-16.45,30.95,Centenary/ Muzarabani,Mashonaland Central,0.01,low
+-20.55,29.15,Insiza,Matabeleland South,0.01,low
+-20.45,29.45,Insiza,Matabeleland South,0.01,low
+-21.25,31.95,Chiredzi,Masvingo,0.01,low
+-17.15,29.15,Hurungwe,Mashonaland West,0.01,low
+-16.55,31.65,Mount Darwin,Mashonaland Central,0.01,low
+-19.65,27.75,Tsholotsho,Matabeleland North,0.01,low
+-21.25,30.55,Mwenezi,Masvingo,0.01,low
+-19.75,31.05,Gutu,Masvingo,0.01,low
+-18.65,29.75,Kwekwe,Midlands,0.01,low
+-19.25,32.45,Mutare,Manicaland,0.01,low
+-21.65,30.95,Mwenezi,Masvingo,0.01,low
+-20.55,29.45,Insiza,Matabeleland South,0.01,low
+-17.85,29.25,Gokwe North,Midlands,0.01,low
+-19.15,32.35,Mutare,Manicaland,0.01,low
+-18.55,30.75,Mhondoro-Ngezi,Mashonaland West,0.01,low
+-18.45,31.05,Chikomba,Mashonaland East,0.01,low
+-20.45,31.05,Masvingo,Masvingo,0.01,low
+-17.25,28.05,Binga,Matabeleland North,0.01,low
+-20.55,28.35,Matobo,Matabeleland South,0.01,low
+-20.65,31.35,Zaka,Masvingo,0.01,low
+-21.35,31.95,Chiredzi,Masvingo,0.01,low
+-17.65,31.15,Goromonzi,Mashonaland East,0.01,low
+-16.95,31.95,Uzumba Maramba Pfungwe,Mashonaland East,0.01,low
+-20.25,28.55,Matobo,Matabeleland South,0.01,low
+-19.65,26.85,Tsholotsho,Matabeleland North,0.01,low
+-20.95,30.25,Mberengwa,Midlands,0.01,low
+-18.75,27.65,Lupane,Matabeleland North,0.01,low
+-16.95,28.65,Kariba,Mashonaland West,0.01,low
+-19.05,29.35,Kwekwe,Midlands,0.01,low
+-17.95,29.65,Sanyati,Mashonaland West,0.01,low
+-18.55,26.95,Hwange,Matabeleland North,0.01,low
+-18.25,28.65,Gokwe South,Midlands,0.01,low
+-19.55,30.45,Chirumhanzu,Midlands,0.01,low
+-19.55,31.35,Gutu,Masvingo,0.01,low
+-20.35,29.45,Insiza,Matabeleland South,0.01,low
+-19.85,27.75,Tsholotsho,Matabeleland North,0.01,low
+-20.85,32.05,Chiredzi,Masvingo,0.01,low
+-15.75,30.35,Mbire,Mashonaland Central,0.01,low
+-17.45,30.95,Mazowe,Mashonaland Central,0.01,low
+-21.65,31.35,Chiredzi,Masvingo,0.01,low
+-20.05,32.45,Chipinge,Manicaland,0.01,low
+-21.85,31.25,Chiredzi,Masvingo,0.01,low
+-21.85,31.35,Chiredzi,Masvingo,0.01,low
+-18.55,29.65,Mhondoro-Ngezi,Mashonaland West,0.01,low
+-19.55,26.55,Hwange,Matabeleland North,0.01,low
+-20.35,30.75,Masvingo,Masvingo,0.01,low
+-19.75,27.15,Tsholotsho,Matabeleland North,0.01,low
+-19.55,30.75,Gutu,Masvingo,0.01,low
+-16.85,32.85,Mudzi,Mashonaland East,0.01,low
+-16.15,30.25,Mbire,Mashonaland Central,0.01,low
+-20.25,30.55,Chivi,Masvingo,0.01,low
+-19.65,30.45,Chirumhanzu,Midlands,0.01,low
+-20.55,31.25,Masvingo,Masvingo,0.01,low
+-20.25,32.35,Chipinge,Manicaland,0.01,low
+-19.65,29.95,Shurugwi,Midlands,0.01,low
+-19.85,30.25,Shurugwi,Midlands,0.01,low
+-20.35,27.55,Bulilima,Matabeleland South,0.01,low
+-20.65,28.25,Matobo,Matabeleland South,0.01,low
+-18.85,31.25,Chikomba,Mashonaland East,0.01,low
+-20.65,29.25,Insiza,Matabeleland South,0.01,low
+-19.25,29.15,Kwekwe,Midlands,0.01,low
+-22.05,29.65,Beitbridge,Matabeleland South,0.01,low
+-19.95,31.05,Gutu,Masvingo,0.01,low
+-20.25,28.05,Bulilima,Matabeleland South,0.01,low
+-19.45,29.15,Bubi,Matabeleland North,0.01,low
+-19.85,28.35,Umguza,Matabeleland North,0.01,low
+-20.35,28.15,Bulilima,Matabeleland South,0.01,low
+-21.85,29.25,Beitbridge,Matabeleland South,0.01,low
+-18.85,28.45,Nkayi,Matabeleland North,0.01,low
+-17.05,28.95,Hurungwe,Mashonaland West,0.01,low
+-17.95,25.85,Hwange,Matabeleland North,0.01,low
+-20.35,28.05,Bulilima,Matabeleland South,0.01,low
+-21.75,30.85,Mwenezi,Masvingo,0.01,low
+-19.95,32.35,Chipinge,Manicaland,0.01,low
+-17.45,29.45,Makonde,Mashonaland West,0.01,low
+-17.05,31.45,Shamva,Mashonaland Central,0.01,low
+-17.55,32.85,Nyanga,Manicaland,0.01,low
+-18.45,27.35,Binga,Matabeleland North,0.01,low
+-19.55,30.95,Gutu,Masvingo,0.01,low
+-17.15,32.55,Mudzi,Mashonaland East,0.01,low
+-16.05,30.75,Mbire,Mashonaland Central,0.01,low
+-18.35,30.45,Chegutu,Mashonaland West,0.01,low
+-18.55,30.55,Mhondoro-Ngezi,Mashonaland West,0.01,low
+-22.05,30.95,Mwenezi,Masvingo,0.01,low
+-18.35,30.25,Chegutu,Mashonaland West,0.01,low
+-20.05,27.85,Tsholotsho,Matabeleland North,0.01,low
+-17.25,31.45,Bindura,Mashonaland Central,0.01,low
+-17.35,33.05,Nyanga,Manicaland,0.01,low
+-20.55,30.95,Masvingo,Masvingo,0.01,low
+-18.25,26.25,Hwange,Matabeleland North,0.01,low
+-17.75,31.65,Murehwa,Mashonaland East,0.01,low
+-17.55,31.25,Goromonzi,Mashonaland East,0.01,low
+-21.25,30.05,Mwenezi,Masvingo,0.01,low
+-20.25,31.05,Masvingo,Masvingo,0.01,low
+-19.35,29.15,Gweru,Midlands,0.01,low
+-20.55,32.75,Chipinge,Manicaland,0.01,low
+-21.95,31.25,Chiredzi,Masvingo,0.01,low
+-21.95,31.35,Chiredzi,Masvingo,0.01,low
+-18.15,30.65,Chegutu,Mashonaland West,0.01,low
+-19.55,28.15,Umguza,Matabeleland North,0.01,low
+-22.15,30.85,Beitbridge,Matabeleland South,0.01,low
+-17.75,31.55,Murehwa,Mashonaland East,0.01,low
+-19.85,32.25,Buhera,Manicaland,0.01,low
+-20.75,29.55,Insiza,Matabeleland South,0.01,low
+-22.15,30.75,Beitbridge,Matabeleland South,0.01,low
+-17.15,31.75,Shamva,Mashonaland Central,0.01,low
+-22.05,29.35,Beitbridge,Matabeleland South,0.01,low
+-20.85,31.15,Masvingo,Masvingo,0.01,low
+-21.85,30.75,Mwenezi,Masvingo,0.01,low
+-18.55,26.55,Hwange,Matabeleland North,0.01,low
+-19.75,31.25,Gutu,Masvingo,0.01,low
+-21.95,30.85,Mwenezi,Masvingo,0.01,low
+-16.15,30.05,Hurungwe,Mashonaland West,0.01,low
+-18.65,27.75,Lupane,Matabeleland North,0.01,low
+-19.95,32.25,Buhera,Manicaland,0.01,low
+-18.35,29.65,Sanyati,Mashonaland West,0.01,low
+-18.95,31.45,Chikomba,Mashonaland East,0.01,low
+-18.95,32.05,Makoni,Manicaland,0.01,low
+-19.65,28.15,Umguza,Matabeleland North,0.01,low
+-19.65,27.85,Umguza,Matabeleland North,0.01,low
+-19.85,30.15,Shurugwi,Midlands,0.01,low
+-16.35,31.85,Mount Darwin,Mashonaland Central,0.01,low
+-19.55,32.35,Mutare,Manicaland,0.01,low
+-17.55,31.35,Bindura,Mashonaland Central,0.01,low
+-16.35,30.25,Makonde,Mashonaland West,0.01,low
+-16.05,30.05,Hurungwe,Mashonaland West,0.01,low
+-17.55,31.55,Goromonzi,Mashonaland East,0.01,low
+-16.95,29.25,Hurungwe,Mashonaland West,0.01,low
+-19.95,27.75,Tsholotsho,Matabeleland North,0.01,low
+-16.35,30.05,Hurungwe,Mashonaland West,0.01,low
+-17.05,29.45,Hurungwe,Mashonaland West,0.01,low
+-17.05,31.95,Uzumba Maramba Pfungwe,Mashonaland East,0.01,low
+-17.65,31.55,Murehwa,Mashonaland East,0.01,low
+-19.05,28.25,Lupane,Matabeleland North,0.01,low
+-16.45,31.55,Mount Darwin,Mashonaland Central,0.01,low
+-21.45,30.25,Mwenezi,Masvingo,0.01,low
+-16.75,32.85,Mudzi,Mashonaland East,0.01,low
+-21.95,29.25,Beitbridge,Matabeleland South,0.01,low
+-20.65,28.65,Matobo,Matabeleland South,0.01,low
+-20.05,28.85,Umzingwane,Matabeleland South,0.01,low
+-22.05,30.75,Beitbridge,Matabeleland South,0.01,low
+-17.15,29.25,Hurungwe,Mashonaland West,0.01,low
+-17.05,32.95,Mudzi,Mashonaland East,0.01,low
+-19.75,30.05,Shurugwi,Midlands,0.01,low
+-19.25,32.35,Mutare,Manicaland,0.01,low
+-19.95,29.65,Insiza,Matabeleland South,0.01,low
+-16.65,31.65,Mount Darwin,Mashonaland Central,0.01,low
+-20.15,27.55,Bulilima,Matabeleland South,0.01,low
+-17.25,31.05,Mazowe,Mashonaland Central,0.01,low
+-19.35,30.05,Gweru,Midlands,0.01,low
+-17.95,29.75,Sanyati,Mashonaland West,0.01,low
+-20.55,29.95,Mberengwa,Midlands,0.01,low
+-19.85,27.55,Tsholotsho,Matabeleland North,0.01,low
+-20.45,29.35,Insiza,Matabeleland South,0.01,low
+-20.85,28.15,Mangwe,Matabeleland South,0.01,low
+-19.65,27.05,Tsholotsho,Matabeleland North,0.01,low
+-19.05,31.85,Hwedza,Mashonaland East,0.01,low
+-19.05,29.45,Kwekwe,Midlands,0.01,low
+-20.05,29.35,Insiza,Matabeleland South,0.01,low
+-21.25,29.65,Gwanda,Matabeleland South,0.01,low
+-17.15,31.85,Uzumba Maramba Pfungwe,Mashonaland East,0.01,low
+-17.75,27.95,Binga,Matabeleland North,0.01,low
+-19.75,32.25,Buhera,Manicaland,0.01,low
+-19.55,28.85,Bubi,Matabeleland North,0.01,low
+-18.85,25.95,Hwange,Matabeleland North,0.01,low
+-21.05,30.45,Mwenezi,Masvingo,0.01,low
+-21.95,30.05,Beitbridge,Matabeleland South,0.01,low
+-19.35,32.45,Mutare,Manicaland,0.01,low
+-20.35,31.35,Zaka,Masvingo,0.01,low
+-19.65,30.55,Chirumhanzu,Midlands,0.01,low
+-18.35,31.35,Marondera,Mashonaland East,0.01,low
+-19.35,30.15,Chirumhanzu,Midlands,0.01,low
+-16.25,30.65,Mbire,Mashonaland Central,0.01,low
+-18.55,30.35,Mhondoro-Ngezi,Mashonaland West,0.01,low
+-18.05,27.05,Binga,Matabeleland North,0.01,low
+-18.65,27.15,Lupane,Matabeleland North,0.01,low
+-19.85,28.75,Bubi,Matabeleland North,0.01,low
+-16.95,31.85,Shamva,Mashonaland Central,0.01,low
+-18.75,29.55,Kwekwe,Midlands,0.01,low
+-20.85,28.25,Mangwe,Matabeleland South,0.01,low
+-20.35,29.25,Insiza,Matabeleland South,0.01,low
+-16.05,30.35,Mbire,Mashonaland Central,0.01,low
+-18.25,31.25,Marondera,Mashonaland East,0.01,low
+-21.95,31.55,Chiredzi,Masvingo,0.01,low
+-17.35,31.45,Shamva,Mashonaland Central,0.01,low
+-19.65,30.15,Shurugwi,Midlands,0.01,low
+-21.85,31.55,Chiredzi,Masvingo,0.01,low
+-20.75,28.15,Mangwe,Matabeleland South,0.01,low
+-16.55,29.15,Kariba,Mashonaland West,0.01,low
+-16.25,31.75,Mount Darwin,Mashonaland Central,0.01,low
+-16.75,30.65,Guruve,Mashonaland Central,0.01,low
+-19.95,28.75,Bubi,Matabeleland North,0.01,low
+-17.25,31.25,Bindura,Mashonaland Central,0.01,low
+-20.35,31.15,Zaka,Masvingo,0.01,low
+-21.05,32.35,Chipinge,Manicaland,0.01,low
+-20.85,28.35,Matobo,Matabeleland South,0.01,low
+-16.95,32.05,Uzumba Maramba Pfungwe,Mashonaland East,0.01,low
+-18.65,26.55,Hwange,Matabeleland North,0.01,low
+-17.05,30.85,Mazowe,Mashonaland Central,0.01,low
+-18.95,29.45,Kwekwe,Midlands,0.01,low
+-16.95,32.45,Mudzi,Mashonaland East,0.01,low
+-18.25,30.65,Chegutu,Mashonaland West,0.01,low
+-21.95,30.75,Beitbridge,Matabeleland South,0.01,low
+-21.15,27.85,Mangwe,Matabeleland South,0.01,low
+-20.95,29.55,Mberengwa,Midlands,0.01,low
+-19.35,27.35,Tsholotsho,Matabeleland North,0.01,low
+-21.05,28.65,Matobo,Matabeleland South,0.01,low
+-18.85,26.05,Hwange,Matabeleland North,0.01,low
+-21.05,29.25,Gwanda,Matabeleland South,0.01,low
+-16.25,30.15,Mbire,Mashonaland Central,0.01,low
+-21.85,30.05,Beitbridge,Matabeleland South,0.01,low
+-21.85,29.95,Beitbridge,Matabeleland South,0.01,low
+-20.45,30.55,Chivi,Masvingo,0.01,low
+-21.75,28.95,Gwanda,Matabeleland South,0.01,low
+-21.85,31.45,Chiredzi,Masvingo,0.01,low
+-17.25,27.95,Binga,Matabeleland North,0.01,low
+-21.15,30.95,Mwenezi,Masvingo,0.01,low
+-21.75,31.35,Chiredzi,Masvingo,0.01,low
+-21.55,30.65,Mwenezi,Masvingo,0.01,low
+-19.05,28.35,Nkayi,Matabeleland North,0.01,low
+-19.75,30.95,Masvingo,Masvingo,0.01,low
+-16.05,30.15,Mbire,Mashonaland Central,0.01,low
+-18.35,25.65,Hwange,Matabeleland North,0.01,low
+-20.25,30.85,Masvingo,Masvingo,0.01,low
+-20.95,29.15,Gwanda,Matabeleland South,0.01,low
+-19.45,31.15,Gutu,Masvingo,0.01,low
+-20.55,30.55,Chivi,Masvingo,0.01,low
+-22.15,29.65,Beitbridge,Matabeleland South,0.01,low
+-19.55,28.25,Umguza,Matabeleland North,0.01,low
+-18.55,30.45,Mhondoro-Ngezi,Mashonaland West,0.01,low
+-20.75,28.35,Matobo,Matabeleland South,0.01,low
+-18.05,30.25,Chegutu,Mashonaland West,0.01,low
+-18.05,30.15,Chegutu,Mashonaland West,0.01,low
+-16.35,30.55,Mbire,Mashonaland Central,0.01,low
+-19.75,32.55,Chimanimani,Manicaland,0.01,low
+-20.85,32.35,Chipinge,Manicaland,0.01,low
+-21.15,32.25,Chiredzi,Masvingo,0.01,low
+-15.85,30.35,Mbire,Mashonaland Central,0.01,low
+-17.45,31.05,Mazowe,Mashonaland Central,0.01,low
+-18.45,30.45,Mhondoro-Ngezi,Mashonaland West,0.01,low
+-18.75,26.15,Hwange,Matabeleland North,0.01,low
+-19.95,30.95,Masvingo,Masvingo,0.01,low
+-19.25,29.35,Gweru,Midlands,0.01,low
+-18.95,29.35,Kwekwe,Midlands,0.01,low
+-18.85,31.55,Chikomba,Mashonaland East,0.01,low
+-22.05,29.55,Beitbridge,Matabeleland South,0.01,low
+-19.65,28.25,Umguza,Matabeleland North,0.01,low
+-20.55,31.65,Zaka,Masvingo,0.01,low
+-19.05,27.95,Lupane,Matabeleland North,0.01,low
+-21.55,29.45,Beitbridge,Matabeleland South,0.01,low
+-21.25,28.65,Matobo,Matabeleland South,0.01,low
+-20.55,30.35,Zvishavane,Midlands,0.01,low
+-19.85,32.45,Chimanimani,Manicaland,0.01,low
+-19.55,27.15,Tsholotsho,Matabeleland North,0.01,low
+-20.15,31.45,Zaka,Masvingo,0.01,low
+-21.95,29.65,Beitbridge,Matabeleland South,0.01,low
+-19.25,28.05,Lupane,Matabeleland North,0.01,low
+-19.75,27.95,Umguza,Matabeleland North,0.01,low
+-16.05,30.95,Mbire,Mashonaland Central,0.01,low
+-16.15,30.15,Mbire,Mashonaland Central,0.01,low
+-16.45,31.65,Mount Darwin,Mashonaland Central,0.01,low
+-16.35,30.15,Mbire,Mashonaland Central,0.01,low
+-18.15,29.75,Sanyati,Mashonaland West,0.01,low
+-16.25,30.55,Mbire,Mashonaland Central,0.01,low
+-20.05,27.15,Bulilima,Matabeleland South,0.01,low
+-21.35,29.15,Gwanda,Matabeleland South,0.01,low
+-18.85,31.05,Chikomba,Mashonaland East,0.01,low
+-18.25,29.65,Sanyati,Mashonaland West,0.01,low
+-15.95,30.15,Mbire,Mashonaland Central,0.01,low
+-18.45,30.35,Mhondoro-Ngezi,Mashonaland West,0.01,low
+-19.65,32.25,Buhera,Manicaland,0.01,low
+-21.65,30.85,Mwenezi,Masvingo,0.01,low
+-18.25,26.55,Hwange,Matabeleland North,0.01,low
+-21.55,30.85,Mwenezi,Masvingo,0.01,low
+-18.05,30.05,Chegutu,Mashonaland West,0.01,low
+-19.95,30.75,Masvingo,Masvingo,0.01,low
+-21.45,31.85,Chiredzi,Masvingo,0.01,low
+-20.65,30.85,Masvingo,Masvingo,0.01,low
+-19.35,32.25,Mutare,Manicaland,0.01,low
+-16.25,30.25,Mbire,Mashonaland Central,0.01,low
+-19.45,32.25,Mutare,Manicaland,0.01,low
+-20.65,29.45,Insiza,Matabeleland South,0.01,low
+-19.45,28.85,Bubi,Matabeleland North,0.01,low
+-19.05,28.15,Lupane,Matabeleland North,0.01,low
+-16.05,30.55,Mbire,Mashonaland Central,0.01,low
+-20.55,32.35,Chipinge,Manicaland,0.01,low
+-20.95,31.95,Chiredzi,Masvingo,0.01,low
+-20.15,27.85,Tsholotsho,Matabeleland North,0.01,low
+-21.85,29.65,Beitbridge,Matabeleland South,0.01,low
+-19.55,28.35,Umguza,Matabeleland North,0.01,low
+-16.95,32.15,Uzumba Maramba Pfungwe,Mashonaland East,0.01,low
+-19.15,28.65,Nkayi,Matabeleland North,0.01,low
+-16.35,29.95,Hurungwe,Mashonaland West,0.01,low
+-19.45,28.05,Bubi,Matabeleland North,0.01,low
+-20.45,27.55,Bulilima,Matabeleland South,0.01,low
+-17.45,31.25,Bindura,Mashonaland Central,0.01,low
+-18.25,31.05,Seke,Mashonaland East,0.01,low
+-20.25,31.15,Zaka,Masvingo,0.01,low
+-20.65,32.55,Chipinge,Manicaland,0.01,low
+-16.15,29.95,Hurungwe,Mashonaland West,0.01,low
+-18.55,29.55,Mhondoro-Ngezi,Mashonaland West,0.01,low
+-18.95,32.15,Makoni,Manicaland,0.01,low
+-17.35,31.25,Bindura,Mashonaland Central,0.01,low
+-20.45,27.35,Bulilima,Matabeleland South,0.01,low
+-19.15,30.85,Chikomba,Mashonaland East,0.01,low
+-20.05,30.85,Masvingo,Masvingo,0.01,low
+-17.95,27.05,Binga,Matabeleland North,0.01,low
+-16.75,29.05,Kariba,Mashonaland West,0.01,low
+-17.95,26.95,Hwange,Matabeleland North,0.01,low
+-21.45,31.95,Chiredzi,Masvingo,0.01,low
+-21.35,28.95,Gwanda,Matabeleland South,0.01,low
+-17.25,28.85,Gokwe North,Midlands,0.01,low
+-19.55,31.05,Gutu,Masvingo,0.01,low
+-18.05,29.85,Sanyati,Mashonaland West,0.01,low
+-17.85,30.85,Zvimba,Mashonaland West,0.01,low
+-20.95,27.75,Mangwe,Matabeleland South,0.01,low
+-17.85,27.55,Binga,Matabeleland North,0.01,low
+-18.85,31.45,Chikomba,Mashonaland East,0.01,low
+-19.05,31.35,Chikomba,Mashonaland East,0.01,low
+-18.45,30.95,Seke,Mashonaland East,0.01,low
+-19.35,29.35,Gweru,Midlands,0.01,low
+-19.75,26.55,Hwange,Matabeleland North,0.01,low
+-20.65,31.95,Chiredzi,Masvingo,0.01,low
+-17.25,28.35,Kariba,Mashonaland West,0.01,low
+-19.45,29.45,Gweru,Midlands,0.01,low
+-19.45,31.35,Gutu,Masvingo,0.01,low
+-20.05,28.75,Umguza,Matabeleland North,0.01,low
+-17.05,32.65,Mudzi,Mashonaland East,0.01,low
+-21.95,30.15,Beitbridge,Matabeleland South,0.01,low
+-16.15,30.85,Mbire,Mashonaland Central,0.01,low
+-15.95,30.35,Mbire,Mashonaland Central,0.01,low
+-17.45,31.15,Goromonzi,Mashonaland East,0.01,low
+-15.75,30.45,Mbire,Mashonaland Central,0.01,low
+-20.95,29.75,Mberengwa,Midlands,0.01,low
+-19.45,26.95,Tsholotsho,Matabeleland North,0.01,low
+-18.25,29.75,Sanyati,Mashonaland West,0.01,low
+-19.55,32.55,Chimanimani,Manicaland,0.01,low
+-17.65,28.05,Binga,Matabeleland North,0.01,low
+-19.85,29.25,Insiza,Matabeleland South,0.01,low
+-21.55,31.65,Chiredzi,Masvingo,0.01,low
+-21.45,30.35,Mwenezi,Masvingo,0.01,low
+-19.25,32.25,Mutare,Manicaland,0.01,low
+-20.75,31.25,Chiredzi,Masvingo,0.01,low
+-19.95,30.85,Masvingo,Masvingo,0.01,low
+-17.15,29.95,Makonde,Mashonaland West,0.01,low
+-17.25,28.25,Kariba,Mashonaland West,0.01,low
+-19.55,27.65,Tsholotsho,Matabeleland North,0.01,low
+-17.05,28.75,Kariba,Mashonaland West,0.01,low
+-19.55,28.95,Bubi,Matabeleland North,0.01,low
+-20.35,28.95,Umzingwane,Matabeleland South,0.01,low
+-20.35,30.25,Zvishavane,Midlands,0.01,low
+-19.35,30.45,Chirumhanzu,Midlands,0.01,low
+-21.85,30.15,Beitbridge,Matabeleland South,0.01,low
+-17.25,32.55,Mudzi,Mashonaland East,0.01,low
+-18.15,25.65,Hwange,Matabeleland North,0.01,low
+-19.55,29.65,Gweru,Midlands,0.01,low
+-20.55,32.15,Chiredzi,Masvingo,0.01,low
+-20.95,27.65,Mangwe,Matabeleland South,0.01,low
+-17.55,31.45,Bindura,Mashonaland Central,0.01,low
+-19.05,31.15,Chikomba,Mashonaland East,0.01,low
+-20.85,29.95,Mberengwa,Midlands,0.01,low
+-19.55,30.85,Gutu,Masvingo,0.01,low
+-19.95,28.05,Umguza,Matabeleland North,0.01,low
+-20.95,28.85,Gwanda,Matabeleland South,0.01,low
+-20.25,30.35,Chivi,Masvingo,0.01,low
+-20.55,31.45,Zaka,Masvingo,0.01,low
+-18.45,26.05,Hwange,Matabeleland North,0.01,low
+-17.05,27.95,Binga,Matabeleland North,0.01,low
+-18.85,31.65,Hwedza,Mashonaland East,0.01,low
+-21.75,31.75,Chiredzi,Masvingo,0.01,low
+-16.65,32.65,Rushinga,Mashonaland Central,0.01,low
+-20.05,28.35,Umguza,Matabeleland North,0.01,low
+-21.75,31.65,Chiredzi,Masvingo,0.01,low
+-18.25,25.65,Hwange,Matabeleland North,0.01,low
+-17.05,32.85,Mudzi,Mashonaland East,0.01,low
+-20.05,27.45,Bulilima,Matabeleland South,0.01,low
+-21.25,28.55,Matobo,Matabeleland South,0.01,low
+-19.45,29.35,Gweru,Midlands,0.01,low
+-21.05,27.85,Mangwe,Matabeleland South,0.01,low
+-17.25,31.35,Bindura,Mashonaland Central,0.01,low
+-17.25,31.15,Bindura,Mashonaland Central,0.01,low
+-19.95,27.55,Bulilima,Matabeleland South,0.01,low
+-17.75,28.05,Binga,Matabeleland North,0.01,low
+-18.95,28.35,Nkayi,Matabeleland North,0.01,low
+-18.05,30.65,Chegutu,Mashonaland West,0.01,low
+-18.25,26.95,Hwange,Matabeleland North,0.01,low
+-20.25,28.35,Umguza,Matabeleland North,0.01,low
+-19.85,31.55,Gutu,Masvingo,0.01,low
+-16.75,28.95,Kariba,Mashonaland West,0.01,low
+-19.25,31.55,Buhera,Manicaland,0.01,low
+-19.95,30.15,Shurugwi,Midlands,0.01,low
+-20.95,29.95,Mwenezi,Masvingo,0.01,low
+-21.55,31.35,Chiredzi,Masvingo,0.01,low
+-15.85,30.15,Hurungwe,Mashonaland West,0.01,low
+-21.55,30.75,Mwenezi,Masvingo,0.01,low
+-20.35,30.85,Masvingo,Masvingo,0.01,low
+-16.05,29.75,Hurungwe,Mashonaland West,0.01,low
+-17.15,28.25,Kariba,Mashonaland West,0.01,low
+-18.85,31.35,Chikomba,Mashonaland East,0.01,low
+-20.45,31.55,Zaka,Masvingo,0.01,low
+-18.45,26.65,Hwange,Matabeleland North,0.01,low
+-16.05,30.25,Mbire,Mashonaland Central,0.01,low
+-21.75,31.85,Chiredzi,Masvingo,0.01,low
+-21.85,31.95,Chiredzi,Masvingo,0.01,low
+-20.05,29.45,Insiza,Matabeleland South,0.01,low
+-20.85,29.75,Mberengwa,Midlands,0.01,low
+-18.95,29.05,Kwekwe,Midlands,0.01,low
+-19.15,28.35,Bubi,Matabeleland North,0.01,low
+-21.65,30.75,Mwenezi,Masvingo,0.01,low
+-19.65,31.15,Gutu,Masvingo,0.01,low
+-16.35,31.95,Mount Darwin,Mashonaland Central,0.01,low
+-17.25,29.25,Hurungwe,Mashonaland West,0.01,low
+-18.55,29.05,Gokwe South,Midlands,0.01,low
+-18.25,26.05,Hwange,Matabeleland North,0.01,low
+-21.15,30.25,Mwenezi,Masvingo,0.01,low
+-20.65,32.45,Chipinge,Manicaland,0.01,low
+-20.85,29.55,Insiza,Matabeleland South,0.01,low
+-19.95,28.25,Umguza,Matabeleland North,0.01,low
+-20.45,30.75,Masvingo,Masvingo,0.01,low
+-18.85,28.95,Kwekwe,Midlands,0.01,low
+-20.65,31.25,Zaka,Masvingo,0.01,low
+-21.05,28.25,Matobo,Matabeleland South,0.01,low
+-16.25,30.85,Mbire,Mashonaland Central,0.01,low
+-21.35,27.95,Mangwe,Matabeleland South,0.01,low
+-20.65,32.35,Chipinge,Manicaland,0.01,low
+-18.65,29.55,Kwekwe,Midlands,0.01,low
+-20.05,27.65,Bulilima,Matabeleland South,0.01,low
+-17.55,28.05,Binga,Matabeleland North,0.01,low
+-18.95,31.55,Chikomba,Mashonaland East,0.01,low
+-18.75,31.05,Chikomba,Mashonaland East,0.01,low
+-20.05,30.05,Zvishavane,Midlands,0.01,low
+-17.15,29.45,Hurungwe,Mashonaland West,0.01,low
+-16.05,29.95,Hurungwe,Mashonaland West,0.01,low
+-20.55,28.25,Matobo,Matabeleland South,0.01,low
+-20.95,32.05,Chiredzi,Masvingo,0.01,low
+-20.95,29.65,Mberengwa,Midlands,0.01,low
+-20.75,27.85,Mangwe,Matabeleland South,0.01,low
+-19.55,27.05,Tsholotsho,Matabeleland North,0.01,low
+-16.95,32.85,Mudzi,Mashonaland East,0.01,low
+-21.05,29.05,Gwanda,Matabeleland South,0.01,low
+-18.05,30.55,Chegutu,Mashonaland West,0.01,low
+-20.05,27.25,Bulilima,Matabeleland South,0.01,low
+-18.35,29.75,Sanyati,Mashonaland West,0.01,low
+-15.95,29.95,Hurungwe,Mashonaland West,0.01,low
+-20.45,31.45,Zaka,Masvingo,0.01,low
+-20.45,30.45,Chivi,Masvingo,0.01,low
+-20.45,31.35,Zaka,Masvingo,0.01,low
+-20.25,31.95,Bikita,Masvingo,0.01,low
+-19.75,32.45,Chimanimani,Manicaland,0.01,low
+-20.45,27.65,Bulilima,Matabeleland South,0.01,low
+-21.75,32.05,Chiredzi,Masvingo,0.01,low
+-18.95,27.65,Lupane,Matabeleland North,0.01,low
+-21.45,28.65,Matobo,Matabeleland South,0.01,low
+-16.85,32.95,Mudzi,Mashonaland East,0.01,low
+-19.15,28.15,Lupane,Matabeleland North,0.01,low
+-19.15,29.45,Gweru,Midlands,0.01,low
+-21.05,30.15,Mwenezi,Masvingo,0.01,low
+-19.15,31.35,Buhera,Manicaland,0.01,low
+-19.85,31.05,Gutu,Masvingo,0.01,low
+-19.05,28.05,Lupane,Matabeleland North,0.01,low
+-21.25,28.75,Gwanda,Matabeleland South,0.01,low
+-19.05,31.25,Chikomba,Mashonaland East,0.01,low
+-18.75,25.95,Hwange,Matabeleland North,0.01,low
+-17.15,32.95,Mudzi,Mashonaland East,0.01,low
+-17.15,31.05,Mazowe,Mashonaland Central,0.01,low
+-17.25,29.15,Hurungwe,Mashonaland West,0.01,low
+-20.75,29.45,Insiza,Matabeleland South,0.01,low
+-21.15,27.95,Mangwe,Matabeleland South,0.01,low
+-20.45,28.25,Mangwe,Matabeleland South,0.01,low
+-20.35,28.45,Matobo,Matabeleland South,0.01,low
+-19.95,27.95,Tsholotsho,Matabeleland North,0.01,low
+-20.95,28.95,Gwanda,Matabeleland South,0.01,low
+-18.95,31.65,Chikomba,Mashonaland East,0.01,low
+-19.95,28.45,Umguza,Matabeleland North,0.01,low
+-17.45,33.05,Nyanga,Manicaland,0.01,low
+-17.05,31.85,Shamva,Mashonaland Central,0.01,low
+-20.45,30.15,Zvishavane,Midlands,0.01,low
+-18.75,27.15,Hwange,Matabeleland North,0.01,low
+-18.85,26.15,Hwange,Matabeleland North,0.01,low
+-18.85,29.35,Kwekwe,Midlands,0.01,low
+-17.35,31.15,Bindura,Mashonaland Central,0.01,low
+-15.85,30.05,Hurungwe,Mashonaland West,0.01,low
+-20.35,30.55,Chivi,Masvingo,0.01,low
+-15.95,30.05,Hurungwe,Mashonaland West,0.01,low
+-20.15,29.55,Insiza,Matabeleland South,0.01,low
+-19.95,31.45,Bikita,Masvingo,0.01,low
+-21.05,30.25,Mwenezi,Masvingo,0.01,low
+-20.55,27.75,Mangwe,Matabeleland South,0.01,low
+-21.45,32.05,Chiredzi,Masvingo,0.01,low
+-18.95,27.55,Lupane,Matabeleland North,0.01,low
+-20.55,28.15,Mangwe,Matabeleland South,0.01,low
+-16.05,29.85,Hurungwe,Mashonaland West,0.01,low
+-20.05,29.75,Insiza,Matabeleland South,0.01,low
+-19.95,30.05,Zvishavane,Midlands,0.01,low
+-17.35,28.05,Binga,Matabeleland North,0.01,low
+-20.25,29.95,Zvishavane,Midlands,0.01,low
+-19.15,27.95,Lupane,Matabeleland North,0.01,low
+-20.45,30.25,Zvishavane,Midlands,0.01,low
+-18.25,29.55,Sanyati,Mashonaland West,0.01,low
+-16.95,28.85,Kariba,Mashonaland West,0.01,low
+-20.55,30.45,Zvishavane,Midlands,0.01,low
+-18.45,29.05,Gokwe South,Midlands,0.01,low
+-19.35,31.35,Gutu,Masvingo,0.01,low
+-20.25,27.35,Bulilima,Matabeleland South,0.01,low
+-17.95,29.85,Sanyati,Mashonaland West,0.01,low
+-18.75,26.05,Hwange,Matabeleland North,0.01,low
+-17.25,28.15,Binga,Matabeleland North,0.01,low
+-17.45,31.35,Bindura,Mashonaland Central,0.01,low
+-18.35,29.05,Gokwe South,Midlands,0.01,low
+-20.55,28.05,Mangwe,Matabeleland South,0.01,low
+-20.35,27.35,Bulilima,Matabeleland South,0.01,low
+-20.35,30.35,Chivi,Masvingo,0.01,low
+-20.35,30.65,Chivi,Masvingo,0.01,low
+-19.55,31.25,Gutu,Masvingo,0.01,low
+-19.05,28.45,Nkayi,Matabeleland North,0.01,low
+-20.85,29.45,Insiza,Matabeleland South,0.01,low
+-18.95,28.05,Lupane,Matabeleland North,0.01,low
+-19.35,30.35,Chirumhanzu,Midlands,0.01,low
+-20.45,28.15,Mangwe,Matabeleland South,0.01,low
+-20.95,30.95,Chivi,Masvingo,0.01,low
+-19.95,27.85,Tsholotsho,Matabeleland North,0.01,low
+-20.95,30.15,Mberengwa,Midlands,0.01,low
+-16.25,31.45,Centenary/ Muzarabani,Mashonaland Central,0.01,low
+-18.85,26.25,Hwange,Matabeleland North,0.01,low
+-19.35,26.95,Tsholotsho,Matabeleland North,0.01,low
+-20.15,27.95,Bulilima,Matabeleland South,0.01,low
+-19.85,32.35,Buhera,Manicaland,0.01,low
+-17.25,28.95,Gokwe North,Midlands,0.01,low
+-16.25,31.15,Centenary/ Muzarabani,Mashonaland Central,0.01,low
+-21.05,29.95,Mwenezi,Masvingo,0.01,low
+-20.05,27.95,Tsholotsho,Matabeleland North,0.01,low
+-19.75,27.05,Tsholotsho,Matabeleland North,0.01,low
+-20.35,30.45,Chivi,Masvingo,0.01,low
+-18.15,30.15,Chegutu,Mashonaland West,0.01,low
+-16.15,30.65,Mbire,Mashonaland Central,0.01,low
+-18.45,25.95,Hwange,Matabeleland North,0.01,low
+-19.35,27.25,Tsholotsho,Matabeleland North,0.01,low
+-19.55,27.85,Umguza,Matabeleland North,0.01,low
+-20.65,30.55,Chivi,Masvingo,0.01,low
+-20.55,27.95,Mangwe,Matabeleland South,0.01,low
+-20.25,30.45,Chivi,Masvingo,0.01,low
+-20.65,31.05,Masvingo,Masvingo,0.01,low
+-17.85,27.95,Binga,Matabeleland North,0.01,low
+-18.85,26.35,Hwange,Matabeleland North,0.01,low
+-18.85,26.55,Hwange,Matabeleland North,0.01,low
+-21.05,29.35,Gwanda,Matabeleland South,0.01,low
+-18.45,26.75,Hwange,Matabeleland North,0.01,low
+-18.85,26.45,Hwange,Matabeleland North,0.01,low
+-22.25,30.95,Beitbridge,Matabeleland South,0.01,low
+-20.65,30.45,Mberengwa,Midlands,0.01,low
+-20.95,28.35,Matobo,Matabeleland South,0.01,low
+-20.95,28.25,Matobo,Matabeleland South,0.01,low
+-21.55,29.25,Gwanda,Matabeleland South,0.01,low
+-19.15,29.35,Kwekwe,Midlands,0.01,low
+-19.25,31.35,Buhera,Manicaland,0.01,low
+-20.25,29.35,Insiza,Matabeleland South,0.01,low
+-20.45,29.15,Insiza,Matabeleland South,0.01,low
+-20.95,29.85,Mberengwa,Midlands,0.01,low
+-17.75,28.55,Gokwe South,Midlands,0.01,low
+-20.45,28.35,Matobo,Matabeleland South,0.01,low
+-20.85,28.95,Gwanda,Matabeleland South,0.01,low
+-21.65,28.75,Gwanda,Matabeleland South,0.01,low
+-20.35,29.15,Umzingwane,Matabeleland South,0.01,low
+-19.95,30.25,Shurugwi,Midlands,0.01,low
+-20.25,29.15,Umzingwane,Matabeleland South,0.01,low
+-18.75,26.25,Hwange,Matabeleland North,0.01,low
+-20.45,29.05,Umzingwane,Matabeleland South,0.01,low
+-22.35,30.95,Beitbridge,Matabeleland South,0.01,low
+-17.15,28.75,Kariba,Mashonaland West,0.01,low
+-19.35,29.45,Gweru,Midlands,0.01,low
+-21.35,30.55,Mwenezi,Masvingo,0.01,low
+-17.15,28.85,Kariba,Mashonaland West,0.01,low
+-20.15,29.95,Zvishavane,Midlands,0.01,low
+-19.75,26.45,Hwange,Matabeleland North,0.01,low
+-21.05,32.45,Chipinge,Manicaland,0.01,low
+-18.55,26.75,Hwange,Matabeleland North,0.01,low
+-19.95,29.55,Insiza,Matabeleland South,0.01,low
+-19.45,30.55,Chirumhanzu,Midlands,0.01,low
+-17.35,29.25,Gokwe North,Midlands,0.01,low
+-20.45,28.95,Umzingwane,Matabeleland South,0.01,low
+-16.55,32.65,Rushinga,Mashonaland Central,0.01,low
+-19.45,26.85,Hwange,Matabeleland North,0.01,low
+-21.55,31.45,Chiredzi,Masvingo,0.01,low
+-20.55,30.85,Masvingo,Masvingo,0.01,low
+-20.55,30.25,Mberengwa,Midlands,0.01,low
+-18.05,29.35,Sanyati,Mashonaland West,0.01,low
+-19.65,32.45,Mutare,Manicaland,0.01,low
+-20.65,28.05,Mangwe,Matabeleland South,0.01,low
+-20.55,31.75,Bikita,Masvingo,0.01,low
+-20.05,28.15,Umguza,Matabeleland North,0.01,low
+-18.75,26.35,Hwange,Matabeleland North,0.01,low
+-17.45,28.05,Binga,Matabeleland North,0.01,low
+-18.75,27.45,Lupane,Matabeleland North,0.01,low
+-18.05,29.55,Sanyati,Mashonaland West,0.01,low
+-20.55,30.15,Mberengwa,Midlands,0.01,low
+-18.35,26.15,Hwange,Matabeleland North,0.01,low
+-21.25,27.95,Mangwe,Matabeleland South,0.01,low
+-21.75,31.45,Chiredzi,Masvingo,0.01,low
+-19.65,30.85,Gutu,Masvingo,0.01,low
+-19.75,28.65,Bubi,Matabeleland North,0.01,low
+-17.05,32.75,Mudzi,Mashonaland East,0.01,low
+-18.75,27.35,Lupane,Matabeleland North,0.01,low
+-18.75,26.55,Hwange,Matabeleland North,0.01,low
+-18.55,32.95,Mutasa,Manicaland,0.01,low
+-19.85,27.25,Bulilima,Matabeleland South,0.01,low
+-17.75,28.45,Gokwe South,Midlands,0.01,low
+-19.55,31.15,Gutu,Masvingo,0.01,low
+-16.85,28.85,Kariba,Mashonaland West,0.01,low
+-18.75,26.45,Hwange,Matabeleland North,0.01,low
+-18.25,26.65,Hwange,Matabeleland North,0.01,low
+-18.85,28.55,Nkayi,Matabeleland North,0.01,low
+-20.15,30.95,Masvingo,Masvingo,0.01,low
+-20.05,29.85,Insiza,Matabeleland South,0.01,low
+-16.15,30.35,Mbire,Mashonaland Central,0.01,low
+-21.15,30.15,Mwenezi,Masvingo,0.01,low
+-20.95,32.55,Chipinge,Manicaland,0.01,low
+-19.95,29.25,Insiza,Matabeleland South,0.01,low
+-20.25,27.95,Bulilima,Matabeleland South,0.01,low
+-17.85,29.15,Gokwe North,Midlands,0.01,low
+-20.45,30.35,Zvishavane,Midlands,0.01,low
+-20.25,30.95,Masvingo,Masvingo,0.01,low
+-18.55,27.55,Lupane,Matabeleland North,0.01,low
+-20.05,27.75,Tsholotsho,Matabeleland North,0.01,low
+-21.05,29.15,Gwanda,Matabeleland South,0.01,low
+-18.55,28.95,Gokwe South,Midlands,0.01,low
+-17.15,32.65,Mudzi,Mashonaland East,0.01,low
+-19.95,31.25,Gutu,Masvingo,0.01,low
+-17.15,28.45,Kariba,Mashonaland West,0.01,low
+-15.95,29.85,Hurungwe,Mashonaland West,0.01,low
+-22.35,30.25,Beitbridge,Matabeleland South,0.01,low
+-20.35,27.95,Bulilima,Matabeleland South,0.01,low
+-20.85,32.55,Chipinge,Manicaland,0.01,low
+-19.95,27.25,Bulilima,Matabeleland South,0.01,low
+-19.75,29.65,Gweru,Midlands,0.01,low
+-17.35,29.65,Makonde,Mashonaland West,0.01,low
+-20.45,31.65,Zaka,Masvingo,0.01,low
+-20.45,31.75,Bikita,Masvingo,0.01,low
+-21.95,29.55,Beitbridge,Matabeleland South,0.01,low
+-19.65,27.65,Tsholotsho,Matabeleland North,0.01,low
+-19.65,26.45,Hwange,Matabeleland North,0.01,low
+-19.15,28.05,Lupane,Matabeleland North,0.01,low
+-22.25,30.25,Beitbridge,Matabeleland South,0.01,low
+-20.25,27.85,Bulilima,Matabeleland South,0.01,low
+-20.25,31.85,Bikita,Masvingo,0.01,low
+-18.85,28.25,Lupane,Matabeleland North,0.01,low
+-20.55,29.25,Insiza,Matabeleland South,0.01,low
+-18.75,27.85,Lupane,Matabeleland North,0.01,low
+-21.25,32.25,Chiredzi,Masvingo,0.01,low
+-20.25,32.25,Bikita,Masvingo,0.01,low
+-17.55,27.95,Binga,Matabeleland North,0.01,low
+-19.45,27.55,Tsholotsho,Matabeleland North,0.01,low
+-21.25,32.35,Chiredzi,Masvingo,0.01,low
+-20.35,27.45,Bulilima,Matabeleland South,0.01,low
+-17.45,27.95,Binga,Matabeleland North,0.01,low
+-20.05,32.25,Bikita,Masvingo,0.01,low
+-17.35,27.95,Binga,Matabeleland North,0.01,low
+-20.45,31.85,Bikita,Masvingo,0.01,low
+-20.45,32.25,Chiredzi,Masvingo,0.01,low
+-20.95,32.45,Chipinge,Manicaland,0.01,low
+-22.15,29.45,Beitbridge,Matabeleland South,0.01,low
+-19.55,28.75,Bubi,Matabeleland North,0.01,low
+-20.15,32.25,Bikita,Masvingo,0.01,low
+-20.15,30.05,Zvishavane,Midlands,0.01,low
+-17.15,29.85,Makonde,Mashonaland West,0.01,low
+-19.35,27.85,Lupane,Matabeleland North,0.01,low
+-19.25,27.85,Lupane,Matabeleland North,0.01,low
+-17.15,28.15,Kariba,Mashonaland West,0.01,low
+-20.85,31.35,Chiredzi,Masvingo,0.01,low
+-21.05,29.65,Gwanda,Matabeleland South,0.01,low
+-19.45,27.35,Tsholotsho,Matabeleland North,0.01,low
+-21.25,31.15,Mwenezi,Masvingo,0.01,low
+-20.45,32.15,Chiredzi,Masvingo,0.01,low
+-18.65,27.35,Lupane,Matabeleland North,0.01,low
+-20.05,29.95,Zvishavane,Midlands,0.01,low
+-18.45,28.85,Gokwe South,Midlands,0.01,low
+-19.95,28.35,Umguza,Matabeleland North,0.01,low
+-18.35,26.05,Hwange,Matabeleland North,0.01,low
+-20.45,27.45,Bulilima,Matabeleland South,0.01,low
+-19.65,29.65,Gweru,Midlands,0.01,low
+-21.15,32.45,Chipinge,Manicaland,0.01,low
+-18.85,28.35,Nkayi,Matabeleland North,0.01,low
+-21.15,32.35,Chipinge,Manicaland,0.01,low
+-20.15,31.95,Bikita,Masvingo,0.01,low
+-17.95,29.45,Sanyati,Mashonaland West,0.01,low
+-18.25,31.15,Marondera,Mashonaland East,0.01,low
+-21.85,29.55,Beitbridge,Matabeleland South,0.01,low
+-21.05,31.25,Chiredzi,Masvingo,0.01,low
+-19.75,28.35,Umguza,Matabeleland North,0.01,low
+-20.35,32.25,Bikita,Masvingo,0.01,low
+-20.85,32.45,Chipinge,Manicaland,0.01,low
+-19.05,32.05,Makoni,Manicaland,0.01,low
+-18.25,28.95,Gokwe South,Midlands,0.01,low
+-18.95,28.25,Lupane,Matabeleland North,0.01,low
+-21.05,30.55,Mwenezi,Masvingo,0.01,low
+-18.45,29.55,Mhondoro-Ngezi,Mashonaland West,0.01,low
+-18.75,29.65,Kwekwe,Midlands,0.01,low
+-21.35,32.45,Chiredzi,Masvingo,0.01,low
+-21.35,32.35,Chiredzi,Masvingo,0.01,low
+-18.65,27.95,Lupane,Matabeleland North,0.01,low
+-21.45,32.25,Chiredzi,Masvingo,0.01,low
+-18.65,28.75,Nkayi,Matabeleland North,0.01,low
+-20.45,32.05,Chiredzi,Masvingo,0.01,low
+-20.15,27.25,Bulilima,Matabeleland South,0.01,low
+-17.15,32.25,Mudzi,Mashonaland East,0.01,low
+-19.65,30.65,Chirumhanzu,Midlands,0.01,low
+-21.55,32.25,Chiredzi,Masvingo,0.01,low
+-20.25,30.05,Zvishavane,Midlands,0.01,low
+-20.25,31.75,Bikita,Masvingo,0.01,low
+-21.45,32.35,Chiredzi,Masvingo,0.01,low
+-19.05,29.05,Kwekwe,Midlands,0.01,low
+-16.25,31.35,Centenary/ Muzarabani,Mashonaland Central,0.01,low
+-19.95,27.35,Bulilima,Matabeleland South,0.01,low
+-20.35,29.35,Insiza,Matabeleland South,0.01,low
+-19.55,27.25,Tsholotsho,Matabeleland North,0.01,low
+-18.25,28.55,Gokwe South,Midlands,0.01,low
+-18.55,26.65,Hwange,Matabeleland North,0.01,low
+-18.85,28.65,Nkayi,Matabeleland North,0.01,low
+-17.15,29.65,Hurungwe,Mashonaland West,0.01,low
+-19.35,28.85,Bubi,Matabeleland North,0.01,low
+-20.25,31.65,Bikita,Masvingo,0.01,low
+-18.15,28.75,Gokwe South,Midlands,0.01,low
+-21.25,27.85,Mangwe,Matabeleland South,0.01,low
+-21.35,32.25,Chiredzi,Masvingo,0.01,low
+-21.35,31.05,Mwenezi,Masvingo,0.01,low
+-20.25,31.55,Zaka,Masvingo,0.01,low
+-20.75,32.55,Chipinge,Manicaland,0.01,low
+-19.75,27.35,Tsholotsho,Matabeleland North,0.01,low
+-20.35,31.55,Zaka,Masvingo,0.01,low
+-22.05,29.45,Beitbridge,Matabeleland South,0.01,low
+-18.45,28.95,Gokwe South,Midlands,0.01,low
+-17.15,28.05,Binga,Matabeleland North,0.01,low
+-20.35,31.75,Bikita,Masvingo,0.01,low
+-17.25,28.45,Kariba,Mashonaland West,0.01,low
+-19.95,27.45,Bulilima,Matabeleland South,0.01,low
+-18.35,28.75,Gokwe South,Midlands,0.01,low
+-18.25,28.85,Gokwe South,Midlands,0.01,low
+-17.25,29.55,Hurungwe,Mashonaland West,0.01,low
+-21.65,30.45,Mwenezi,Masvingo,0.01,low
+-17.85,27.85,Binga,Matabeleland North,0.01,low
+-19.15,28.95,Nkayi,Matabeleland North,0.01,low
+-19.05,28.95,Nkayi,Matabeleland North,0.01,low
+-18.85,28.05,Lupane,Matabeleland North,0.01,low
+-20.15,31.75,Bikita,Masvingo,0.01,low
+-18.75,28.95,Kwekwe,Midlands,0.01,low
+-21.15,31.95,Chiredzi,Masvingo,0.01,low
+-19.55,27.75,Tsholotsho,Matabeleland North,0.01,low
+-19.55,27.35,Tsholotsho,Matabeleland North,0.01,low
+-19.15,31.95,Buhera,Manicaland,0.01,low
+-19.55,30.55,Chirumhanzu,Midlands,0.01,low
+-16.95,28.75,Kariba,Mashonaland West,0.01,low
+-18.05,28.95,Gokwe South,Midlands,0.01,low
+-19.05,28.75,Nkayi,Matabeleland North,0.01,low
+-19.05,28.55,Nkayi,Matabeleland North,0.01,low
+-20.35,31.65,Zaka,Masvingo,0.01,low
+-18.55,27.75,Lupane,Matabeleland North,0.01,low
+-17.05,28.85,Kariba,Mashonaland West,0.01,low
+-21.05,28.55,Matobo,Matabeleland South,0.01,low
+-20.85,32.25,Chipinge,Manicaland,0.01,low
+-20.35,31.95,Bikita,Masvingo,0.01,low
+-19.35,28.65,Bubi,Matabeleland North,0.01,low
+-20.15,31.85,Bikita,Masvingo,0.01,low
+-18.45,27.25,Binga,Matabeleland North,0.01,low
+-17.65,29.45,Sanyati,Mashonaland West,0.01,low
+-18.35,27.15,Hwange,Matabeleland North,0.01,low
+-20.25,27.55,Bulilima,Matabeleland South,0.01,low
+-21.55,31.95,Chiredzi,Masvingo,0.01,low
+-21.55,31.85,Chiredzi,Masvingo,0.01,low
+-21.35,30.85,Mwenezi,Masvingo,0.01,low
+-21.15,30.05,Mwenezi,Masvingo,0.01,low
+-20.15,27.75,Bulilima,Matabeleland South,0.01,low
+-20.15,27.65,Bulilima,Matabeleland South,0.01,low
+-19.65,28.85,Bubi,Matabeleland North,0.01,low
+-17.95,26.45,Hwange,Matabeleland North,0.01,low
+-18.95,28.45,Nkayi,Matabeleland North,0.01,low
+-18.95,28.95,Kwekwe,Midlands,0.01,low
+-20.25,27.75,Bulilima,Matabeleland South,0.01,low
+-19.35,31.55,Buhera,Manicaland,0.01,low
+-19.15,28.75,Nkayi,Matabeleland North,0.01,low
+-19.05,28.85,Nkayi,Matabeleland North,0.01,low
+-19.15,28.55,Nkayi,Matabeleland North,0.01,low
+-19.95,28.15,Umguza,Matabeleland North,0.01,low
+-18.35,25.95,Hwange,Matabeleland North,0.01,low
+-19.15,29.05,Kwekwe,Midlands,0.01,low
+-19.15,28.45,Nkayi,Matabeleland North,0.01,low
+-18.35,28.15,Gokwe South,Midlands,0.01,low
+-18.35,28.35,Gokwe South,Midlands,0.01,low
+-18.35,28.05,Gokwe South,Midlands,0.01,low
+-18.45,28.35,Gokwe South,Midlands,0.01,low
+-20.95,28.15,Mangwe,Matabeleland South,0.01,low
+-18.45,28.25,Gokwe South,Midlands,0.01,low
+-18.45,28.15,Gokwe South,Midlands,0.01,low
+-18.45,28.05,Gokwe South,Midlands,0.01,low
+-17.35,27.85,Binga,Matabeleland North,0.01,low
+-18.25,28.25,Gokwe South,Midlands,0.01,low
+-18.65,29.65,Kwekwe,Midlands,0.01,low
+-18.55,28.25,Gokwe South,Midlands,0.01,low
+-18.25,27.85,Binga,Matabeleland North,0.01,low
+-21.05,28.95,Gwanda,Matabeleland South,0.01,low
+-21.05,27.95,Mangwe,Matabeleland South,0.01,low
+-19.95,31.35,Masvingo,Masvingo,0.01,low
+-20.45,31.95,Chiredzi,Masvingo,0.01,low
+-18.55,28.85,Gokwe South,Midlands,0.01,low
+-19.75,30.85,Masvingo,Masvingo,0.01,low
+-19.95,31.75,Bikita,Masvingo,0.01,low
+-21.05,29.75,Mwenezi,Masvingo,0.01,low
+-18.75,27.05,Hwange,Matabeleland North,0.01,low
+-20.55,29.05,Umzingwane,Matabeleland South,0.01,low
+-16.75,28.85,Kariba,Mashonaland West,0.01,low
+-18.65,28.45,Nkayi,Matabeleland North,0.01,low
+-20.15,27.35,Bulilima,Matabeleland South,0.01,low
+-15.85,30.25,Mbire,Mashonaland Central,0.01,low
+-18.75,29.05,Kwekwe,Midlands,0.01,low
+-19.85,27.65,Tsholotsho,Matabeleland North,0.01,low
+-18.55,28.45,Gokwe South,Midlands,0.01,low
+-18.55,28.35,Gokwe South,Midlands,0.01,low
+-18.55,27.85,Lupane,Matabeleland North,0.01,low
+-18.55,28.05,Lupane,Matabeleland North,0.01,low
+-18.35,28.85,Gokwe South,Midlands,0.01,low
+-20.25,27.25,Bulilima,Matabeleland South,0.01,low
+-20.75,32.35,Chipinge,Manicaland,0.01,low
+-16.25,31.85,Mount Darwin,Mashonaland Central,0.01,low
+-19.75,27.55,Tsholotsho,Matabeleland North,0.01,low
+-19.75,27.25,Tsholotsho,Matabeleland North,0.01,low
+-19.15,32.15,Mutare,Manicaland,0.01,low
+-15.95,30.25,Mbire,Mashonaland Central,0.01,low
+-20.05,32.15,Bikita,Masvingo,0.01,low
+-22.35,30.35,Beitbridge,Matabeleland South,0.01,low
+-20.85,27.95,Mangwe,Matabeleland South,0.01,low
+-16.05,31.05,Mbire,Mashonaland Central,0.01,low
+-20.95,27.95,Mangwe,Matabeleland South,0.01,low
+-18.45,28.65,Gokwe South,Midlands,0.01,low
+-18.35,29.55,Sanyati,Mashonaland West,0.01,low
+-17.75,29.25,Gokwe North,Midlands,0.01,low
+-18.35,27.65,Binga,Matabeleland North,0.01,low
+-18.35,28.95,Gokwe South,Midlands,0.01,low
+-20.75,29.15,Gwanda,Matabeleland South,0.01,low
+-18.45,27.85,Lupane,Matabeleland North,0.01,low
+-17.85,28.05,Binga,Matabeleland North,0.01,low
+-19.65,27.15,Tsholotsho,Matabeleland North,0.01,low
+-20.75,32.25,Chipinge,Manicaland,0.01,low
+-18.95,27.95,Lupane,Matabeleland North,0.01,low
+-20.05,27.05,Bulilima,Matabeleland South,0.01,low
+-19.85,31.85,Bikita,Masvingo,0.01,low
+-19.35,27.65,Tsholotsho,Matabeleland North,0.01,low
+-22.25,30.35,Beitbridge,Matabeleland South,0.01,low
+-18.25,28.15,Gokwe South,Midlands,0.01,low
+-18.55,28.55,Gokwe South,Midlands,0.01,low
+-20.15,30.25,Chivi,Masvingo,0.01,low
+-17.15,28.55,Kariba,Mashonaland West,0.01,low
+-18.55,25.95,Hwange,Matabeleland North,0.01,low
+-17.95,29.55,Sanyati,Mashonaland West,0.01,low
+-18.85,27.85,Lupane,Matabeleland North,0.01,low
+-18.85,27.95,Lupane,Matabeleland North,0.01,low
+-21.15,30.55,Mwenezi,Masvingo,0.01,low
+-18.15,26.25,Hwange,Matabeleland North,0.01,low
+-21.45,28.05,Mangwe,Matabeleland South,0.01,low
+-19.65,31.25,Gutu,Masvingo,0.01,low
+-17.95,26.35,Hwange,Matabeleland North,0.01,low
+-17.95,27.75,Binga,Matabeleland North,0.01,low
+-18.65,29.35,Kwekwe,Midlands,0.01,low
+-18.75,28.35,Nkayi,Matabeleland North,0.01,low
+-19.45,28.75,Bubi,Matabeleland North,0.01,low
+-19.95,32.15,Bikita,Masvingo,0.01,low
+-18.75,26.65,Hwange,Matabeleland North,0.01,low
+-18.75,27.95,Lupane,Matabeleland North,0.01,low
+-18.75,28.25,Lupane,Matabeleland North,0.01,low
+-18.75,28.15,Lupane,Matabeleland North,0.01,low
+-21.15,28.65,Gwanda,Matabeleland South,0.01,low
+-19.45,27.65,Tsholotsho,Matabeleland North,0.01,low
+-17.45,27.85,Binga,Matabeleland North,0.01,low
+-22.35,30.45,Beitbridge,Matabeleland South,0.01,low
+-22.35,30.75,Beitbridge,Matabeleland South,0.01,low
+-20.05,30.25,Chivi,Masvingo,0.01,low
+-17.45,29.75,Makonde,Mashonaland West,0.01,low
+-18.15,29.55,Sanyati,Mashonaland West,0.01,low
+-16.15,31.35,Centenary/ Muzarabani,Mashonaland Central,0.01,low
+-18.65,28.05,Lupane,Matabeleland North,0.01,low
+-16.15,30.95,Mbire,Mashonaland Central,0.01,low
+-19.75,26.75,Hwange,Matabeleland North,0.01,low
+-19.85,27.85,Tsholotsho,Matabeleland North,0.01,low
+-19.45,27.75,Lupane,Matabeleland North,0.01,low
+-20.55,32.05,Chiredzi,Masvingo,0.01,low
+-22.25,30.45,Beitbridge,Matabeleland South,0.01,low
+-19.65,27.25,Tsholotsho,Matabeleland North,0.01,low
+-19.65,27.45,Tsholotsho,Matabeleland North,0.01,low
+-19.15,31.75,Buhera,Manicaland,0.01,low
+-19.15,32.05,Makoni,Manicaland,0.01,low
+-18.35,26.25,Hwange,Matabeleland North,0.01,low
+-19.95,31.85,Bikita,Masvingo,0.01,low
+-20.85,28.05,Mangwe,Matabeleland South,0.01,low
+-18.55,26.05,Hwange,Matabeleland North,0.01,low
+-18.85,27.15,Hwange,Matabeleland North,0.01,low
+-19.25,27.05,Hwange,Matabeleland North,0.01,low
+-19.25,26.55,Hwange,Matabeleland North,0.01,low
+-20.45,27.25,Bulilima,Matabeleland South,0.01,low
+-19.35,27.15,Tsholotsho,Matabeleland North,0.01,low
+-19.85,30.85,Masvingo,Masvingo,0.01,low
+-21.45,29.25,Gwanda,Matabeleland South,0.01,low
+-20.15,27.45,Bulilima,Matabeleland South,0.01,low
+-20.65,32.05,Chiredzi,Masvingo,0.01,low
+-18.25,26.15,Hwange,Matabeleland North,0.01,low
+-21.55,28.05,Mangwe,Matabeleland South,0.01,low
+-20.05,26.95,Bulilima,Matabeleland South,0.01,low
+-18.95,27.85,Lupane,Matabeleland North,0.01,low
+-21.05,31.95,Chiredzi,Masvingo,0.01,low
+-21.15,31.15,Mwenezi,Masvingo,0.01,low
+-18.45,27.05,Hwange,Matabeleland North,0.01,low
+-19.85,27.35,Bulilima,Matabeleland South,0.01,low
+-20.55,28.85,Umzingwane,Matabeleland South,0.01,low
+-17.65,28.55,Gokwe North,Midlands,0.01,low
+-19.15,28.85,Nkayi,Matabeleland North,0.01,low
+-20.95,28.05,Mangwe,Matabeleland South,0.01,low
+-18.35,27.05,Hwange,Matabeleland North,0.01,low
+-18.45,28.45,Gokwe South,Midlands,0.01,low
+-20.85,29.25,Gwanda,Matabeleland South,0.01,low
+-17.95,27.65,Binga,Matabeleland North,0.01,low
+-18.85,27.55,Lupane,Matabeleland North,0.01,low
+-22.25,30.85,Beitbridge,Matabeleland South,0.01,low
+-22.25,30.75,Beitbridge,Matabeleland South,0.01,low
+-19.35,28.75,Bubi,Matabeleland North,0.01,low
+-18.15,26.35,Hwange,Matabeleland North,0.01,low
+-19.25,27.45,Tsholotsho,Matabeleland North,0.01,low
+-21.05,29.45,Insiza,Matabeleland South,0.01,low
+-19.25,26.95,Hwange,Matabeleland North,0.01,low
+-18.25,28.75,Gokwe South,Midlands,0.01,low
+-18.85,27.65,Lupane,Matabeleland North,0.01,low
+-20.15,31.55,Zaka,Masvingo,0.01,low
+-20.15,31.35,Zaka,Masvingo,0.01,low
+-18.05,28.55,Gokwe South,Midlands,0.01,low
+-21.65,30.55,Mwenezi,Masvingo,0.01,low
+-18.65,28.95,Nkayi,Matabeleland North,0.01,low
+-17.25,28.55,Kariba,Mashonaland West,0.01,low
+-17.25,29.05,Gokwe North,Midlands,0.01,low
+-18.35,28.55,Gokwe South,Midlands,0.01,low
+-18.35,28.45,Gokwe South,Midlands,0.01,low
+-19.55,32.25,Mutare,Manicaland,0.01,low
+-21.15,29.15,Gwanda,Matabeleland South,0.01,low
+-22.35,30.65,Beitbridge,Matabeleland South,0.01,low
+-17.45,28.55,Gokwe North,Midlands,0.01,low
+-20.05,31.75,Bikita,Masvingo,0.01,low
+-20.55,31.15,Masvingo,Masvingo,0.01,low
+-20.55,31.05,Masvingo,Masvingo,0.01,low
+-19.05,31.65,Buhera,Manicaland,0.01,low
+-19.85,26.75,Tsholotsho,Matabeleland North,0.01,low
+-19.15,31.55,Buhera,Manicaland,0.01,low
+-18.45,27.15,Hwange,Matabeleland North,0.01,low
+-20.75,28.05,Mangwe,Matabeleland South,0.01,low
+-20.75,27.95,Mangwe,Matabeleland South,0.01,low
+-20.75,28.85,Gwanda,Matabeleland South,0.01,low
+-18.25,25.95,Hwange,Matabeleland North,0.01,low
+-17.25,29.75,Makonde,Mashonaland West,0.01,low
+-16.25,31.65,Mount Darwin,Mashonaland Central,0.01,low
+-19.85,27.15,Bulilima,Matabeleland South,0.01,low
+-18.25,28.05,Gokwe South,Midlands,0.01,low
+-20.95,30.45,Mwenezi,Masvingo,0.01,low
+-19.05,29.25,Kwekwe,Midlands,0.01,low
+-16.55,32.75,Rushinga,Mashonaland Central,0.01,low
+-18.35,27.95,Lupane,Matabeleland North,0.01,low
+-20.55,31.95,Chiredzi,Masvingo,0.01,low
+-18.35,27.75,Binga,Matabeleland North,0.01,low
+-16.15,31.15,Centenary/ Muzarabani,Mashonaland Central,0.01,low
+-18.65,27.85,Lupane,Matabeleland North,0.01,low
+-17.45,28.45,Gokwe North,Midlands,0.01,low
+-20.35,28.35,Matobo,Matabeleland South,0.01,low
+-21.35,30.95,Mwenezi,Masvingo,0.01,low
+-18.85,29.05,Kwekwe,Midlands,0.01,low
+-20.45,27.85,Plumtree,Matabeleland South,0.01,low
+-18.55,27.95,Lupane,Matabeleland North,0.01,low
+-18.55,28.65,Gokwe South,Midlands,0.01,low
+-19.35,27.05,Tsholotsho,Matabeleland North,0.01,low
+-19.35,26.55,Hwange,Matabeleland North,0.01,low
+-18.35,28.65,Gokwe South,Midlands,0.01,low
+-19.95,26.75,Bulilima,Matabeleland South,0.01,low
+-19.45,26.15,Hwange,Matabeleland North,0.01,low
+-19.45,26.25,Hwange,Matabeleland North,0.01,low
+-19.55,32.45,Mutare,Manicaland,0.01,low
+-18.55,26.45,Hwange,Matabeleland North,0.01,low
+-20.65,30.65,Chivi,Masvingo,0.01,low
+-19.35,27.45,Tsholotsho,Matabeleland North,0.01,low
+-20.65,30.95,Masvingo,Masvingo,0.01,low
+-17.15,28.35,Kariba,Mashonaland West,0.01,low
+-21.05,28.35,Matobo,Matabeleland South,0.01,low
+-19.85,27.45,Bulilima,Matabeleland South,0.01,low
+-19.85,26.65,Hwange,Matabeleland North,0.01,low
+-19.55,26.25,Hwange,Matabeleland North,0.01,low
+-19.15,27.85,Lupane,Matabeleland North,0.01,low
+-18.65,27.45,Lupane,Matabeleland North,0.01,low
+-18.95,28.65,Nkayi,Matabeleland North,0.01,low
+-22.25,30.65,Beitbridge,Matabeleland South,0.01,low
+-19.45,32.55,Mutare,Manicaland,0.01,low
+-19.65,31.75,Gutu,Masvingo,0.01,low
+-16.55,28.85,Kariba,Mashonaland West,0.01,low
+-17.55,29.35,Sanyati,Mashonaland West,0.01,low
+-19.75,31.35,Gutu,Masvingo,0.01,low
+-16.35,31.35,Centenary/ Muzarabani,Mashonaland Central,0.01,low
+-19.55,26.15,Hwange,Matabeleland North,0.01,low
+-17.25,29.65,Hurungwe,Mashonaland West,0.01,low
+-19.75,31.65,Gutu,Masvingo,0.01,low
+-19.45,26.45,Hwange,Matabeleland North,0.01,low
+-19.45,26.35,Hwange,Matabeleland North,0.01,low
+-22.35,30.55,Beitbridge,Matabeleland South,0.01,low
+-18.45,28.55,Gokwe South,Midlands,0.01,low
+-19.95,26.95,Bulilima,Matabeleland South,0.01,low
+-19.45,26.55,Hwange,Matabeleland North,0.01,low
+-19.95,26.85,Bulilima,Matabeleland South,0.01,low
+-19.75,26.65,Hwange,Matabeleland North,0.01,low
+-19.85,28.05,Umguza,Matabeleland North,0.01,low
+-19.95,27.05,Bulilima,Matabeleland South,0.01,low
+-16.85,28.65,Kariba,Mashonaland West,0.01,low
+-19.75,32.15,Buhera,Manicaland,0.01,low
+-16.35,31.65,Mount Darwin,Mashonaland Central,0.01,low
+-19.55,26.45,Hwange,Matabeleland North,0.01,low
+-19.95,31.55,Bikita,Masvingo,0.01,low
+-19.85,31.95,Bikita,Masvingo,0.01,low
+-19.55,26.35,Hwange,Matabeleland North,0.01,low
+-19.75,28.25,Umguza,Matabeleland North,0.01,low
+-20.25,27.65,Bulilima,Matabeleland South,0.01,low
+-18.15,29.05,Gokwe South,Midlands,0.01,low
+-17.75,29.65,Sanyati,Mashonaland West,0.01,low
+-19.85,27.05,Bulilima,Matabeleland South,0.01,low
+-19.85,26.95,Bulilima,Matabeleland South,0.01,low
+-19.85,26.85,Bulilima,Matabeleland South,0.01,low
+-16.95,28.55,Kariba,Mashonaland West,0.01,low
+-20.25,27.45,Bulilima,Matabeleland South,0.01,low
+-19.85,30.95,Masvingo,Masvingo,0.01,low
+-17.75,29.55,Sanyati,Mashonaland West,0.01,low
+-18.35,27.35,Binga,Matabeleland North,0.01,low
+-20.85,32.15,Chiredzi,Masvingo,0.01,low
+-20.95,28.45,Matobo,Matabeleland South,0.01,low
+-19.95,27.15,Bulilima,Matabeleland South,0.01,low
+-18.65,28.65,Nkayi,Matabeleland North,0.01,low
+-21.05,29.55,Gwanda,Matabeleland South,0.01,low
+-18.55,28.15,Gokwe South,Midlands,0.01,low
+-19.65,26.55,Hwange,Matabeleland North,0.01,low
+-18.25,29.05,Gokwe South,Midlands,0.01,low
+-22.25,30.55,Beitbridge,Matabeleland South,0.01,low
+-20.05,27.55,Bulilima,Matabeleland South,0.01,low
+-17.85,29.75,Sanyati,Mashonaland West,0.01,low
+-20.05,31.65,Bikita,Masvingo,0.01,low
+-19.15,31.45,Buhera,Manicaland,0.01,low
+-18.45,29.15,Gokwe South,Midlands,0.01,low
+-20.95,30.05,Mberengwa,Midlands,0.01,low
+-20.65,29.15,Gwanda,Matabeleland South,0.01,low
+-21.75,31.55,Chiredzi,Masvingo,0.01,low
+-19.75,28.15,Umguza,Matabeleland North,0.01,low
+-18.25,27.75,Binga,Matabeleland North,0.01,low
+-19.65,26.75,Hwange,Matabeleland North,0.01,low
+-19.65,26.65,Hwange,Matabeleland North,0.01,low
+-19.45,32.35,Mutare,Manicaland,0.01,low
+-19.35,32.35,Mutare,Manicaland,0.01,low
+-20.65,27.95,Mangwe,Matabeleland South,0.01,low
+-17.85,28.95,Gokwe North,Midlands,0.01,low
+-20.65,30.75,Chivi,Masvingo,0.01,low
+-17.95,29.15,Gokwe North,Midlands,0.01,low
+-17.35,29.35,Hurungwe,Mashonaland West,0.01,low
+-18.35,27.85,Binga,Matabeleland North,0.01,low
+-18.45,27.95,Lupane,Matabeleland North,0.01,low
+-21.15,29.25,Gwanda,Matabeleland South,0.01,low
+-17.75,28.95,Gokwe North,Midlands,0.01,low
+-18.75,28.55,Nkayi,Matabeleland North,0.01,low
+-17.35,29.45,Hurungwe,Mashonaland West,0.01,low
+-18.15,28.45,Gokwe South,Midlands,0.01,low
+-20.75,28.75,Gwanda,Matabeleland South,0.01,low
+-17.75,28.85,Gokwe North,Midlands,0.01,low
+-17.75,27.85,Binga,Matabeleland North,0.01,low
+-19.85,32.05,Buhera,Manicaland,0.01,low
+-18.65,28.85,Nkayi,Matabeleland North,0.01,low
+-18.75,28.05,Lupane,Matabeleland North,0.01,low
+-17.25,29.35,Hurungwe,Mashonaland West,0.01,low
+-19.25,27.15,Hwange,Matabeleland North,0.01,low
+-19.55,30.65,Chirumhanzu,Midlands,0.01,low
+-19.85,28.15,Umguza,Matabeleland North,0.01,low
+-18.35,28.25,Gokwe South,Midlands,0.01,low
+-15.95,30.85,Mbire,Mashonaland Central,0.01,low
+-19.75,26.95,Tsholotsho,Matabeleland North,0.01,low
+-19.55,27.45,Tsholotsho,Matabeleland North,0.01,low
+-19.85,28.55,Umguza,Matabeleland North,0.01,low
+-19.75,26.85,Tsholotsho,Matabeleland North,0.01,low
+-18.15,29.25,Gokwe South,Midlands,0.01,low
+-16.05,30.85,Mbire,Mashonaland Central,0.01,low
+-19.65,29.45,Gweru,Midlands,0.01,low
+-16.35,28.95,Hurungwe,Mashonaland West,0.01,low
+-19.55,26.85,Tsholotsho,Matabeleland North,0.01,low
+-19.55,26.75,Hwange,Matabeleland North,0.01,low
+-19.95,31.65,Bikita,Masvingo,0.01,low
+-16.35,30.95,Centenary/ Muzarabani,Mashonaland Central,0.01,low
+-18.65,28.35,Nkayi,Matabeleland North,0.01,low
+-19.45,27.05,Tsholotsho,Matabeleland North,0.01,low
+-18.15,29.15,Gokwe South,Midlands,0.01,low
+-18.45,27.65,Lupane,Matabeleland North,0.01,low
+-19.85,27.95,Umguza,Matabeleland North,0.01,low
+-19.55,26.95,Tsholotsho,Matabeleland North,0.01,low
+-19.55,26.65,Hwange,Matabeleland North,0.01,low
+-17.75,27.65,Binga,Matabeleland North,0.01,low
+-19.85,31.35,Gutu,Masvingo,0.01,low
+-18.75,28.85,Nkayi,Matabeleland North,0.01,low
+-17.75,28.35,Gokwe South,Midlands,0.01,low
+-19.85,26.55,Hwange,Matabeleland North,0.01,low
+-20.55,28.95,Umzingwane,Matabeleland South,0.01,low
+-18.75,28.45,Nkayi,Matabeleland North,0.01,low
+-18.45,27.45,Binga,Matabeleland North,0.01,low
+-17.65,28.35,Gokwe North,Midlands,0.01,low
+-19.75,27.45,Tsholotsho,Matabeleland North,0.01,low
+-19.05,27.85,Lupane,Matabeleland North,0.01,low
+-20.55,27.85,Plumtree,Matabeleland South,0.01,low
+-18.55,27.25,Lupane,Matabeleland North,0.01,low
+-18.25,28.45,Gokwe South,Midlands,0.01,low
+-19.45,32.45,Mutare,Manicaland,0.01,low
+-16.55,28.75,Kariba,Mashonaland West,0.01,low
+-19.65,26.95,Tsholotsho,Matabeleland North,0.01,low
+-19.75,27.65,Tsholotsho,Matabeleland North,0.01,low
+-19.75,28.05,Umguza,Matabeleland North,0.01,low
+-20.65,28.95,Gwanda,Matabeleland South,0.01,low
+-20.15,29.15,Insiza,Matabeleland South,0.01,low
+-19.05,27.55,Lupane,Matabeleland North,0.01,low
+-21.05,30.65,Mwenezi,Masvingo,0.01,low
+-17.35,29.55,Hurungwe,Mashonaland West,0.01,low
+-18.75,28.75,Nkayi,Matabeleland North,0.01,low
+-19.35,26.15,Hwange,Matabeleland North,0.01,low
+-19.65,27.55,Tsholotsho,Matabeleland North,0.01,low
+-16.65,32.95,Mudzi,Mashonaland East,0.01,low
+-18.95,28.75,Nkayi,Matabeleland North,0.01,low
+-19.35,26.35,Hwange,Matabeleland North,0.01,low
+-19.25,26.05,Hwange,Matabeleland North,0.01,low
+-19.35,26.05,Hwange,Matabeleland North,0.01,low
+-17.95,28.55,Gokwe South,Midlands,0.01,low
+-17.15,29.75,Hurungwe,Mashonaland West,0.01,low
+-19.25,26.35,Hwange,Matabeleland North,0.01,low
+-19.25,26.25,Hwange,Matabeleland North,0.01,low
+-19.35,26.45,Hwange,Matabeleland North,0.01,low
+-18.65,27.55,Lupane,Matabeleland North,0.01,low
+-19.25,26.15,Hwange,Matabeleland North,0.01,low
+-19.25,26.45,Hwange,Matabeleland North,0.01,low
+-19.15,31.65,Buhera,Manicaland,0.01,low
+-20.85,29.65,Mberengwa,Midlands,0.01,low
+-15.75,30.25,Hurungwe,Mashonaland West,0.01,low
+-19.45,26.75,Hwange,Matabeleland North,0.01,low
+-17.65,28.15,Binga,Matabeleland North,0.01,low
+-19.05,32.15,Mutare,Manicaland,0.01,low
+-19.85,31.25,Gutu,Masvingo,0.01,low
+-17.35,28.45,Kariba,Mashonaland West,0.01,low
+-17.35,29.05,Gokwe North,Midlands,0.01,low
+-18.15,29.35,Sanyati,Mashonaland West,0.01,low
+-18.65,27.65,Lupane,Matabeleland North,0.01,low
+-17.45,29.15,Gokwe North,Midlands,0.01,low
+-17.75,27.55,Binga,Matabeleland North,0.01,low
+-18.65,29.05,Nkayi,Matabeleland North,0.01,low
+-20.75,30.55,Chivi,Masvingo,0.01,low
+-20.75,31.35,Chiredzi,Masvingo,0.01,low
+-19.35,26.25,Hwange,Matabeleland North,0.01,low
+-17.45,29.25,Gokwe North,Midlands,0.01,low
+-18.65,28.55,Nkayi,Matabeleland North,0.01,low
+-17.75,28.65,Gokwe South,Midlands,0.01,low
+-19.45,26.65,Hwange,Matabeleland North,0.01,low
+-19.55,27.55,Tsholotsho,Matabeleland North,0.01,low
+-19.45,27.45,Tsholotsho,Matabeleland North,0.01,low
+-17.35,29.15,Gokwe North,Midlands,0.01,low
+-18.75,27.55,Lupane,Matabeleland North,0.01,low
+-18.65,27.25,Lupane,Matabeleland North,0.01,low
+-18.35,27.45,Binga,Matabeleland North,0.01,low
+-19.55,29.35,Gweru,Midlands,0.01,low
+-15.85,30.45,Mbire,Mashonaland Central,0.01,low
+-18.65,26.85,Hwange,Matabeleland North,0.01,low
+-18.65,28.15,Lupane,Matabeleland North,0.01,low
+-18.65,28.25,Lupane,Matabeleland North,0.01,low
+-18.05,26.85,Hwange,Matabeleland North,0.01,low
+-18.25,27.65,Binga,Matabeleland North,0.01,low
+-20.35,27.85,Bulilima,Matabeleland South,0.01,low
+-20.85,29.15,Gwanda,Matabeleland South,0.01,low
+-18.25,27.95,Binga,Matabeleland North,0.01,low
+-18.55,27.45,Lupane,Matabeleland North,0.01,low
+-17.95,29.35,Sanyati,Mashonaland West,0.01,low
+-19.35,32.05,Buhera,Manicaland,0.01,low
+-18.85,27.05,Hwange,Matabeleland North,0.01,low
+-19.25,27.65,Tsholotsho,Matabeleland North,0.01,low
+-18.95,28.85,Nkayi,Matabeleland North,0.01,low
+-19.35,26.85,Hwange,Matabeleland North,0.01,low
+-17.85,28.55,Gokwe South,Midlands,0.01,low
+-19.65,27.35,Tsholotsho,Matabeleland North,0.01,low
+-19.35,26.65,Hwange,Matabeleland North,0.01,low
+-19.25,27.55,Tsholotsho,Matabeleland North,0.01,low
+-19.35,26.75,Hwange,Matabeleland North,0.01,low
+-20.75,31.05,Masvingo,Masvingo,0.01,low
+-17.75,29.35,Sanyati,Mashonaland West,0.01,low
+-17.55,27.55,Binga,Matabeleland North,0.01,low
+-17.55,28.55,Gokwe North,Midlands,0.01,low
+-20.35,27.25,Bulilima,Matabeleland South,0.01,low
+-18.85,28.85,Nkayi,Matabeleland North,0.01,low
+-18.25,28.35,Gokwe South,Midlands,0.01,low
+-17.95,29.05,Gokwe North,Midlands,0.01,low
+-18.25,27.55,Binga,Matabeleland North,0.01,low
+-19.35,27.75,Lupane,Matabeleland North,0.01,low
+-19.25,26.65,Hwange,Matabeleland North,0.01,low
+-19.25,27.35,Tsholotsho,Matabeleland North,0.01,low
+-17.85,28.45,Gokwe South,Midlands,0.01,low
+-17.85,28.85,Gokwe North,Midlands,0.01,low
+-19.25,27.75,Lupane,Matabeleland North,0.01,low
+-17.95,28.45,Gokwe South,Midlands,0.01,low
+-19.05,28.65,Nkayi,Matabeleland North,0.01,low
+-18.65,26.45,Hwange,Matabeleland North,0.01,low
+-17.45,29.65,Makonde,Mashonaland West,0.01,low
+-20.95,28.55,Matobo,Matabeleland South,0.01,low
+-19.45,27.25,Tsholotsho,Matabeleland North,0.01,low
+-17.35,27.75,Binga,Matabeleland North,0.01,low
+-17.65,29.55,Makonde,Mashonaland West,0.01,low
+-18.25,27.35,Binga,Matabeleland North,0.01,low
+-19.95,29.05,Insiza,Matabeleland South,0.01,low
+-18.95,27.15,Hwange,Matabeleland North,0.01,low
+-20.75,30.95,Masvingo,Masvingo,0.01,low
+-18.75,26.95,Hwange,Matabeleland North,0.01,low
+-17.75,28.75,Gokwe North,Midlands,0.01,low
+-21.05,32.05,Chiredzi,Masvingo,0.01,low
+-20.45,27.75,Bulilima,Matabeleland South,0.01,low
+-19.25,27.25,Hwange,Matabeleland North,0.01,low
+-19.35,27.55,Tsholotsho,Matabeleland North,0.01,low
+-19.25,26.85,Hwange,Matabeleland North,0.01,low
+-19.25,26.75,Hwange,Matabeleland North,0.01,low
+-18.85,26.95,Hwange,Matabeleland North,0.01,low
+-17.95,28.65,Gokwe South,Midlands,0.01,low
+-17.95,28.75,Gokwe South,Midlands,0.01,low
+-18.95,27.05,Hwange,Matabeleland North,0.01,low
+-18.45,26.85,Hwange,Matabeleland North,0.01,low
+-18.75,28.65,Nkayi,Matabeleland North,0.01,low
+-20.85,28.55,Matobo,Matabeleland South,0.01,low
+-17.85,29.05,Gokwe North,Midlands,0.01,low
+-17.85,28.75,Gokwe North,Midlands,0.01,low
+-17.95,28.95,Gokwe North,Midlands,0.01,low
+-17.85,27.35,Binga,Matabeleland North,0.01,low
+-20.85,28.45,Matobo,Matabeleland South,0.01,low
+-18.55,27.65,Lupane,Matabeleland North,0.01,low
+-15.65,30.35,Mbire,Mashonaland Central,0.01,low
+-21.25,30.75,Mwenezi,Masvingo,0.01,low
+-16.85,28.35,Kariba,Mashonaland West,0.01,low
+-21.25,30.85,Mwenezi,Masvingo,0.01,low
+-18.45,27.55,Lupane,Matabeleland North,0.01,low
+-19.85,28.85,Bubi,Matabeleland North,0.01,low
+-16.85,28.55,Kariba,Mashonaland West,0.01,low
+-16.15,31.05,Mbire,Mashonaland Central,0.01,low
+-18.05,28.85,Gokwe South,Midlands,0.01,low
+-18.95,26.95,Hwange,Matabeleland North,0.01,low
+-19.65,28.55,Bubi,Matabeleland North,0.01,low
+-18.05,29.05,Gokwe South,Midlands,0.01,low
+-17.55,29.75,Makonde,Mashonaland West,0.01,low
+-20.05,31.55,Bikita,Masvingo,0.01,low
+-18.85,28.75,Nkayi,Matabeleland North,0.01,low
+-19.05,27.15,Hwange,Matabeleland North,0.01,low
+-19.25,28.45,Bubi,Matabeleland North,0.01,low
+-19.35,31.75,Buhera,Manicaland,0.01,low
+-20.15,32.05,Bikita,Masvingo,0.01,low
+-17.75,28.25,Gokwe North,Midlands,0.01,low
+-19.25,28.75,Nkayi,Matabeleland North,0.01,low
+-18.75,26.85,Hwange,Matabeleland North,0.01,low
+-18.75,26.75,Hwange,Matabeleland North,0.01,low
+-17.75,29.05,Gokwe North,Midlands,0.01,low
+-18.05,28.75,Gokwe South,Midlands,0.01,low
+-20.75,29.35,Insiza,Matabeleland South,0.01,low
+-19.15,27.15,Hwange,Matabeleland North,0.01,low
+-17.35,28.85,Gokwe North,Midlands,0.01,low
+-18.35,29.15,Gokwe South,Midlands,0.01,low
+-20.05,31.95,Bikita,Masvingo,0.01,low
+-20.05,32.05,Bikita,Masvingo,0.01,low
+-15.75,30.15,Hurungwe,Mashonaland West,0.01,low
+-18.05,28.45,Gokwe South,Midlands,0.01,low
+-20.65,31.15,Masvingo,Masvingo,0.01,low
+-19.55,29.25,Insiza,Matabeleland South,0.01,low
+-18.75,25.75,Hwange,Matabeleland North,0.01,low
+-18.65,26.05,Hwange,Matabeleland North,0.01,low
+-19.05,26.95,Hwange,Matabeleland North,0.01,low
+-19.05,27.05,Hwange,Matabeleland North,0.01,low
+-18.85,26.75,Hwange,Matabeleland North,0.01,low
+-20.15,32.15,Bikita,Masvingo,0.01,low
+-17.95,28.85,Gokwe North,Midlands,0.01,low
+-18.85,26.85,Hwange,Matabeleland North,0.01,low
+-17.55,29.45,Sanyati,Mashonaland West,0.01,low
+-18.65,26.65,Hwange,Matabeleland North,0.01,low
+-20.05,28.45,Bulawayo,Bulawayo,0.01,low
+-19.25,32.15,Mutare,Manicaland,0.01,low
+-17.65,28.45,Gokwe North,Midlands,0.01,low
+-19.65,28.45,Umguza,Matabeleland North,0.01,low
+-19.65,29.05,Bubi,Matabeleland North,0.01,low
+-17.85,27.75,Binga,Matabeleland North,0.01,low
+-18.85,25.85,Hwange,Matabeleland North,0.01,low
+-18.45,29.25,Gokwe South,Midlands,0.01,low
+-18.25,27.25,Binga,Matabeleland North,0.01,low
+-17.75,29.45,Sanyati,Mashonaland West,0.01,low
+-20.75,28.55,Matobo,Matabeleland South,0.01,low
+-20.75,28.45,Matobo,Matabeleland South,0.01,low
+-20.35,27.65,Bulilima,Matabeleland South,0.01,low
+-18.05,28.65,Gokwe South,Midlands,0.01,low
+-15.65,30.45,Mbire,Mashonaland Central,0.01,low
+-21.05,31.05,Mwenezi,Masvingo,0.01,low
+-17.85,28.65,Gokwe South,Midlands,0.01,low
+-17.15,28.65,Kariba,Mashonaland West,0.01,low
+-18.85,26.65,Hwange,Matabeleland North,0.01,low
+-19.05,27.65,Lupane,Matabeleland North,0.01,low
+-19.45,28.45,Bubi,Matabeleland North,0.01,low
+-18.05,28.05,Gokwe South,Midlands,0.01,low
+-19.85,31.15,Gutu,Masvingo,0.01,low
+-21.35,30.75,Mwenezi,Masvingo,0.01,low
+-18.35,26.85,Hwange,Matabeleland North,0.01,low
+-15.85,29.95,Hurungwe,Mashonaland West,0.01,low
+-20.35,27.75,Bulilima,Matabeleland South,0.01,low
+-16.15,30.55,Mbire,Mashonaland Central,0.01,low
+-18.25,26.85,Hwange,Matabeleland North,0.01,low
+-18.95,26.65,Hwange,Matabeleland North,0.01,low
+-18.25,26.75,Hwange,Matabeleland North,0.01,low
+-18.95,26.75,Hwange,Matabeleland North,0.01,low
+-18.75,29.45,Kwekwe,Midlands,0.01,low
+-20.05,30.95,Masvingo,Masvingo,0.01,low
+-21.05,30.95,Mwenezi,Masvingo,0.01,low
+-17.75,28.15,Gokwe North,Midlands,0.01,low
+-20.25,32.15,Bikita,Masvingo,0.01,low
+-18.95,26.85,Hwange,Matabeleland North,0.01,low
+-20.75,32.15,Chiredzi,Masvingo,0.01,low
+-17.15,27.95,Binga,Matabeleland North,0.01,low
+-19.95,32.05,Bikita,Masvingo,0.01,low
+-19.35,31.85,Buhera,Manicaland,0.01,low
+-20.35,31.45,Zaka,Masvingo,0.01,low
+-17.05,28.35,Kariba,Mashonaland West,0.01,low
+-18.75,25.85,Hwange,Matabeleland North,0.01,low
+-18.15,26.85,Hwange,Matabeleland North,0.01,low
+-19.25,28.85,Nkayi,Matabeleland North,0.01,low
+-19.15,27.05,Hwange,Matabeleland North,0.01,low
+-21.25,32.15,Chiredzi,Masvingo,0.01,low
+-21.65,31.85,Chiredzi,Masvingo,0.01,low
+-19.15,31.85,Buhera,Manicaland,0.01,low
+-19.55,31.95,Buhera,Manicaland,0.01,low
+-17.05,28.65,Kariba,Mashonaland West,0.01,low
+-17.55,29.15,Gokwe North,Midlands,0.01,low
+-17.95,27.95,Binga,Matabeleland North,0.01,low
+-21.15,31.05,Mwenezi,Masvingo,0.01,low
+-18.65,26.75,Hwange,Matabeleland North,0.01,low
+-19.35,28.55,Bubi,Matabeleland North,0.01,low
+-18.25,27.05,Hwange,Matabeleland North,0.01,low
+-20.15,28.65,Bulawayo,Bulawayo,0.01,low
+-19.15,26.95,Hwange,Matabeleland North,0.01,low
+-21.65,31.95,Chiredzi,Masvingo,0.01,low
+-21.65,32.15,Chiredzi,Masvingo,0.01,low
+-21.65,32.05,Chiredzi,Masvingo,0.01,low
+-21.55,32.15,Chiredzi,Masvingo,0.01,low
+-21.55,32.05,Chiredzi,Masvingo,0.01,low
+-21.45,30.75,Mwenezi,Masvingo,0.01,low
+-19.95,31.95,Bikita,Masvingo,0.01,low
+-22.15,30.25,Beitbridge,Matabeleland South,0.01,low
+-20.05,29.05,Insiza,Matabeleland South,0.01,low
+-19.95,29.15,Insiza,Matabeleland South,0.01,low
+-20.25,32.05,Bikita,Masvingo,0.01,low
+-18.35,26.95,Hwange,Matabeleland North,0.01,low
+-15.95,30.45,Mbire,Mashonaland Central,0.01,low
+-20.15,31.65,Bikita,Masvingo,0.01,low
+-19.75,29.05,Bubi,Matabeleland North,0.01,low
+-20.35,32.15,Bikita,Masvingo,0.01,low
+-21.35,32.15,Chiredzi,Masvingo,0.01,low
+-16.85,28.25,Kariba,Mashonaland West,0.01,low
+-19.05,26.85,Hwange,Matabeleland North,0.01,low
+-18.55,29.45,Kwekwe,Midlands,0.01,low
+-20.65,27.75,Mangwe,Matabeleland South,0.01,low
+-18.55,26.85,Hwange,Matabeleland North,0.01,low
+-21.45,32.15,Chiredzi,Masvingo,0.01,low
+-20.95,29.25,Gwanda,Matabeleland South,0.01,low
+-20.85,29.35,Insiza,Matabeleland South,0.01,low
+-19.05,26.65,Hwange,Matabeleland North,0.01,low
+-21.65,31.45,Chiredzi,Masvingo,0.01,low
+-16.05,28.85,Hurungwe,Mashonaland West,0.01,low
+-19.05,26.75,Hwange,Matabeleland North,0.01,low
+-19.15,26.75,Hwange,Matabeleland North,0.01,low
+-20.35,31.85,Bikita,Masvingo,0.01,low
+-19.15,26.85,Hwange,Matabeleland North,0.01,low
+-19.65,28.95,Bubi,Matabeleland North,0.01,low
+-19.65,29.25,Insiza,Matabeleland South,0.01,low
+-17.65,29.35,Sanyati,Mashonaland West,0.01,low
+-16.45,29.05,Kariba,Mashonaland West,0.01,low
+-19.75,32.05,Buhera,Manicaland,0.01,low
+-19.75,31.85,Gutu,Masvingo,0.01,low
+-17.35,29.75,Makonde,Mashonaland West,0.01,low
+-17.45,29.35,Gokwe North,Midlands,0.01,low
+-19.15,26.65,Hwange,Matabeleland North,0.01,low
+-20.35,32.05,Bikita,Masvingo,0.01,low
+-21.25,31.05,Mwenezi,Masvingo,0.01,low
+-17.05,28.15,Kariba,Mashonaland West,0.01,low
+-20.05,30.15,Zvishavane,Midlands,0.01,low
+-19.85,32.15,Buhera,Manicaland,0.01,low
+-22.15,30.35,Beitbridge,Matabeleland South,0.01,low
+-19.85,31.45,Gutu,Masvingo,0.01,low
+-19.75,28.55,Bubi,Matabeleland North,0.01,low
+-18.35,27.55,Binga,Matabeleland North,0.01,low
+-18.35,26.75,Hwange,Matabeleland North,0.01,low
+-17.65,29.75,Makonde,Mashonaland West,0.01,low
+-21.05,27.75,Mangwe,Matabeleland South,0.01,low
+-20.85,30.45,Mberengwa,Midlands,0.01,low
+-19.15,29.25,Kwekwe,Midlands,0.01,low
+-19.75,31.75,Gutu,Masvingo,0.01,low
+-19.75,31.95,Buhera,Manicaland,0.01,low
+-19.15,27.65,Tsholotsho,Matabeleland North,0.01,low
+-21.15,29.85,Mwenezi,Masvingo,0.01,low
+-21.15,29.75,Gwanda,Matabeleland South,0.01,low
+-21.15,29.95,Mwenezi,Masvingo,0.01,low
+-21.95,30.25,Beitbridge,Matabeleland South,0.01,low
+-18.25,29.35,Gokwe South,Midlands,0.01,low
+-16.05,29.65,Hurungwe,Mashonaland West,0.01,low
+-19.85,31.75,Bikita,Masvingo,0.01,low
+-19.85,31.65,Gutu,Masvingo,0.01,low
+-20.85,30.55,Mwenezi,Masvingo,0.01,low
+-18.55,29.35,Gokwe South,Midlands,0.01,low
+-18.35,27.25,Hwange,Matabeleland North,0.01,low
+-20.15,30.15,Zvishavane,Midlands,0.01,low
+-20.55,30.65,Chivi,Masvingo,0.01,low
+-18.05,26.35,Hwange,Matabeleland North,0.01,low
+-22.05,30.25,Beitbridge,Matabeleland South,0.01,low
+-17.55,27.85,Binga,Matabeleland North,0.01,low
+-18.45,26.95,Hwange,Matabeleland North,0.01,low
+-21.15,28.25,Matobo,Matabeleland South,0.01,low
+-16.15,29.05,Hurungwe,Mashonaland West,0.01,low
+-18.95,27.25,Hwange,Matabeleland North,0.01,low
+-18.55,29.25,Gokwe South,Midlands,0.01,low
+-16.65,29.05,Kariba,Mashonaland West,0.01,low
+-18.95,25.95,Hwange,Matabeleland North,0.01,low
+-18.25,29.45,Sanyati,Mashonaland West,0.01,low
+-18.55,27.05,Hwange,Matabeleland North,0.01,low
+-18.95,26.25,Hwange,Matabeleland North,0.01,low
+-21.05,32.15,Chiredzi,Masvingo,0.01,low
+-16.15,31.55,Mount Darwin,Mashonaland Central,0.01,low
+-19.15,27.45,Tsholotsho,Matabeleland North,0.01,low
+-17.35,27.65,Binga,Matabeleland North,0.01,low
+-21.85,30.45,Beitbridge,Matabeleland South,0.01,low
+-18.95,26.05,Hwange,Matabeleland North,0.01,low
+-21.95,30.45,Beitbridge,Matabeleland South,0.01,low
+-18.95,26.15,Hwange,Matabeleland North,0.01,low
+-21.95,30.65,Beitbridge,Matabeleland South,0.01,low
+-18.25,29.15,Gokwe South,Midlands,0.01,low
+-21.75,30.35,Beitbridge,Matabeleland South,0.01,low
+-18.45,29.45,Kwekwe,Midlands,0.01,low
+-22.15,30.45,Beitbridge,Matabeleland South,0.01,low
+-18.15,27.45,Binga,Matabeleland North,0.01,low
+-18.65,29.15,Kwekwe,Midlands,0.01,low
+-18.95,27.45,Lupane,Matabeleland North,0.01,low
+-16.15,31.25,Centenary/ Muzarabani,Mashonaland Central,0.01,low
+-21.85,30.65,Beitbridge,Matabeleland South,0.01,low
+-17.05,28.55,Kariba,Mashonaland West,0.01,low
+-21.75,30.05,Beitbridge,Matabeleland South,0.01,low
+-21.15,27.75,Mangwe,Matabeleland South,0.01,low
+-21.75,30.65,Mwenezi,Masvingo,0.01,low
+-19.35,28.45,Bubi,Matabeleland North,0.01,low
+-18.65,26.95,Hwange,Matabeleland North,0.01,low
+-20.95,30.55,Mwenezi,Masvingo,0.01,low
+-22.05,30.35,Beitbridge,Matabeleland South,0.01,low
+-22.05,30.45,Beitbridge,Matabeleland South,0.01,low
+-18.75,27.75,Lupane,Matabeleland North,0.01,low
+-17.95,27.85,Binga,Matabeleland North,0.01,low
+-21.15,28.15,Mangwe,Matabeleland South,0.01,low
+-21.75,29.95,Beitbridge,Matabeleland South,0.01,low
+-21.75,29.85,Beitbridge,Matabeleland South,0.01,low
+-21.15,28.05,Mangwe,Matabeleland South,0.01,low
+-21.15,28.35,Matobo,Matabeleland South,0.01,low
+-19.45,28.55,Bubi,Matabeleland North,0.01,low
+-16.15,31.45,Centenary/ Muzarabani,Mashonaland Central,0.01,low
+-18.95,26.55,Hwange,Matabeleland North,0.01,low
+-19.65,28.75,Bubi,Matabeleland North,0.01,low
+-18.15,27.05,Binga,Matabeleland North,0.01,low
+-18.95,26.35,Hwange,Matabeleland North,0.01,low
+-18.95,26.45,Hwange,Matabeleland North,0.01,low
+-17.15,27.75,Binga,Matabeleland North,0.01,low
+-19.55,28.55,Bubi,Matabeleland North,0.01,low
+-16.25,30.95,Mbire,Mashonaland Central,0.01,low
+-20.65,28.45,Matobo,Matabeleland South,0.01,low
+-19.05,26.25,Hwange,Matabeleland North,0.01,low
+-19.05,26.05,Hwange,Matabeleland North,0.01,low
+-18.95,27.35,Lupane,Matabeleland North,0.01,low
+-17.05,28.45,Kariba,Mashonaland West,0.01,low
+-18.05,25.45,Hwange,Matabeleland North,0.01,low
+-22.05,30.65,Beitbridge,Matabeleland South,0.01,low
+-19.05,25.95,Hwange,Matabeleland North,0.01,low
+-21.95,29.45,Beitbridge,Matabeleland South,0.01,low
+-22.15,30.65,Beitbridge,Matabeleland South,0.01,low
+-19.05,26.15,Hwange,Matabeleland North,0.01,low
+-17.55,29.25,Gokwe North,Midlands,0.01,low
+-19.05,27.45,Lupane,Matabeleland North,0.01,low
+-17.95,25.45,Hwange,Matabeleland North,0.01,low
+-19.05,26.55,Hwange,Matabeleland North,0.01,low
+-19.05,26.45,Hwange,Matabeleland North,0.01,low
+-17.25,28.75,Gokwe North,Midlands,0.01,low
+-19.15,27.75,Lupane,Matabeleland North,0.01,low
+-17.75,27.35,Binga,Matabeleland North,0.01,low
+-21.75,30.55,Beitbridge,Matabeleland South,0.01,low
+-18.05,27.45,Binga,Matabeleland North,0.01,low
+-19.85,29.15,Insiza,Matabeleland South,0.01,low
+-19.05,27.75,Lupane,Matabeleland North,0.01,low
+-17.85,27.45,Binga,Matabeleland North,0.01,low
+-17.15,27.85,Binga,Matabeleland North,0.01,low
+-19.05,26.35,Hwange,Matabeleland North,0.01,low
+-19.55,28.65,Bubi,Matabeleland North,0.01,low
+-16.75,28.75,Kariba,Mashonaland West,0.01,low
+-17.65,27.45,Binga,Matabeleland North,0.01,low
+-21.85,30.55,Beitbridge,Matabeleland South,0.01,low
+-20.75,32.05,Chiredzi,Masvingo,0.01,low
+-17.45,27.75,Binga,Matabeleland North,0.01,low
+-19.15,25.95,Hwange,Matabeleland North,0.01,low
+-18.95,27.75,Lupane,Matabeleland North,0.01,low
+-21.95,30.55,Beitbridge,Matabeleland South,0.01,low
+-19.15,27.55,Tsholotsho,Matabeleland North,0.01,low
+-17.35,28.95,Gokwe North,Midlands,0.01,low
+-18.15,25.35,Hwange,Matabeleland North,0.01,low
+-19.15,26.05,Hwange,Matabeleland North,0.01,low
+-19.15,26.15,Hwange,Matabeleland North,0.01,low
+-19.15,26.25,Hwange,Matabeleland North,0.01,low
+-19.05,31.45,Chikomba,Mashonaland East,0.01,low
+-18.05,29.45,Sanyati,Mashonaland West,0.01,low
+-19.15,27.35,Hwange,Matabeleland North,0.01,low
+-18.85,29.15,Kwekwe,Midlands,0.01,low
+-20.85,27.85,Mangwe,Matabeleland South,0.01,low
+-19.05,27.35,Hwange,Matabeleland North,0.01,low
+-15.65,30.25,Hurungwe,Mashonaland West,0.01,low
+-16.25,31.55,Mount Darwin,Mashonaland Central,0.01,low
+-20.75,31.15,Masvingo,Masvingo,0.01,low
+-21.85,29.45,Beitbridge,Matabeleland South,0.01,low
+-21.45,30.65,Mwenezi,Masvingo,0.01,low
+-22.15,30.55,Beitbridge,Matabeleland South,0.01,low
+-21.65,31.55,Chiredzi,Masvingo,0.01,low
+-19.15,26.35,Hwange,Matabeleland North,0.01,low
+-20.95,27.85,Mangwe,Matabeleland South,0.01,low
+-18.25,29.25,Gokwe South,Midlands,0.01,low
+-17.65,27.35,Binga,Matabeleland North,0.01,low
+-20.75,27.75,Mangwe,Matabeleland South,0.01,low
+-19.15,26.45,Hwange,Matabeleland North,0.01,low
+-19.15,26.55,Hwange,Matabeleland North,0.01,low
+-18.15,25.45,Hwange,Matabeleland North,0.01,low
+-19.25,31.95,Buhera,Manicaland,0.01,low
+-19.25,32.05,Mutare,Manicaland,0.01,low
+-21.25,30.65,Mwenezi,Masvingo,0.01,low
+-22.05,30.55,Beitbridge,Matabeleland South,0.01,low
+-18.85,27.75,Lupane,Matabeleland North,0.01,low
+-21.15,32.15,Chiredzi,Masvingo,0.01,low
+-19.55,28.45,Umguza,Matabeleland North,0.01,low
+-18.05,26.25,Hwange,Matabeleland North,0.01,low
+-19.55,29.45,Gweru,Midlands,0.01,low
+-21.25,30.95,Mwenezi,Masvingo,0.01,low
+-19.05,27.25,Hwange,Matabeleland North,0.01,low
+-17.95,26.25,Hwange,Matabeleland North,0.01,low
+-19.65,31.55,Gutu,Masvingo,0.01,low
+-18.65,27.05,Lupane,Matabeleland North,0.01,low
+-17.85,25.45,Hwange,Matabeleland North,0.01,low
+-16.25,31.05,Centenary/ Muzarabani,Mashonaland Central,0.01,low
+-17.65,27.85,Binga,Matabeleland North,0.01,low
+-17.45,27.65,Binga,Matabeleland North,0.01,low
+-18.75,27.25,Lupane,Matabeleland North,0.01,low
+-20.75,30.45,Mberengwa,Midlands,0.01,low
+-19.15,27.25,Hwange,Matabeleland North,0.0,low
+-15.85,29.65,Hurungwe,Mashonaland West,0.0,low
+-15.95,29.65,Hurungwe,Mashonaland West,0.0,low
+-19.45,31.55,Gutu,Masvingo,0.0,low
+-17.95,26.15,Hwange,Matabeleland North,0.0,low
+-20.65,27.85,Mangwe,Matabeleland South,0.0,low
+-16.35,31.75,Mount Darwin,Mashonaland Central,0.0,low
+-20.85,27.75,Mangwe,Matabeleland South,0.0,low
+-18.45,27.75,Lupane,Matabeleland North,0.0,low
+-19.05,29.15,Kwekwe,Midlands,0.0,low
+-18.55,27.35,Lupane,Matabeleland North,0.0,low
+-18.25,27.45,Binga,Matabeleland North,0.0,low
+-15.75,29.65,Hurungwe,Mashonaland West,0.0,low
+-19.85,29.95,Shurugwi,Midlands,0.0,low
+-17.65,29.65,Makonde,Mashonaland West,0.0,low
+-19.35,29.25,Gweru,Midlands,0.0,low
+-17.95,28.05,Gokwe South,Midlands,0.0,low
+-17.45,29.05,Gokwe North,Midlands,0.0,low
+-15.95,30.75,Mbire,Mashonaland Central,0.0,low
+-15.65,30.05,Hurungwe,Mashonaland West,0.0,low
+-21.45,30.45,Mwenezi,Masvingo,0.0,low
+-19.45,31.95,Buhera,Manicaland,0.0,low
+-16.95,28.45,Kariba,Mashonaland West,0.0,low
+-20.05,28.65,Bulawayo,Bulawayo,0.0,low
+-19.25,31.65,Buhera,Manicaland,0.0,low
+-17.55,29.65,Makonde,Mashonaland West,0.0,low
+-18.35,29.25,Gokwe South,Midlands,0.0,low
+-21.25,30.35,Mwenezi,Masvingo,0.0,low
+-21.75,30.15,Beitbridge,Matabeleland South,0.0,low
+-16.35,31.55,Mount Darwin,Mashonaland Central,0.0,low
+-18.15,27.25,Binga,Matabeleland North,0.0,low
+-18.15,27.15,Binga,Matabeleland North,0.0,low
+-21.95,29.05,Gwanda,Matabeleland South,0.0,low
+-18.95,29.15,Kwekwe,Midlands,0.0,low
+-19.65,29.35,Insiza,Matabeleland South,0.0,low
+-18.55,27.15,Lupane,Matabeleland North,0.0,low
+-18.25,25.45,Hwange,Matabeleland North,0.0,low
+-18.25,27.15,Binga,Matabeleland North,0.0,low
+-21.35,30.45,Mwenezi,Masvingo,0.0,low
+-18.65,29.45,Kwekwe,Midlands,0.0,low
+-22.05,29.05,Beitbridge,Matabeleland South,0.0,low
+-19.75,29.35,Insiza,Matabeleland South,0.0,low
+-18.05,26.15,Hwange,Matabeleland North,0.0,low
+-19.55,31.45,Gutu,Masvingo,0.0,low
+-18.35,25.55,Hwange,Matabeleland North,0.0,low
+-15.95,30.65,Mbire,Mashonaland Central,0.0,low
+-16.95,28.15,Kariba,Mashonaland West,0.0,low
+-21.65,30.65,Mwenezi,Masvingo,0.0,low
+-17.75,27.45,Binga,Matabeleland North,0.0,low
+-17.65,27.75,Binga,Matabeleland North,0.0,low
+-21.35,30.35,Mwenezi,Masvingo,0.0,low
+-16.05,29.55,Hurungwe,Mashonaland West,0.0,low
+-17.45,27.55,Binga,Matabeleland North,0.0,low
+-21.85,29.05,Gwanda,Matabeleland South,0.0,low
+-21.45,30.55,Mwenezi,Masvingo,0.0,low
+-21.75,28.85,Gwanda,Matabeleland South,0.0,low
+-21.75,29.05,Gwanda,Matabeleland South,0.0,low
+-17.35,28.75,Gokwe North,Midlands,0.0,low
+-17.75,29.75,Makonde,Mashonaland West,0.0,low
+-18.35,29.35,Gokwe South,Midlands,0.0,low
+-17.55,29.55,Makonde,Mashonaland West,0.0,low
+-19.55,32.05,Buhera,Manicaland,0.0,low
+-19.25,28.65,Bubi,Matabeleland North,0.0,low
+-15.75,29.55,Hurungwe,Mashonaland West,0.0,low
+-18.15,27.75,Binga,Matabeleland North,0.0,low
+-15.85,29.55,Hurungwe,Mashonaland West,0.0,low
+-17.65,28.65,Gokwe North,Midlands,0.0,low
+-15.95,29.55,Hurungwe,Mashonaland West,0.0,low
+-15.75,29.95,Hurungwe,Mashonaland West,0.0,low
+-21.55,30.45,Mwenezi,Masvingo,0.0,low
+-17.75,27.75,Binga,Matabeleland North,0.0,low
+-15.75,29.35,Hurungwe,Mashonaland West,0.0,low
+-19.55,31.55,Gutu,Masvingo,0.0,low
+-17.65,28.85,Gokwe North,Midlands,0.0,low
+-21.05,28.75,Matobo,Matabeleland South,0.0,low
+-17.85,27.25,Binga,Matabeleland North,0.0,low
+-21.75,28.75,Matobo,Matabeleland South,0.0,low
+-17.45,29.55,Makonde,Mashonaland West,0.0,low
+-19.65,31.45,Gutu,Masvingo,0.0,low
+-19.65,31.35,Gutu,Masvingo,0.0,low
+-17.85,25.55,Hwange,Matabeleland North,0.0,low
+-16.05,29.45,Hurungwe,Mashonaland West,0.0,low
+-21.15,29.05,Gwanda,Matabeleland South,0.0,low
+-21.15,28.85,Gwanda,Matabeleland South,0.0,low
+-21.15,28.95,Gwanda,Matabeleland South,0.0,low
+-21.15,29.35,Gwanda,Matabeleland South,0.0,low
+-16.85,28.15,Kariba,Mashonaland West,0.0,low
+-21.15,28.45,Matobo,Matabeleland South,0.0,low
+-21.15,28.55,Matobo,Matabeleland South,0.0,low
+-20.75,29.25,Insiza,Matabeleland South,0.0,low
+-19.25,31.85,Buhera,Manicaland,0.0,low
+-21.15,29.45,Gwanda,Matabeleland South,0.0,low
+-17.25,27.85,Binga,Matabeleland North,0.0,low
+-21.15,28.75,Gwanda,Matabeleland South,0.0,low
+-16.05,31.25,Centenary/ Muzarabani,Mashonaland Central,0.0,low
+-15.85,29.45,Hurungwe,Mashonaland West,0.0,low
+-15.85,29.85,Hurungwe,Mashonaland West,0.0,low
+-15.75,30.05,Hurungwe,Mashonaland West,0.0,low
+-15.75,29.85,Hurungwe,Mashonaland West,0.0,low
+-15.95,29.35,Hurungwe,Mashonaland West,0.0,low
+-20.65,29.05,Gwanda,Matabeleland South,0.0,low
+-15.75,29.45,Hurungwe,Mashonaland West,0.0,low
+-17.45,28.95,Gokwe North,Midlands,0.0,low
+-15.85,29.35,Hurungwe,Mashonaland West,0.0,low
+-15.95,29.45,Hurungwe,Mashonaland West,0.0,low
+-21.05,28.85,Gwanda,Matabeleland South,0.0,low
+-15.75,29.75,Hurungwe,Mashonaland West,0.0,low
+-20.95,30.65,Mwenezi,Masvingo,0.0,low
+-17.85,25.25,Hwange,Matabeleland North,0.0,low
+-15.75,29.15,Hurungwe,Mashonaland West,0.0,low
+-15.75,29.25,Hurungwe,Mashonaland West,0.0,low
+-21.55,30.35,Mwenezi,Masvingo,0.0,low
+-18.05,27.35,Binga,Matabeleland North,0.0,low
+-21.05,30.85,Mwenezi,Masvingo,0.0,low
+-17.75,25.25,Hwange,Matabeleland North,0.0,low
+-18.65,29.25,Kwekwe,Midlands,0.0,low
+-19.35,31.65,Buhera,Manicaland,0.0,low
+-21.65,30.35,Beitbridge,Matabeleland South,0.0,low
+-17.95,25.25,Hwange,Matabeleland North,0.0,low
+-21.05,30.75,Mwenezi,Masvingo,0.0,low
+-18.35,29.45,Kwekwe,Midlands,0.0,low
+-15.85,29.25,Hurungwe,Mashonaland West,0.0,low
+-16.05,29.35,Hurungwe,Mashonaland West,0.0,low
+-21.15,29.65,Gwanda,Matabeleland South,0.0,low
+-17.55,27.65,Binga,Matabeleland North,0.0,low
+-16.95,28.25,Kariba,Mashonaland West,0.0,low
+-16.05,29.25,Hurungwe,Mashonaland West,0.0,low
+-15.95,29.75,Hurungwe,Mashonaland West,0.0,low
+-15.85,29.75,Hurungwe,Mashonaland West,0.0,low
+-15.95,29.25,Hurungwe,Mashonaland West,0.0,low
+-17.55,28.75,Gokwe North,Midlands,0.0,low
+-15.95,29.15,Hurungwe,Mashonaland West,0.0,low
+-15.85,29.15,Hurungwe,Mashonaland West,0.0,low
+-20.85,28.75,Gwanda,Matabeleland South,0.0,low
+-20.85,28.65,Matobo,Matabeleland South,0.0,low
+-17.95,27.35,Binga,Matabeleland North,0.0,low
+-20.95,30.85,Mwenezi,Masvingo,0.0,low
+-20.95,30.75,Mwenezi,Masvingo,0.0,low
+-18.15,26.75,Hwange,Matabeleland North,0.0,low
+-20.95,28.65,Matobo,Matabeleland South,0.0,low
+-17.35,28.65,Gokwe North,Midlands,0.0,low
+-17.95,25.35,Hwange,Matabeleland North,0.0,low
+-19.35,31.95,Buhera,Manicaland,0.0,low
+-18.05,25.75,Hwange,Matabeleland North,0.0,low
+-18.45,29.35,Gokwe South,Midlands,0.0,low
+-19.45,28.65,Bubi,Matabeleland North,0.0,low
+-18.05,28.25,Gokwe South,Midlands,0.0,low
+-21.15,29.55,Gwanda,Matabeleland South,0.0,low
+-17.55,27.75,Binga,Matabeleland North,0.0,low
+-20.75,28.65,Matobo,Matabeleland South,0.0,low
+-18.05,27.95,Binga,Matabeleland North,0.0,low
+-19.95,29.35,Insiza,Matabeleland South,0.0,low
+-18.05,25.25,Hwange,Matabeleland North,0.0,low
+-16.05,29.15,Hurungwe,Mashonaland West,0.0,low
+-17.85,25.35,Hwange,Matabeleland North,0.0,low
+-17.95,27.55,Binga,Matabeleland North,0.0,low
+-18.05,25.35,Hwange,Matabeleland North,0.0,low
+-17.85,27.65,Binga,Matabeleland North,0.0,low
+-17.75,27.25,Binga,Matabeleland North,0.0,low
+-17.55,28.85,Gokwe North,Midlands,0.0,low
+-17.55,29.05,Gokwe North,Midlands,0.0,low
+-17.55,28.95,Gokwe North,Midlands,0.0,low
+-17.95,27.25,Binga,Matabeleland North,0.0,low
+-18.15,28.15,Gokwe South,Midlands,0.0,low
+-21.15,30.45,Mwenezi,Masvingo,0.0,low
+-21.15,30.35,Mwenezi,Masvingo,0.0,low
+-21.55,30.55,Mwenezi,Masvingo,0.0,low
+-20.85,30.65,Mwenezi,Masvingo,0.0,low
+-19.75,29.15,Insiza,Matabeleland South,0.0,low
+-17.95,28.25,Gokwe South,Midlands,0.0,low
+-18.15,27.35,Binga,Matabeleland North,0.0,low
+-18.05,28.35,Gokwe South,Midlands,0.0,low
+-21.65,29.45,Beitbridge,Matabeleland South,0.0,low
+-18.05,27.55,Binga,Matabeleland North,0.0,low
+-17.55,27.45,Binga,Matabeleland North,0.0,low
+-19.95,28.85,Umguza,Matabeleland North,0.0,low
+-19.85,29.65,Gweru,Midlands,0.0,low
+-17.95,25.55,Hwange,Matabeleland North,0.0,low
+-21.15,30.65,Mwenezi,Masvingo,0.0,low
+-17.85,28.35,Gokwe South,Midlands,0.0,low
+-19.65,31.65,Gutu,Masvingo,0.0,low
+-17.65,27.55,Binga,Matabeleland North,0.0,low
+-21.25,28.45,Matobo,Matabeleland South,0.0,low
+-18.05,26.75,Hwange,Matabeleland North,0.0,low
+-16.05,29.05,Hurungwe,Mashonaland West,0.0,low
+-16.05,28.95,Hurungwe,Mashonaland West,0.0,low
+-18.15,25.55,Hwange,Matabeleland North,0.0,low
+-18.05,27.75,Binga,Matabeleland North,0.0,low
+-19.85,29.55,Gweru,Midlands,0.0,low
+-18.05,28.15,Gokwe South,Midlands,0.0,low
+-19.85,29.45,Gweru,Midlands,0.0,low
+-21.65,29.95,Beitbridge,Matabeleland South,0.0,low
+-21.65,29.85,Beitbridge,Matabeleland South,0.0,low
+-21.65,29.65,Beitbridge,Matabeleland South,0.0,low
+-21.65,29.75,Beitbridge,Matabeleland South,0.0,low
+-19.25,31.75,Buhera,Manicaland,0.0,low
+-18.15,27.55,Binga,Matabeleland North,0.0,low
+-18.15,27.65,Binga,Matabeleland North,0.0,low
+-22.15,29.35,Beitbridge,Matabeleland South,0.0,low
+-20.85,30.75,Chivi,Masvingo,0.0,low
+-18.25,25.55,Hwange,Matabeleland North,0.0,low
+-21.15,30.85,Mwenezi,Masvingo,0.0,low
+-17.95,28.35,Gokwe South,Midlands,0.0,low
+-17.85,28.15,Gokwe South,Midlands,0.0,low
+-18.15,26.65,Hwange,Matabeleland North,0.0,low
+-21.45,28.45,Matobo,Matabeleland South,0.0,low
+-21.45,28.55,Matobo,Matabeleland South,0.0,low
+-18.05,25.65,Hwange,Matabeleland North,0.0,low
+-18.05,25.55,Hwange,Matabeleland North,0.0,low
+-17.95,28.15,Gokwe South,Midlands,0.0,low
+-21.35,28.55,Matobo,Matabeleland South,0.0,low
+-21.35,28.45,Matobo,Matabeleland South,0.0,low
+-16.15,28.95,Hurungwe,Mashonaland West,0.0,low
+-17.65,28.95,Gokwe North,Midlands,0.0,low
+-16.15,28.85,Hurungwe,Mashonaland West,0.0,low
+-18.15,28.25,Gokwe South,Midlands,0.0,low
+-18.15,28.05,Gokwe South,Midlands,0.0,low
+-18.15,27.95,Binga,Matabeleland North,0.0,low
+-15.85,29.05,Hurungwe,Mashonaland West,0.0,low
+-15.95,28.85,Hurungwe,Mashonaland West,0.0,low
+-15.95,28.95,Hurungwe,Mashonaland West,0.0,low
+-15.95,29.05,Hurungwe,Mashonaland West,0.0,low
+-15.65,29.65,Hurungwe,Mashonaland West,0.0,low
+-17.55,28.65,Gokwe North,Midlands,0.0,low
+-18.05,29.15,Gokwe South,Midlands,0.0,low
+-21.45,28.85,Gwanda,Matabeleland South,0.0,low
+-19.65,31.85,Buhera,Manicaland,0.0,low
+-18.15,27.85,Binga,Matabeleland North,0.0,low
+-17.65,29.05,Gokwe North,Midlands,0.0,low
+-18.15,28.35,Gokwe South,Midlands,0.0,low
+-21.55,28.55,Matobo,Matabeleland South,0.0,low
+-21.65,28.45,Matobo,Matabeleland South,0.0,low
+-19.45,31.65,Buhera,Manicaland,0.0,low
+-18.05,26.65,Hwange,Matabeleland North,0.0,low
+-19.45,29.25,Gweru,Midlands,0.0,low
+-19.95,28.95,Umguza,Matabeleland North,0.0,low
+-15.65,30.15,Hurungwe,Mashonaland West,0.0,low
+-21.45,28.95,Gwanda,Matabeleland South,0.0,low
+-16.55,28.95,Kariba,Mashonaland West,0.0,low
+-21.25,28.95,Gwanda,Matabeleland South,0.0,low
+-21.25,28.85,Gwanda,Matabeleland South,0.0,low
+-21.25,29.05,Gwanda,Matabeleland South,0.0,low
+-21.45,29.05,Gwanda,Matabeleland South,0.0,low
+-21.55,28.45,Matobo,Matabeleland South,0.0,low
+-17.85,25.65,Hwange,Matabeleland North,0.0,low
+-17.85,28.25,Gokwe South,Midlands,0.0,low
+-18.15,26.45,Hwange,Matabeleland North,0.0,low
+-21.95,29.35,Beitbridge,Matabeleland South,0.0,low
+-18.75,29.35,Kwekwe,Midlands,0.0,low
+-17.95,25.65,Hwange,Matabeleland North,0.0,low
+-21.65,28.55,Matobo,Matabeleland South,0.0,low
+-18.05,27.85,Binga,Matabeleland North,0.0,low
+-15.65,29.75,Hurungwe,Mashonaland West,0.0,low
+-15.65,29.55,Hurungwe,Mashonaland West,0.0,low
+-19.75,28.85,Bubi,Matabeleland North,0.0,low
+-15.65,29.95,Hurungwe,Mashonaland West,0.0,low
+-20.75,30.65,Chivi,Masvingo,0.0,low
+-15.65,29.85,Hurungwe,Mashonaland West,0.0,low
+-22.15,29.25,Beitbridge,Matabeleland South,0.0,low
+-21.35,28.75,Matobo,Matabeleland South,0.0,low
+-19.15,29.15,Kwekwe,Midlands,0.0,low
+-21.55,28.65,Matobo,Matabeleland South,0.0,low
+-16.65,28.95,Kariba,Mashonaland West,0.0,low
+-18.45,25.75,Hwange,Matabeleland North,0.0,low
+-18.15,26.15,Hwange,Matabeleland North,0.0,low
+-19.95,28.65,Umguza,Matabeleland North,0.0,low
+-17.65,28.75,Gokwe North,Midlands,0.0,low
+-18.05,25.95,Hwange,Matabeleland North,0.0,low
+-18.05,27.25,Binga,Matabeleland North,0.0,low
+-16.45,28.95,Kariba,Mashonaland West,0.0,low
+-19.85,28.65,Bubi,Matabeleland North,0.0,low
+-21.65,28.65,Matobo,Matabeleland South,0.0,low
+-21.65,28.95,Gwanda,Matabeleland South,0.0,low
+-21.65,29.05,Gwanda,Matabeleland South,0.0,low
+-17.25,27.75,Binga,Matabeleland North,0.0,low
+-16.95,28.35,Kariba,Mashonaland West,0.0,low
+-19.65,29.15,Insiza,Matabeleland South,0.0,low
+-18.55,25.65,Hwange,Matabeleland North,0.0,low
+-21.55,29.05,Gwanda,Matabeleland South,0.0,low
+-21.35,28.85,Gwanda,Matabeleland South,0.0,low
+-21.35,29.05,Gwanda,Matabeleland South,0.0,low
+-21.55,28.95,Gwanda,Matabeleland South,0.0,low
+-18.05,27.65,Binga,Matabeleland North,0.0,low
+-21.75,29.45,Beitbridge,Matabeleland South,0.0,low
+-16.55,29.05,Kariba,Mashonaland West,0.0,low
+-21.45,28.75,Matobo,Matabeleland South,0.0,low
+-21.55,28.85,Gwanda,Matabeleland South,0.0,low
+-18.65,25.85,Hwange,Matabeleland North,0.0,low
+-18.15,25.85,Hwange,Matabeleland North,0.0,low
+-19.45,31.85,Buhera,Manicaland,0.0,low
+-17.45,28.75,Gokwe North,Midlands,0.0,low
+-21.85,29.35,Beitbridge,Matabeleland South,0.0,low
+-21.55,28.75,Gwanda,Matabeleland South,0.0,low
+-19.65,31.95,Buhera,Manicaland,0.0,low
+-19.65,32.05,Buhera,Manicaland,0.0,low
+-18.15,26.55,Hwange,Matabeleland North,0.0,low
+-17.05,28.25,Kariba,Mashonaland West,0.0,low
+-18.05,25.85,Hwange,Matabeleland North,0.0,low
+-17.55,27.35,Binga,Matabeleland North,0.0,low
+-19.45,32.05,Buhera,Manicaland,0.0,low
+-18.15,25.75,Hwange,Matabeleland North,0.0,low
+-19.55,31.85,Buhera,Manicaland,0.0,low
+-16.15,31.65,Mount Darwin,Mashonaland Central,0.0,low
+-16.75,28.45,Kariba,Mashonaland West,0.0,low
+-16.75,28.55,Kariba,Mashonaland West,0.0,low
+-15.65,29.45,Hurungwe,Mashonaland West,0.0,low
+-19.75,28.95,Bubi,Matabeleland North,0.0,low
+-19.45,32.15,Buhera,Manicaland,0.0,low
+-18.05,26.55,Hwange,Matabeleland North,0.0,low
+-18.45,25.85,Hwange,Matabeleland North,0.0,low
+-19.45,31.75,Buhera,Manicaland,0.0,low
+-19.85,29.05,Bubi,Matabeleland North,0.0,low
+-16.85,28.45,Kariba,Mashonaland West,0.0,low
+-19.55,31.75,Buhera,Manicaland,0.0,low
+-19.35,32.15,Mutare,Manicaland,0.0,low
+-19.65,32.15,Buhera,Manicaland,0.0,low
+-16.75,28.65,Kariba,Mashonaland West,0.0,low
+-19.55,32.15,Buhera,Manicaland,0.0,low
+-18.35,25.75,Hwange,Matabeleland North,0.0,low
+-19.95,28.55,Umguza,Matabeleland North,0.0,low
+-21.25,29.25,Gwanda,Matabeleland South,0.0,low
+-17.85,26.25,Hwange,Matabeleland North,0.0,low
+-21.25,29.35,Gwanda,Matabeleland South,0.0,low
+-18.65,25.75,Hwange,Matabeleland North,0.0,low
+-21.25,29.55,Gwanda,Matabeleland South,0.0,low
+-21.05,27.65,Mangwe,Matabeleland South,0.0,low
+-19.55,31.65,Gutu,Masvingo,0.0,low
+-21.25,29.45,Gwanda,Matabeleland South,0.0,low
+-22.05,29.25,Beitbridge,Matabeleland South,0.0,low
+-19.25,29.25,Gweru,Midlands,0.0,low
+-18.05,26.45,Hwange,Matabeleland North,0.0,low
+-18.35,25.85,Hwange,Matabeleland North,0.0,low
+-17.85,25.75,Hwange,Matabeleland North,0.0,low
+-17.25,28.65,Kariba,Mashonaland West,0.0,low
+-21.45,29.15,Gwanda,Matabeleland South,0.0,low
+-19.55,29.15,Bubi,Matabeleland North,0.0,low
+-21.45,29.55,Gwanda,Matabeleland South,0.0,low
+-17.65,27.25,Binga,Matabeleland North,0.0,low
+-17.05,28.05,Kariba,Mashonaland West,0.0,low
+-15.95,30.95,Mbire,Mashonaland Central,0.0,low
+-17.95,25.75,Hwange,Matabeleland North,0.0,low
+-17.45,28.85,Gokwe North,Midlands,0.0,low
+-17.05,27.75,Binga,Matabeleland North,0.0,low
+-17.95,26.05,Hwange,Matabeleland North,0.0,low
+-21.45,29.65,Gwanda,Matabeleland South,0.0,low
+-21.35,29.35,Gwanda,Matabeleland South,0.0,low
+-21.35,29.25,Gwanda,Matabeleland South,0.0,low
+-21.35,29.55,Gwanda,Matabeleland South,0.0,low
+-21.35,29.45,Gwanda,Matabeleland South,0.0,low
+-21.25,29.85,Gwanda,Matabeleland South,0.0,low
+-21.25,29.75,Gwanda,Matabeleland South,0.0,low
+-17.45,28.65,Gokwe North,Midlands,0.0,low
+-21.25,30.15,Mwenezi,Masvingo,0.0,low
+-21.45,29.45,Gwanda,Matabeleland South,0.0,low
+-21.45,29.35,Gwanda,Matabeleland South,0.0,low
+-21.25,30.25,Mwenezi,Masvingo,0.0,low
+-19.85,28.95,Bubi,Matabeleland North,0.0,low
+-15.95,31.15,Centenary/ Muzarabani,Mashonaland Central,0.0,low
+-20.85,27.65,Mangwe,Matabeleland South,0.0,low
+-18.35,25.45,Hwange,Matabeleland North,0.0,low
+-18.25,25.75,Hwange,Matabeleland North,0.0,low
+-18.25,25.85,Hwange,Matabeleland North,0.0,low
+-17.85,26.15,Hwange,Matabeleland North,0.0,low
+-17.15,27.65,Binga,Matabeleland North,0.0,low
+-18.85,29.25,Kwekwe,Midlands,0.0,low
+-21.35,29.65,Gwanda,Matabeleland South,0.0,low
+-21.55,29.85,Beitbridge,Matabeleland South,0.0,low
+-21.55,30.25,Mwenezi,Masvingo,0.0,low
+-21.55,29.95,Beitbridge,Matabeleland South,0.0,low
+-21.55,29.75,Beitbridge,Matabeleland South,0.0,low
+-18.55,25.85,Hwange,Matabeleland North,0.0,low
+-18.55,25.75,Hwange,Matabeleland North,0.0,low
+-21.45,29.85,Beitbridge,Matabeleland South,0.0,low
+-18.15,26.05,Hwange,Matabeleland North,0.0,low
+-21.45,29.75,Gwanda,Matabeleland South,0.0,low
+-21.45,29.95,Beitbridge,Matabeleland South,0.0,low
+-21.55,30.15,Beitbridge,Matabeleland South,0.0,low
+-21.55,30.05,Beitbridge,Matabeleland South,0.0,low
+-18.75,29.15,Kwekwe,Midlands,0.0,low
+-18.05,26.05,Hwange,Matabeleland North,0.0,low
+-21.45,30.15,Mwenezi,Masvingo,0.0,low
+-21.65,29.15,Gwanda,Matabeleland South,0.0,low
+-21.45,30.05,Beitbridge,Matabeleland South,0.0,low
+-17.85,25.85,Hwange,Matabeleland North,0.0,low
+-21.55,29.55,Beitbridge,Matabeleland South,0.0,low
+-21.55,29.15,Gwanda,Matabeleland South,0.0,low
+-17.25,27.65,Binga,Matabeleland North,0.0,low
+-17.35,27.55,Binga,Matabeleland North,0.0,low
+-17.45,27.45,Binga,Matabeleland North,0.0,low
+-21.35,29.75,Gwanda,Matabeleland South,0.0,low
+-21.35,30.25,Mwenezi,Masvingo,0.0,low
+-21.35,30.15,Mwenezi,Masvingo,0.0,low
+-16.65,28.35,Kariba,Mashonaland West,0.0,low
+-16.65,28.25,Kariba,Mashonaland West,0.0,low
+-21.55,29.35,Gwanda,Matabeleland South,0.0,low
+-21.55,29.65,Beitbridge,Matabeleland South,0.0,low
+-21.65,30.25,Beitbridge,Matabeleland South,0.0,low
+-17.65,27.65,Binga,Matabeleland North,0.0,low
+-21.65,30.15,Beitbridge,Matabeleland South,0.0,low
+-21.35,29.95,Mwenezi,Masvingo,0.0,low
+-21.65,29.25,Gwanda,Matabeleland South,0.0,low
+-21.65,29.35,Beitbridge,Matabeleland South,0.0,low
+-21.35,29.85,Gwanda,Matabeleland South,0.0,low
+-21.35,30.05,Mwenezi,Masvingo,0.0,low
+-21.45,28.15,Mangwe,Matabeleland South,0.0,low
+-21.45,27.95,Mangwe,Matabeleland South,0.0,low
+-21.65,28.15,Mangwe,Matabeleland South,0.0,low
+-21.55,28.25,Mangwe,Matabeleland South,0.0,low
+-21.55,28.15,Mangwe,Matabeleland South,0.0,low
+-21.25,28.25,Matobo,Matabeleland South,0.0,low
+-16.65,28.75,Kariba,Mashonaland West,0.0,low
+-21.25,28.35,Matobo,Matabeleland South,0.0,low
+-21.25,28.15,Mangwe,Matabeleland South,0.0,low
+-21.75,29.35,Beitbridge,Matabeleland South,0.0,low
+-21.65,28.25,Mangwe,Matabeleland South,0.0,low
+-16.65,28.85,Kariba,Mashonaland West,0.0,low
+-21.45,28.25,Mangwe,Matabeleland South,0.0,low
+-21.45,28.35,Matobo,Matabeleland South,0.0,low
+-16.45,28.85,Kariba,Mashonaland West,0.0,low
+-21.55,27.95,Mangwe,Matabeleland South,0.0,low
+-21.25,28.05,Mangwe,Matabeleland South,0.0,low
+-21.75,29.25,Beitbridge,Matabeleland South,0.0,low
+-21.55,28.35,Mangwe,Matabeleland South,0.0,low
+-21.95,29.15,Beitbridge,Matabeleland South,0.0,low
+-21.65,28.35,Mangwe,Matabeleland South,0.0,low
+-21.35,28.15,Mangwe,Matabeleland South,0.0,low
+-21.35,28.25,Matobo,Matabeleland South,0.0,low
+-21.35,28.35,Matobo,Matabeleland South,0.0,low
+-18.75,29.25,Kwekwe,Midlands,0.0,low
+-22.05,29.15,Beitbridge,Matabeleland South,0.0,low
+-21.75,29.15,Gwanda,Matabeleland South,0.0,low
+-21.85,29.15,Gwanda,Matabeleland South,0.0,low
+-17.85,27.05,Binga,Matabeleland North,0.0,low
+-18.95,29.25,Kwekwe,Midlands,0.0,low
+-16.95,27.95,Binga,Matabeleland North,0.0,low
+-17.95,25.95,Hwange,Matabeleland North,0.0,low
+-16.95,28.05,Kariba,Mashonaland West,0.0,low
+-21.35,28.05,Mangwe,Matabeleland South,0.0,low
+-17.05,27.85,Binga,Matabeleland North,0.0,low
+-16.95,27.85,Binga,Matabeleland North,0.0,low
+-17.95,26.55,Hwange,Matabeleland North,0.0,low
+-17.95,26.85,Hwange,Matabeleland North,0.0,low
+-16.75,28.25,Kariba,Mashonaland West,0.0,low
+-18.15,25.95,Hwange,Matabeleland North,0.0,low
+-17.75,27.15,Binga,Matabeleland North,0.0,low
+-16.85,27.95,Binga,Matabeleland North,0.0,low
+-16.85,28.05,Binga,Matabeleland North,0.0,low
+-16.75,28.15,Kariba,Mashonaland West,0.0,low
+-16.75,28.35,Kariba,Mashonaland West,0.0,low
+-17.95,27.15,Binga,Matabeleland North,0.0,low
+-17.85,27.15,Binga,Matabeleland North,0.0,low
+-16.15,31.75,Mount Darwin,Mashonaland Central,0.0,low
+-19.75,28.45,Umguza,Matabeleland North,0.0,low
+-18.15,26.95,Binga,Matabeleland North,0.0,low
+-18.05,27.15,Binga,Matabeleland North,0.0,low
+-18.05,26.95,Binga,Matabeleland North,0.0,low
+-16.35,29.05,Hurungwe,Mashonaland West,0.0,low
+-19.85,28.45,Umguza,Matabeleland North,0.0,low
+-16.45,28.75,Kariba Urban,Mashonaland West,0.0,low
+-16.35,28.85,Hurungwe,Mashonaland West,0.0,low
+-16.55,28.65,Kariba,Mashonaland West,0.0,low
+-16.55,28.55,Kariba,Mashonaland West,0.0,low
+-16.65,28.55,Kariba,Mashonaland West,0.0,low
+-16.25,29.05,Hurungwe,Mashonaland West,0.0,low
+-16.25,28.95,Hurungwe,Mashonaland West,0.0,low
+-16.65,28.65,Kariba,Mashonaland West,0.0,low
+-16.25,28.85,Hurungwe,Mashonaland West,0.0,low
+-16.65,28.45,Kariba,Mashonaland West,0.0,low

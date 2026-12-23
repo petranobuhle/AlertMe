@@ -1,0 +1,6 @@
+# AlertMe website look and behaviour (safe to commit: no secrets here)
+[theme]
+primaryColor = "#c81e1e"
+
+[client]
+toolbarMode = "minimal"   # hide developer menu options from testers
