@@ -1,7 +1,7 @@
 # AlertMe website look and behaviour (safe to commit: no secrets here)
 [theme]
 base = "light"          # same look on every phone, also in dark mode
-primaryColor = "#c81e1e"
+primaryColor = "#9b1c1c"
 
 [client]
 toolbarMode = "minimal"   # hide developer menu options from testers

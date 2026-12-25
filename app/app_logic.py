@@ -21,6 +21,12 @@ LOCAL_TZ = "Africa/Harare"
 
 RISK_ORDER = ["high", "medium", "low"]
 RISK_LABELS = {"high": "High", "medium": "Medium", "low": "Low"}
+# What each colour means, shown next to the colour everywhere (legend, map pop-ups, cards).
+RISK_WORDS = {
+    "high": "High: fire very likely",
+    "medium": "Medium: be careful",
+    "low": "Low risk: still follow the fire rules",
+}
 RISK_HEX = {"high": "#d7301f", "medium": "#f08a24", "low": "#8db255"}
 RISK_COLOURS = {"high": [215, 48, 31, 215], "medium": [240, 138, 36, 205], "low": [141, 178, 85, 150]}
 TOWN_COLOUR = [200, 200, 195, 140]  # town areas too small to hold an 11 km forecast square
@@ -83,10 +89,12 @@ def district_map(forecast: pd.DataFrame) -> dict:
         props = feature["properties"]
         if props["district"] in summary.index:
             row = summary.loc[props["district"]]
-            props.update(level=RISK_LABELS[row["level"]], colour=RISK_COLOURS[row["level"]],
+            props.update(level=RISK_LABELS[row["level"]], words=RISK_WORDS[row["level"]],
+                         colour=RISK_COLOURS[row["level"]],
                          detail=f"{row['high']} high, {row['medium']} medium of {row['squares']} squares")
         else:
-            props.update(level="Town", colour=TOWN_COLOUR, detail="Town area: see the district around it")
+            props.update(level="Town", words="Town area", colour=TOWN_COLOUR,
+                         detail="No 11 km forecast square here: see the district around it")
     return shapes
 
 
@@ -105,6 +113,33 @@ def alerts_this_week(forecast: pd.DataFrame) -> pd.DataFrame:
     alerts = summary[summary["level"].isin(["high", "medium"])].copy()
     alerts["order"] = alerts["level"].map({"high": 0, "medium": 1})
     return alerts.sort_values(["order", "high", "medium"], ascending=[True, False, False]).drop(columns="order")
+
+
+def district_counts(forecast: pd.DataFrame) -> dict:
+    """How many districts are at each level this week."""
+    levels = district_summary(forecast)["level"].value_counts()
+    return {level: int(levels.get(level, 0)) for level in RISK_ORDER}
+
+
+def change_text(now: int, before: int | None) -> str:
+    """'↑ 2 from last week', '↓ 3 from last week', 'No change from last week' ('' if unknown)."""
+    if before is None:
+        return ""
+    diff = now - before
+    if diff == 0:
+        return "No change from last week"
+    return f"{'↑' if diff > 0 else '↓'} {abs(diff):,} from last week"
+
+
+def national_weather(weather: pd.DataFrame) -> dict:
+    """Average over all districts of last week's weather (each district counts once)."""
+    return {column: float(weather[column].mean())
+            for column in ["hottest_c", "humidity_pct", "wind_max_kmh", "rain_mm"]}
+
+
+def part_of_day(hour: int) -> str:
+    """morning before 12:00, afternoon before 17:00, evening after (Zimbabwe time)."""
+    return "morning" if hour < 12 else "afternoon" if hour < 17 else "evening"
 
 
 def load_weather(which: str) -> pd.DataFrame:

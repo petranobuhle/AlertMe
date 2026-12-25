@@ -1,4 +1,4 @@
-"""Overview (Kumba): alert card, legend, district map, alerts, weather and satellite fires."""
+"""Dashboard (Home): sunset banner, number cards, district map, Shona alert, weather and satellite fires."""
 
 import html
 
@@ -15,71 +15,61 @@ week = info[which]
 forecast = logic.load_forecast(which)
 level = logic.district_level(forecast, me["district"])
 alert = logic.load_alert()
+alert_count = len(logic.alerts_this_week(forecast))
+week_text = logic.nice_week(week["week_start"], week["week_end"])
 
-ui.header("Overview", f"Veld fire risk forecast for {logic.nice_week(week['week_start'], week['week_end'])}", info)
+ui.phone_bar()
+ui.banner(me, forecast, alert, alert_count)
+ui.week_row(info)
+ui.stat_cards(forecast, week)
 
-left, right = st.columns([1, 2], gap="medium")
+left, right = st.columns([3, 2], gap="medium")
 
-with left:
-    with st.container(key="alertcard"):
-        st.markdown(f"### ⚠️ {html.escape(logic.fill_text(alert, 'card_title', me['district'], level))}")
-        st.markdown(logic.fill_text(alert, "card_text", me["district"], level))
-        st.markdown(f"**{me['district']}: {logic.RISK_LABELS.get(level, 'unknown')} risk**  \n"
-                    f"{logic.nice_week(week['week_start'], week['week_end'])}")
-        st.page_link("page_map.py", label=logic.fill_text(alert, "button", me["district"], level),
-                     icon=":material/arrow_forward:")
-
-    with ui.card("legend"):
-        ui.card_title("Fire risk (7-day forecast)")
-        st.markdown(
-            "<div class='am-legend' style='display:flex;flex-direction:column'>" + "".join(
-                f"<span><i style='background:{logic.RISK_HEX[lvl]}'></i>{logic.RISK_LABELS[lvl]}</span>"
-                for lvl in logic.RISK_ORDER) + "</div>",
-            unsafe_allow_html=True,
-        )
-        st.page_link("page_more.py", label="About the risk levels", icon=":material/arrow_forward:")
+with left, ui.card("map"):
+    head, link = st.columns([3, 1], vertical_alignment="center")
+    with head:
+        ui.card_title("Veld Fire Risk Map")
+        st.caption(f"7-day forecast ({week_text})")
+    link.page_link("page_map.py", label="View full map", icon=":material/open_in_full:")
+    ui.district_map(forecast, height=420)
+    ui.legend()
 
 with right:
-    with ui.card("map"):
-        ui.district_map(forecast, height=440)
-        ui.legend()
+    with st.container(key="alertcard"):  # red Shona alert card (text from app/content/alert_sn.toml)
+        st.markdown(f"### ⚠️ {html.escape(logic.fill_text(alert, 'card_title', me['district'], level))}")
+        st.markdown(logic.fill_text(alert, "card_text", me["district"], level))
+        st.markdown(f"**{me['district']}** ({week_text}): {ui.pill(level)} "
+                    f"{html.escape(logic.RISK_WORDS[level])}", unsafe_allow_html=True)
+        st.page_link("page_map.py", label=logic.fill_text(alert, "button", me["district"], level),
+                     icon=":material/map:")
+    ui.phone_tiles()
 
-col1, col2, col3 = st.columns(3, gap="medium")
+    with ui.card("weather"):
+        weather = logic.load_weather(which)
+        national = logic.national_weather(weather)
+        ui.card_title("Weather & Fire Conditions", "national average, last week")
+        st.markdown(  # one row, also on phones
+            "<div class='am-weather'>"
+            f"<div>☀️ <b>{national['hottest_c']:.0f}°C</b><small>Hottest day</small></div>"
+            f"<div>💨 <b>{national['wind_max_kmh']:.0f} km/h</b><small>Wind</small></div>"
+            f"<div>💧 <b>{national['humidity_pct']:.0f}%</b><small>Humidity</small></div></div>",
+            unsafe_allow_html=True)
+        mine = weather[weather["district"] == me["district"]]
+        if not mine.empty:
+            w = mine.iloc[0]
+            st.markdown(f"<span class='am-muted'>{html.escape(me['district'])}: hottest {w['hottest_c']:.0f}°C, "
+                        f"wind {w['wind_max_kmh']:.0f} km/h, humidity {w['humidity_pct']:.0f}%, "
+                        f"rain {w['rain_mm']:.0f} mm</span>", unsafe_allow_html=True)
+        st.caption(f"NASA POWER, {logic.nice_week(week['weather_start'], week['weather_end'])}")
 
-with col1, ui.card("recent"):
-    ui.card_title("Alerts this week")
-    alerts = logic.alerts_this_week(forecast)
-    if alerts.empty:
-        st.markdown("<span class='am-muted'>No district has high or medium risk this week.</span>",
-                    unsafe_allow_html=True)
-    else:
-        st.markdown("".join(
-            f"<div class='am-row'><span>{html.escape(row.district)}<br/>"
-            f"<span class='am-muted'>{html.escape(row.province)}</span></span>{ui.pill(row.level)}</div>"
-            for row in alerts.head(4).itertuples()), unsafe_allow_html=True)
-    st.page_link("page_alerts.py", label=f"View all ({len(alerts)})", icon=":material/arrow_forward:")
-
-with col2, ui.card("weather"):
-    weather = logic.load_weather(which).set_index("district")
-    ui.card_title("Weather last week", me["district"])
-    if me["district"] in weather.index:
-        w = weather.loc[me["district"]]
-        st.markdown(f"<div class='am-muted'>Hottest day</div><div class='am-big'>{w['hottest_c']:.0f}°C</div>",
-                    unsafe_allow_html=True)
-        a, b, c = st.columns(3)
-        a.metric("Humidity", f"{w['humidity_pct']:.0f}%")
-        b.metric("Wind", f"{w['wind_max_kmh']:.0f} km/h")
-        c.metric("Rain", f"{w['rain_mm']:.0f} mm")
-    st.caption(f"NASA POWER, {logic.nice_week(week['weather_start'], week['weather_end'])}")
-    st.page_link("page_weather.py", label="All districts", icon=":material/arrow_forward:")
-
-with col3, ui.card("fires"):
-    fires = logic.fires_last_week(forecast)
-    ui.card_title("Fires seen by satellite", "last week")
-    a, b = st.columns(2)
-    a.metric("Fires detected", f"{fires['fires']:,}")
-    b.metric("Squares burned", f"{fires['squares']:,}")
-    mine = int(fires["by_district"].get(me["district"], 0))
-    st.markdown(f"In **{me['district']}**: {mine:,} fire{'s' if mine != 1 else ''}")
-    st.caption(f"NASA FIRMS, {logic.nice_week(week['fires_start'], week['fires_end'])}")
-    st.page_link("page_fires.py", label="See fires by district", icon=":material/arrow_forward:")
+    with ui.card("fires"):
+        fires = logic.fires_last_week(forecast)
+        previous = (week.get("previous_week") or {}).get("fires")
+        ui.card_title("Recent Satellite Fires", "last week")
+        st.markdown(f"<span class='am-big'>{fires['fires']:,}</span> fires detected in "
+                    f"**{fires['squares']:,}** squares of about 11 km", unsafe_allow_html=True)
+        change = logic.change_text(fires["fires"], previous)
+        if change:
+            st.caption(change)
+        st.caption(f"NASA FIRMS, {logic.nice_week(week['fires_start'], week['fires_end'])}")
+        st.page_link("page_fires.py", label="Fires by district", icon=":material/arrow_forward:")

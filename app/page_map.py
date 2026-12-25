@@ -1,4 +1,4 @@
-"""Fire Risk Map (Mepu): district colours, or the 11 km squares for more detail."""
+"""Risk Map: district colours, or the 11 km squares for more detail."""
 
 import streamlit as st
 

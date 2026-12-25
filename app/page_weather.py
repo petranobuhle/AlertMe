@@ -1,4 +1,4 @@
-"""Weather (Mamiro): last week's weather per district, the same days the forecast used."""
+"""Weather: last week's weather per district, the same days the forecast used."""
 
 import streamlit as st
 

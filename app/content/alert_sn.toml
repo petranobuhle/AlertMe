@@ -31,3 +31,11 @@ Uyu mucherechedzo chete. Musachishandise kusarudza nguva yekupisa.
 high = "Yakakwira"
 medium = "Pakati nepakati"
 low = "Yakadzikira"
+
+# --- Greeting in the phone banner ----------------------------------------------------------
+# New Shona for the new design. Please check it.
+[greeting]
+morning = "Mangwanani!"
+afternoon = "Masikati!"
+evening = "Manheru!"
+subtitle = "Ona mamiriro emoto wesango kuZimbabwe."

@@ -23,6 +23,8 @@ import argparse
 import json
 from datetime import date as Date
 
+import sys
+
 import numpy as np
 import pandas as pd
 
@@ -38,6 +40,8 @@ LIVE_WEATHER_DIR = PROJECT_DIR / "data" / "raw" / "live" / "weather"
 DISTRICT_SHAPES = PROJECT_DIR / "data" / "raw" / "zimbabwe_adm2_simple.geojson"
 
 APP_DATA = PROJECT_DIR / "app" / "data"
+sys.path.insert(0, str(PROJECT_DIR / "app"))
+from app_logic import district_summary  # noqa: E402  (same district rule as the website)
 EXAMPLE_DATE = "2026-09-14"
 
 
@@ -66,11 +70,27 @@ def export(date: str, name: str, bundle: dict) -> dict:
     print(f"  {path.relative_to(PROJECT_DIR)}: week of {date}, {len(small):,} squares, "
           f"high {counts.get('high', 0):,}, medium {counts.get('medium', 0):,} ({path.stat().st_size / 1000:.0f} KB)")
     weather_days = export_weather(forecast, week_start, name)
+    previous = previous_week(week_start, bundle)
     day = pd.Timedelta(days=1)
     return {"file": path.name, "week_start": str(week_start.date()),
             "week_end": str((week_start + 6 * day).date()),
             "fires_start": str((week_start - 7 * day).date()), "fires_end": str((week_start - day).date()),
-            "weather_start": str(weather_days[0].date()), "weather_end": str(weather_days[-1].date())}
+            "weather_start": str(weather_days[0].date()), "weather_end": str(weather_days[-1].date()),
+            "previous_week": previous}
+
+
+def previous_week(week_start: pd.Timestamp, bundle: dict) -> dict | None:
+    """Districts at each level and satellite fires one week earlier, for the "from last week" numbers."""
+    path = FORECAST_DIR / f"forecast_{(week_start - pd.Timedelta(days=7)).date()}.csv"
+    if not path.exists():
+        print(f"  (no forecast for the week before {week_start.date()}: no 'from last week' numbers)")
+        return None
+    before = pd.read_csv(path, keep_default_na=False)
+    before["risk"] = risk_levels(before["fire_probability"], bundle["alert_cutoff"], bundle["watch_cutoff"])
+    levels = district_summary(before)["level"].value_counts()
+    return {"week_start": str(before["week_start"].iloc[0]),
+            "districts": {level: int(levels.get(level, 0)) for level in ["high", "medium", "low"]},
+            "fires": int(before["fires_7d"].sum())}
 
 
 def export_weather(forecast: pd.DataFrame, week_start: pd.Timestamp, name: str) -> pd.DatetimeIndex:

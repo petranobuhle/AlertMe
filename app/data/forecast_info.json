@@ -6,7 +6,16 @@
     "fires_start": "2026-12-14",
     "fires_end": "2026-12-20",
     "weather_start": "2026-12-12",
-    "weather_end": "2026-12-18"
+    "weather_end": "2026-12-18",
+    "previous_week": {
+      "week_start": "2026-12-14",
+      "districts": {
+        "high": 1,
+        "medium": 2,
+        "low": 66
+      },
+      "fires": 336
+    }
   },
   "example": {
     "file": "forecast_example.csv",
@@ -16,6 +25,15 @@
     "fires_end": "2026-09-13",
     "weather_start": "2026-09-05",
     "weather_end": "2026-09-11",
+    "previous_week": {
+      "week_start": "2026-09-07",
+      "districts": {
+        "high": 52,
+        "medium": 5,
+        "low": 12
+      },
+      "fires": 5380
+    },
     "label": "Example from fire season"
   },
   "model": "RF old features",
@@ -28,5 +46,5 @@
     "fires_caught_%": 60.8,
     "watch_correct_%": 29.0
   },
-  "generated": "2026-12-23"
+  "generated": "2026-12-25"
 }

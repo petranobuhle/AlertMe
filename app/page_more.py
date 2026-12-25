@@ -1,4 +1,4 @@
-"""About (Zvimwe): links for phones, how accurate the forecast is, data sources, sign out."""
+"""About (More on phones): links for phones, how accurate the forecast is, data sources, sign out."""
 
 import streamlit as st
 

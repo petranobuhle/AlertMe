@@ -110,6 +110,54 @@ def test_nice_dates():
     assert logic.nice_date("2026-12-23") == "23 Dec 2026"
 
 
+def test_risk_words_and_never_safer_to_burn():
+    assert logic.RISK_WORDS["low"] == "Low risk: still follow the fire rules"
+    assert set(logic.RISK_WORDS) == set(logic.RISK_HEX) == set(logic.RISK_ORDER)
+    for path in list(APP.rglob("*.py")) + list(APP.rglob("*.toml")) + list(APP.rglob("*.md")):
+        assert "safer to burn" not in path.read_text(encoding="utf-8").lower(), path
+
+
+def test_design_numbers_and_features_were_not_copied():
+    # the design picture's made-up dates, numbers and features we have no data for
+    copied = ["26 Dec", "1 Jan", "Last 24 hours", "Report a Fire", "Teerera", "32°C", "Good morning, Farmer",
+              "+5 from yesterday", "7-Day Fire Risk Forecast"]
+    for path in list(APP.rglob("*.py")) + list(APP.rglob("*.toml")):
+        text = path.read_text(encoding="utf-8")
+        assert not [c for c in copied if c in text], path
+
+
+def test_only_our_own_small_pictures():
+    import app_ui
+    assert not [p for p in APP.rglob("*") if p.suffix.lower() in {".png", ".jpg", ".jpeg", ".webp", ".gif"}]
+    assert len(app_ui.BANNER_SVG.encode()) < 4000  # small drawing, fast on slow phones
+    for path in APP.rglob("*.py"):
+        assert not re.search(r"https?://\S+\.(png|jpe?g|webp|gif)", path.read_text(encoding="utf-8")), path
+
+
+def test_district_counts_and_change_from_last_week():
+    counts = logic.district_counts(logic.load_forecast("latest"))
+    assert sum(counts.values()) == len(logic.load_districts())
+    assert logic.change_text(3, 1) == "\u2191 2 from last week"
+    assert logic.change_text(1, 4) == "\u2193 3 from last week"
+    assert logic.change_text(5, 5) == "No change from last week"
+    assert logic.change_text(5, None) == ""
+    previous = logic.load_info()["latest"]["previous_week"]
+    assert previous["week_start"] == "2026-12-14" and sum(previous["districts"].values()) == sum(counts.values())
+
+
+def test_greeting_by_time_of_day_and_shona_greetings_exist():
+    assert [logic.part_of_day(h) for h in (6, 11, 12, 16, 17, 22)] == [
+        "morning", "morning", "afternoon", "afternoon", "evening", "evening"]
+    greeting = logic.load_alert()["greeting"]
+    assert all(greeting[part] for part in ["morning", "afternoon", "evening", "subtitle"])
+
+
+def test_national_weather_is_the_district_average():
+    weather = pd.DataFrame({"district": ["A", "B"], "hottest_c": [30, 40], "humidity_pct": [20, 40],
+                            "wind_max_kmh": [10, 20], "rain_mm": [0, 4]})
+    assert logic.national_weather(weather) == {"hottest_c": 35, "humidity_pct": 30, "wind_max_kmh": 15, "rain_mm": 2}
+
+
 # --- alert text ----------------------------------------------------------------------------------
 
 
@@ -323,6 +371,17 @@ def test_every_page_works_and_starts_with_the_notice():
             assert at.error[0].value.strip("* ") == logic.NOTICE, page
             example_label = any("Example from fire season" in w.value for w in at.warning)
             assert example_label == (week == "example"), (week, page)
+
+
+def test_dashboard_shows_words_next_to_colours_and_district_search():
+    at = sign_in(public_app())
+    html_parts = " ".join(m.value for m in at.markdown)
+    for level in logic.RISK_ORDER:  # legend: each colour followed by its words
+        assert f"background:{logic.RISK_HEX[level]}'></i>{logic.RISK_WORDS[level]}" in html_parts, level
+    at.selectbox(key="district_search").set_value("Chimanimani").run()
+    assert not at.exception
+    level = logic.district_level(logic.load_forecast("latest"), "Chimanimani")
+    assert any("Chimanimani" in m.value and logic.RISK_WORDS[level] in m.value for m in at.markdown)
 
 
 def test_full_tester_journey_saves_only_known_columns():
