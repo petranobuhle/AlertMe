@@ -7,3 +7,6 @@ models/
 data/forecasts/
 .streamlit/secrets.toml
 secrets.toml
+
+# Design picture: kept on this computer only
+Designer.png
