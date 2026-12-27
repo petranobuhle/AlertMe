@@ -1,4 +1,4 @@
-"""Dashboard (Home): sunset banner, number cards, district map, Shona alert, weather and satellite fires."""
+"""Overview (Home): green banner, number cards, district map, Shona alert, weather and satellite fires."""
 
 import html
 
@@ -36,7 +36,9 @@ with left, ui.card("map"):
 
 with right:
     with st.container(key="alertcard"):  # red Shona alert card (text from app/content/alert_sn.toml)
-        st.markdown(f"### ⚠️ {html.escape(logic.fill_text(alert, 'card_title', me['district'], level))}")
+        st.markdown(f"<h3>{ui.icon('warning', 24)} "
+                    f"{html.escape(logic.fill_text(alert, 'card_title', me['district'], level))}</h3>",
+                    unsafe_allow_html=True)
         st.markdown(logic.fill_text(alert, "card_text", me["district"], level))
         st.markdown(f"**{me['district']}** ({week_text}): {ui.pill(level)} "
                     f"{html.escape(logic.RISK_WORDS[level])}", unsafe_allow_html=True)
@@ -50,9 +52,10 @@ with right:
         ui.card_title("Weather & Fire Conditions", "national average, last week")
         st.markdown(  # one row, also on phones
             "<div class='am-weather'>"
-            f"<div>☀️ <b>{national['hottest_c']:.0f}°C</b><small>Hottest day</small></div>"
-            f"<div>💨 <b>{national['wind_max_kmh']:.0f} km/h</b><small>Wind</small></div>"
-            f"<div>💧 <b>{national['humidity_pct']:.0f}%</b><small>Humidity</small></div></div>",
+            f"<div><b>{ui.icon('sun', 22, ui.BUTTON)}{national['hottest_c']:.0f}°C</b><small>Hottest day</small></div>"
+            f"<div><b>{ui.icon('wind', 22, ui.GREEN_2)}{national['wind_max_kmh']:.0f} km/h</b><small>Wind</small></div>"
+            f"<div><b>{ui.icon('drop', 22, ui.GREEN_2)}{national['humidity_pct']:.0f}%</b>"
+            "<small>Humidity</small></div></div>",
             unsafe_allow_html=True)
         mine = weather[weather["district"] == me["district"]]
         if not mine.empty:

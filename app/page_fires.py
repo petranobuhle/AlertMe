@@ -1,4 +1,4 @@
-"""Satellite Fires: fires NASA satellites saw last week, by district."""
+"""Fire Detections: fires NASA satellites saw last week, by district."""
 
 import streamlit as st
 
@@ -13,7 +13,7 @@ week = info[which]
 forecast = logic.load_forecast(which)
 fires = logic.fires_last_week(forecast)
 
-ui.header("Satellite Fires", f"Fires seen {logic.nice_week(week['fires_start'], week['fires_end'])}", info)
+ui.header("Fire Detections", f"Fires seen {logic.nice_week(week['fires_start'], week['fires_end'])}", info)
 
 with ui.card("firecount"):
     a, b, c = st.columns(3)

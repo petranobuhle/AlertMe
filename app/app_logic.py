@@ -27,8 +27,10 @@ RISK_WORDS = {
     "medium": "Medium: be careful",
     "low": "Low risk: still follow the fire rules",
 }
-RISK_HEX = {"high": "#d7301f", "medium": "#f08a24", "low": "#8db255"}
-RISK_COLOURS = {"high": [215, 48, 31, 215], "medium": [240, 138, 36, 205], "low": [141, 178, 85, 150]}
+# Deep red, amber, natural green. Our model has 3 tested levels, so there is no "very high".
+RISK_HEX = {"high": "#C83D32", "medium": "#F4C542", "low": "#75A843"}
+RISK_TEXT = {"high": "#ffffff", "medium": "#3b2f00", "low": "#17260c"}  # readable text on each colour
+RISK_COLOURS = {"high": [200, 61, 50, 220], "medium": [244, 197, 66, 215], "low": [117, 168, 67, 165]}
 TOWN_COLOUR = [200, 200, 195, 140]  # town areas too small to hold an 11 km forecast square
 DISTRICT_SHARE = 0.10  # district level: high if >= 10% of its squares are high; medium if >= 10% high+medium
 

@@ -3,15 +3,15 @@
 A mobile-friendly Streamlit website for testing AlertMe with farmers, AGRITEX and EMA officers.
 
 **Public side**: test notice on every page, then sign-in (name, role, district, consent; no password).
-After sign-in: a near-black sidebar on computers, a red top bar and a bottom menu on phones, and these pages:
+After sign-in: a forest-green sidebar on computers, a green top bar and a bottom menu on phones, and these pages:
 
 | File | Page | What it shows |
 |---|---|---|
-| `page_overview.py` | Dashboard (Home) | sunset banner with greeting and district search, number cards, district map, red Shona alert card, weather and satellite fires |
+| `page_overview.py` | Overview (Home) | green banner with greeting and district search, number cards, district map, red Shona alert card, weather and satellite fires |
 | `page_map.py` | Risk Map (Map) | district colours, or the 11 km squares |
 | `page_alerts.py` | Alerts | full Shona alert for your district, every district on alert |
 | `page_weather.py` | Weather | last week's weather per district (NASA POWER) |
-| `page_fires.py` | Satellite Fires | fires NASA satellites saw last week |
+| `page_fires.py` | Fire Detections | fires NASA satellites saw last week |
 | `page_feedback.py` | Feedback | understood? change how you clear land? confusing? rating 1-5 |
 | `page_more.py` | About (More) | accuracy, data sources, sign out, Team login |
 

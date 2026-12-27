@@ -129,9 +129,45 @@ def test_design_numbers_and_features_were_not_copied():
 def test_only_our_own_small_pictures():
     import app_ui
     assert not [p for p in APP.rglob("*") if p.suffix.lower() in {".png", ".jpg", ".jpeg", ".webp", ".gif"}]
-    assert len(app_ui.BANNER_SVG.encode()) < 4000  # small drawing, fast on slow phones
+    assert len(app_ui.CSS.encode()) < 20_000  # no pictures hidden inside the style sheet
     for path in APP.rglob("*.py"):
         assert not re.search(r"https?://\S+\.(png|jpe?g|webp|gif)", path.read_text(encoding="utf-8")), path
+
+
+def test_no_emojis_in_the_website():
+    emoji = re.compile("[\U0001F300-\U0001FAFF\u2600-\u27BF\uFE0F]")
+    for path in list(APP.rglob("*.py")) + list(APP.rglob("*.toml")):
+        lines = [n for n, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1) if emoji.search(line)]
+        assert not lines, (path, lines)
+
+
+def _contrast(a: str, b: str) -> float:
+    def lum(hex_colour):
+        channels = [int(hex_colour.lstrip("#")[i:i + 2], 16) / 255 for i in (0, 2, 4)]
+        r, g, b = [c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4 for c in channels]
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b
+    light, dark = sorted([lum(a), lum(b)], reverse=True)
+    return (light + 0.05) / (dark + 0.05)
+
+
+def test_colours_are_readable():
+    import app_ui
+    assert _contrast("#ffffff", app_ui.BUTTON) >= 4.5  # white text on burnt-orange buttons
+    assert _contrast("#ffffff", app_ui.FOREST) >= 4.5  # menu text
+    assert _contrast("#ffffff", app_ui.GREEN_2) >= 4.5  # active menu item
+    assert _contrast(app_ui.INK, app_ui.PAGE) >= 4.5
+    assert _contrast(app_ui.MUTED, app_ui.PAGE) >= 4.5
+    for level in logic.RISK_ORDER:  # risk pills: text on its risk colour
+        assert _contrast(logic.RISK_TEXT[level], logic.RISK_HEX[level]) >= 4.5, level
+
+
+def test_every_menu_item_opens_a_real_page():
+    import app_ui
+    for file, label, phone, _icon in app_ui.NAV:
+        assert (APP / file).exists(), file
+    labels = [label for _f, label, _p, _i in app_ui.NAV]
+    assert len(labels) == len(set(labels))  # the router finds the current page by its label
+    assert [p for *_x, p, _i in app_ui.NAV if p] == ["Home", "Map", "Alerts", "More"]
 
 
 def test_district_counts_and_change_from_last_week():

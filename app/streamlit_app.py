@@ -12,11 +12,12 @@ import app_logic as logic
 import app_ui as ui
 from app_common import save, storage
 
-st.set_page_config(page_title="AlertMe: veld fire alerts (test)", page_icon="🔥", layout="wide")
+st.set_page_config(page_title="AlertMe: veld fire alerts (test)", page_icon=":material/local_fire_department:",
+                   layout="wide")
 
 PUBLIC = [st.Page(file, title=label, icon=icon, default=(file == "page_overview.py"))
           for file, label, _shona, icon in ui.NAV]
-DASHBOARD = st.Page("page_dashboard.py", title="Team dashboard", icon="🔒", url_path="dashboard")
+DASHBOARD = st.Page("page_dashboard.py", title="Team dashboard", icon=":material/lock:", url_path="dashboard")
 page = st.navigation(PUBLIC + [DASHBOARD], position="hidden")  # our own menus replace Streamlit's
 
 if page.url_path == DASHBOARD.url_path:  # private side: its own password check, no tester sign-in
@@ -27,7 +28,7 @@ ui.apply_style()
 ui.notice()  # (5) always first
 
 if not storage().saves_permanently:
-    st.info("Running without a database: answers are not saved (local test mode).", icon="ℹ️")
+    st.info("Running without a database: answers are not saved (local test mode).", icon=":material/info:")
 
 if not st.session_state.get("visit_logged"):  # count one visit per browser session
     st.session_state.visit_logged = save("visits", {"page": "public"})

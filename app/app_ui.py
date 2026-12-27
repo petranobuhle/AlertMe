@@ -3,13 +3,12 @@
 Every public page uses these, so they all look the same. The pages themselves (page_*.py)
 only decide *what* to show.
 
-Pictures: the sunset banner is a small drawing made in code below (SVG, under 3 KB), so we own it
-and it loads fast on slow phones. No photos are used.
+Pictures: no photos yet, and no emojis. Icons are tiny line drawings made in code below (our own,
+no licence needed, nothing to download on slow phones).
 """
 
 import html
 from datetime import datetime
-from urllib.parse import quote
 from zoneinfo import ZoneInfo
 
 import pydeck as pdk
@@ -18,139 +17,155 @@ import streamlit as st
 import app_logic as logic
 from app_common import privacy_salt, save
 
-INK = "#1b1615"  # near-black sidebar
-RED = "#9b1c1c"  # buttons, active menu item, phone header
-RED_SOFT = "#fbecea"  # Shona alert card background
-PAGE = "#f3f1ee"
+# --- design system: every colour the website uses ---------------------------------------------
+FOREST = "#153B2D"  # menus, top banner, phone bar
+GREEN_2 = "#286348"  # active menu item, sidebar box
+PAGE = "#F4F2EA"  # warm off-white page background
+INK = "#23262A"  # dark charcoal text
+MUTED = "#5f625f"  # small grey text (readable on white and off-white)
+LINE = "#e4e0d5"  # card borders
+ORANGE = "#E78A32"  # highlights: logo flame, active-item marker
+BUTTON = "#B3541E"  # burnt orange for buttons: darker than ORANGE so white text is readable
+RED = logic.RISK_HEX["high"]  # deep red: high risk and the alert card
+RED_SOFT = "#fbeae7"  # alert card background
+RADIUS = "10px"
 
 # Pages in the menu: (file, label in the sidebar, label in the phone menu or None, icon)
 NAV = [
-    ("page_overview.py", "Dashboard", "Home", ":material/home:"),
+    ("page_overview.py", "Overview", "Home", ":material/home:"),
     ("page_map.py", "Risk Map", "Map", ":material/map:"),
     ("page_alerts.py", "Alerts", "Alerts", ":material/notifications:"),
     ("page_weather.py", "Weather", None, ":material/partly_cloudy_day:"),
-    ("page_fires.py", "Satellite Fires", None, ":material/local_fire_department:"),
+    ("page_fires.py", "Fire Detections", None, ":material/local_fire_department:"),
     ("page_feedback.py", "Feedback", None, ":material/rate_review:"),
     ("page_more.py", "About", "More", ":material/menu:"),
 ]
 
-# Sunset over hills with acacia trees, drawn in code (our own drawing, no licence needed).
-_ACACIA = ("<g fill='#1d1210'><path d='M{x} 300 l4-96 h5 l4 96z'/>"
-           "<ellipse cx='{cx}' cy='{cy}' rx='{rx}' ry='11'/><ellipse cx='{cx2}' cy='{cy2}' rx='{rx2}' ry='8'/></g>")
-BANNER_SVG = (
-    "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 300' preserveAspectRatio='xMidYMid slice'>"
-    "<defs><linearGradient id='s' x1='0' y1='0' x2='0' y2='1'>"
-    "<stop offset='0' stop-color='#3a2135'/><stop offset='.45' stop-color='#a8402c'/>"
-    "<stop offset='.8' stop-color='#ec9a45'/><stop offset='1' stop-color='#f6c26b'/></linearGradient>"
-    "<linearGradient id='d' x1='0' y1='0' x2='1' y2='0'>"
-    "<stop offset='0' stop-color='#000' stop-opacity='.55'/><stop offset='.6' stop-color='#000' stop-opacity='0'/>"
-    "</linearGradient></defs>"
-    "<rect width='1200' height='300' fill='url(#s)'/>"
-    "<circle cx='860' cy='205' r='46' fill='#ffd88a' opacity='.9'/>"
-    "<path d='M0 225 Q160 170 330 210 T700 200 T1200 190 V300 H0z' fill='#5a2a22' opacity='.75'/>"
-    "<path d='M0 255 Q220 225 480 250 T1200 240 V300 H0z' fill='#2b1714'/>"
-    + _ACACIA.format(x=700, cx=707, cy=204, rx=50, cx2=690, cy2=193, rx2=28)
-    + _ACACIA.format(x=1010, cx=1017, cy=198, rx=60, cx2=1038, cy2=187, rx2=32)
-    + _ACACIA.format(x=140, cx=147, cy=210, rx=38, cx2=162, cy2=200, rx2=22)
-    + "<rect width='1200' height='300' fill='url(#d)'/></svg>"
-)
-BANNER_URL = "data:image/svg+xml;utf8," + quote(BANNER_SVG)
+# Line icons (24 x 24), drawn for AlertMe.
+_ICON_PATHS = {
+    "flame": "<path d='M12 3c.6 3.6 5 5.6 5 10.5a5 5 0 0 1-10 0c0-2.6 1.4-4 2.4-5.6.9 1.3 1.6 2.3 1.6 3.9"
+             " 1.5-1.8 1.5-5 1-8.8z'/>",
+    "warning": "<path d='M12 3.5 2.5 20h19z'/><path d='M12 10v4.5M12 17.2v.3'/>",
+    "leaf": "<path d='M5 19c0-8.5 5.5-14 15-14 0 9-5.5 14-14.5 14'/><path d='M5 19l7.5-7.5'/>",
+    "satellite": "<path d='M4 9.5a10.5 10.5 0 0 0 10.5 10.5z'/><path d='M9 15l4.5-4.5'/><circle cx='14.5' cy='9.5' r='1.3'/>"
+                 "<path d='M16.5 4.5a3.5 3.5 0 0 1 3 3M16 1.8a6.5 6.5 0 0 1 6.2 6.2'/>",
+    "bell": "<path d='M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15z'/><path d='M10 20.5h4'/>",
+    "sun": "<circle cx='12' cy='12' r='4'/><path d='M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4"
+           "M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4'/>",
+    "wind": "<path d='M3 9h11a3 3 0 1 0-3-3M3 13h15a3 3 0 1 1-3 3M3 17h7'/>",
+    "drop": "<path d='M12 3s6 6.8 6 11a6 6 0 0 1-12 0c0-4.2 6-11 6-11z'/>",
+    "rain": "<path d='M7 15a4 4 0 0 1 .5-8 5.5 5.5 0 0 1 10.5 1.5A3.3 3.3 0 0 1 17.5 15z'/>"
+            "<path d='M9 18l-1 2.5M13 18l-1 2.5M17 18l-1 2.5'/>",
+}
+
+
+def icon(name: str, size: int = 20, colour: str = "currentColor") -> str:
+    """One of our line icons as inline SVG (for use inside HTML)."""
+    return (f"<svg class='am-icon' width='{size}' height='{size}' viewBox='0 0 24 24' fill='none' "
+            f"stroke='{colour}' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round' "
+            f"aria-hidden='true'>{_ICON_PATHS[name]}</svg>")
+
 
 CSS = f"""
 <style>
-/* page background and width */
-.stApp {{ background: {PAGE}; }}
-.block-container {{ padding-top: 1.2rem; max-width: 1220px; }}
+/* page background, width and type */
+.stApp {{ background: {PAGE}; color: {INK}; }}
+.block-container {{ padding-top: 1.2rem; max-width: 1240px; }}
 header[data-testid="stHeader"] {{ background: transparent; }}
+h1, h2, h3 {{ color: {INK}; font-weight: 700; letter-spacing: -0.01em; }}
+.block-container h2 {{ font-size: 1.65rem; }}
+.am-icon {{ vertical-align: -0.2em; flex-shrink: 0; }}
 
-/* buttons: dark red */
+/* buttons: burnt orange */
 .stButton button[kind="primary"], [data-testid="stFormSubmitButton"] button {{
-  background: {RED}; border-color: {RED}; color: #fff; border-radius: 10px; }}
+  background: {BUTTON}; border-color: {BUTTON}; color: #fff; border-radius: 8px; font-weight: 600; }}
+.stButton button[kind="primary"]:hover, [data-testid="stFormSubmitButton"] button:hover {{
+  background: #9a4717; border-color: #9a4717; color: #fff; }}
 
-/* near-black sidebar */
-section[data-testid="stSidebar"] {{ background: {INK}; }}
-section[data-testid="stSidebar"] * {{ color: #f1ecea; }}
-section[data-testid="stSidebar"] [data-testid="stPageLink"] a {{ border-radius: 10px; padding: 0.5rem 0.8rem; }}
-section[data-testid="stSidebar"] [data-testid="stPageLink"] a:hover {{ background: #2c2422; }}
-.am-active {{ background: {RED}; border-radius: 10px; padding: 0.6rem 0.9rem; margin: 0 0 0.25rem 0;
-             font-weight: 600; display: flex; gap: .6rem; align-items: center; }}
-.am-badge {{ background: #e0402b; color: #fff !important; border-radius: 999px; padding: 0 .45rem;
+/* deep forest-green sidebar */
+section[data-testid="stSidebar"] {{ background: {FOREST}; }}
+section[data-testid="stSidebar"] * {{ color: #eef2ee; }}
+section[data-testid="stSidebar"] [data-testid="stPageLink"] a {{ border-radius: 8px; padding: 0.5rem 0.8rem; }}
+section[data-testid="stSidebar"] [data-testid="stPageLink"] a:hover {{ background: rgba(255,255,255,.08); }}
+.am-active {{ background: {GREEN_2}; border-left: 3px solid {ORANGE}; border-radius: 8px; padding: 0.55rem 0.9rem;
+             margin: 0 0 0.25rem 0; font-weight: 600; display: flex; gap: .6rem; align-items: center; }}
+.am-badge {{ background: {BUTTON}; color: #fff !important; border-radius: 999px; padding: 0 .45rem;
             font-size: .75rem; margin-left: auto; }}
 
 /* "protect your farm" box in the sidebar */
-.st-key-protect {{ background: linear-gradient(160deg, #4a1d18, {RED}); border-radius: 14px;
-                   padding: 1rem 1rem .6rem 1rem; margin-top: 1.6rem; }}
-.st-key-protect b {{ font-size: 1.25rem; line-height: 1.2; display: block; }}
+.st-key-protect {{ background: {GREEN_2}; border-radius: {RADIUS}; padding: 1rem 1rem .6rem 1rem; margin-top: 1.6rem; }}
+.st-key-protect b {{ font-size: 1.1rem; line-height: 1.25; display: block; }}
 .st-key-protect [data-testid="stPageLink"] a {{ background: #fff; border-radius: 8px; display: inline-flex; }}
-.st-key-protect [data-testid="stPageLink"] a * {{ color: {INK} !important; font-weight: 600; }}
+.st-key-protect [data-testid="stPageLink"] a * {{ color: {FOREST} !important; font-weight: 600; }}
 
 /* logo */
 .am-logo {{ display: flex; align-items: center; gap: .55rem; margin: .2rem 0 1.4rem 0; }}
-.am-logo .flame {{ font-size: 2rem; line-height: 1; }}
-.am-logo b {{ font-size: 1.45rem; display: block; line-height: 1.1; }}
+.am-logo b {{ font-size: 1.4rem; display: block; line-height: 1.1; letter-spacing: -0.01em; }}
 .am-logo small {{ font-size: .75rem; opacity: .85; }}
 
 /* the person signed in, bottom of the sidebar */
 .am-user {{ display: flex; gap: .6rem; align-items: center; margin-top: 1.4rem; }}
-.am-avatar {{ width: 38px; height: 38px; border-radius: 50%; background: {RED}; color: #fff !important;
+.am-avatar {{ width: 38px; height: 38px; border-radius: 50%; background: {BUTTON}; color: #fff !important;
              display: inline-flex; align-items: center; justify-content: center; font-weight: 700; }}
-.am-user small {{ display: block; opacity: .75; font-size: .78rem; }}
+.am-user small {{ display: block; opacity: .8; font-size: .78rem; }}
 
 .st-key-card_signin {{ max-width: 640px; }}
 
-/* sunset banner with greeting and district search */
-.st-key-banner {{ background: #6b2a20 url("{BANNER_URL}") center / cover no-repeat; border-radius: 18px;
-                  padding: 1.4rem 1.6rem 1.1rem 1.6rem; color: #fff; }}
+/* forest-green top banner with greeting and district search */
+.st-key-banner {{ background: {FOREST}; border-radius: {RADIUS}; padding: 1.4rem 1.6rem 1.1rem 1.6rem; color: #fff; }}
 .st-key-banner * {{ color: #fff; }}
-.st-key-banner h1 {{ font-size: 1.9rem; margin: 0; padding: 0; }}
+.st-key-banner h1 {{ font-size: 1.8rem; margin: 0; padding: 0; color: #fff; }}
 .st-key-banner [data-testid="stSelectbox"] {{ max-width: 460px; }}
-.st-key-banner [data-baseweb="select"] > div {{ background: rgba(255,255,255,.95); border-radius: 10px; }}
-.st-key-banner [data-baseweb="select"] * {{ color: #222 !important; }}
+.st-key-banner [data-baseweb="select"] > div {{ background: #fff; border-radius: 8px; }}
+.st-key-banner [data-baseweb="select"] * {{ color: {INK} !important; }}
 .am-top {{ display: flex; justify-content: flex-end; gap: .6rem; align-items: center; }}
-.am-bell {{ background: rgba(255,255,255,.18); border-radius: 999px; padding: .25rem .7rem; font-size: .9rem; }}
-.am-found {{ background: rgba(255,255,255,.95); color: #222 !important; border-radius: 10px; padding: .35rem .7rem;
+.am-bell {{ background: rgba(255,255,255,.12); border-radius: 999px; padding: .25rem .7rem; font-size: .9rem;
+           display: inline-flex; gap: .35rem; align-items: center; }}
+.am-found {{ background: #fff; color: {INK} !important; border-radius: 8px; padding: .35rem .7rem;
             display: inline-block; font-size: .9rem; }}
-.am-found * {{ color: #222 !important; }}
+.am-found b, .am-found span:not(.am-pill) {{ color: {INK} !important; }}
 
 /* white cards */
-[class*="st-key-card"] {{ background: #fff; border: 1px solid #e9e5e1; border-radius: 16px;
-                          padding: 1.1rem 1.2rem; box-shadow: 0 1px 3px rgba(0,0,0,.05); }}
-.am-card-title {{ font-weight: 650; font-size: 1.1rem; margin-bottom: .3rem; }}
-.am-muted {{ color: #6f6a67; font-size: .85rem; }}
-.am-big {{ font-size: 2rem; font-weight: 600; line-height: 1.1; }}
+[class*="st-key-card"] {{ background: #fff; border: 1px solid {LINE}; border-radius: {RADIUS};
+                          padding: 1.1rem 1.2rem; box-shadow: 0 1px 2px rgba(21,59,45,.04); }}
+.am-card-title {{ font-weight: 700; font-size: 1.05rem; margin-bottom: .3rem; color: {INK}; }}
+.am-muted {{ color: {MUTED}; font-size: .85rem; }}
+.am-big {{ font-size: 2rem; font-weight: 700; line-height: 1.1; }}
 
 /* the 4 number cards: one row on computers, 2 x 2 on phones */
 .am-stats {{ display: grid; grid-template-columns: repeat(4, 1fr); gap: .8rem; margin: .2rem 0 .4rem 0; }}
-.am-stat {{ background: #fff; border: 1px solid #e9e5e1; border-radius: 16px; padding: .9rem 1rem;
+.am-stat {{ background: #fff; border: 1px solid {LINE}; border-radius: {RADIUS}; padding: .9rem 1rem;
            display: flex; gap: .75rem; align-items: center; }}
 .am-stat .icon {{ width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center;
-                 justify-content: center; font-size: 1.3rem; flex-shrink: 0; }}
-.am-stat .label {{ font-size: .82rem; color: #3d3836; font-weight: 600; }}
-.am-stat .num {{ font-size: 1.7rem; font-weight: 650; line-height: 1.15; }}
-.am-stat .chg {{ font-size: .76rem; color: #6f6a67; }}
+                 justify-content: center; flex-shrink: 0; }}
+.am-stat .label {{ font-size: .82rem; color: {INK}; font-weight: 600; }}
+.am-stat .num {{ font-size: 1.7rem; font-weight: 700; line-height: 1.15; }}
+.am-stat .chg {{ font-size: .76rem; color: {MUTED}; }}
 
 /* weather numbers in one row */
 .am-weather {{ display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; margin: .4rem 0; }}
-.am-weather b {{ font-size: 1.35rem; display: block; }}
-.am-weather small {{ color: #6f6a67; }}
+.am-weather b {{ font-size: 1.35rem; display: flex; gap: .35rem; align-items: center; white-space: nowrap; }}
+.am-weather small {{ color: {MUTED}; }}
 
 /* red Shona alert card */
-.st-key-alertcard {{ background: {RED_SOFT}; border: 1px solid #f2cfca; border-radius: 16px; padding: 1.2rem 1.3rem; }}
-.st-key-alertcard h3 {{ color: {RED}; margin: 0 0 .5rem 0; font-size: 1.3rem; }}
-.st-key-alertcard [data-testid="stPageLink"] a {{ background: {RED}; border-radius: 10px; padding: .45rem 1rem;
+.st-key-alertcard {{ background: {RED_SOFT}; border: 1px solid #f0c8c2; border-left: 4px solid {RED};
+                     border-radius: {RADIUS}; padding: 1.2rem 1.3rem; }}
+.st-key-alertcard h3 {{ color: {RED}; margin: 0 0 .5rem 0; font-size: 1.25rem; display: flex; gap: .45rem;
+                        align-items: center; }}
+.st-key-alertcard [data-testid="stPageLink"] a {{ background: {RED}; border-radius: 8px; padding: .45rem 1rem;
                                                  display: inline-flex; }}
 .st-key-alertcard [data-testid="stPageLink"] a * {{ color: #fff !important; font-weight: 600; }}
 
 /* legend: colour + words, always together */
 .am-legend span {{ display: inline-flex; align-items: center; gap: .4rem; margin: .15rem 1rem .15rem 0;
                   font-size: .88rem; }}
-.am-legend i {{ width: 14px; height: 14px; border-radius: 50%; display: inline-block; flex-shrink: 0; }}
+.am-legend i {{ width: 14px; height: 14px; border-radius: 3px; display: inline-block; flex-shrink: 0; }}
 
 /* lists */
 .am-row {{ display: flex; justify-content: space-between; align-items: center; padding: .55rem 0;
-          border-bottom: 1px solid #f0ebe7; font-size: .9rem; }}
+          border-bottom: 1px solid #efece4; font-size: .9rem; }}
 .am-row:last-child {{ border-bottom: none; }}
-.am-pill {{ border-radius: 6px; padding: .05rem .5rem; font-size: .75rem; font-weight: 600; }}
+.am-pill {{ border-radius: 5px; padding: .05rem .5rem; font-size: .75rem; font-weight: 700; }}
 
 /* phone-only parts: hidden on computers */
 .st-key-bottomnav, .st-key-phonetiles {{ display: none; }}
@@ -162,28 +177,30 @@ section[data-testid="stSidebar"] [data-testid="stPageLink"] a:hover {{ backgroun
   .block-container {{ padding: .8rem .8rem 6rem .8rem; }}
   .am-phone-only {{ display: block; }}
   .am-computer-only {{ display: none !important; }}
-  .am-phone-bar {{ background: {RED}; color: #fff; border-radius: 14px; padding: .55rem .9rem;
+  .am-phone-bar {{ background: {FOREST}; color: #fff; border-radius: {RADIUS}; padding: .55rem .9rem;
                   display: flex; justify-content: space-between; align-items: center; }}
   .am-phone-bar * {{ color: #fff !important; }}
   .am-phone-bar .am-logo {{ margin: 0; }}
   .st-key-banner {{ padding: 1.1rem 1rem .9rem 1rem; }}
-  .st-key-banner h1 {{ font-size: 1.5rem; }}
+  .st-key-banner h1 {{ font-size: 1.45rem; }}
   .am-stats {{ grid-template-columns: 1fr 1fr; gap: .55rem; }}
   .am-stat {{ padding: .7rem; gap: .5rem; }}
-  .am-stat .icon {{ width: 36px; height: 36px; font-size: 1.05rem; }}
+  .am-stat .icon {{ width: 36px; height: 36px; }}
   .am-stat .num {{ font-size: 1.4rem; }}
+  .am-weather b {{ font-size: 1.1rem; gap: .25rem; }}
   .st-key-phonetiles {{ display: grid; grid-template-columns: 1fr 1fr; gap: .55rem; }}
   .st-key-phonetiles > div {{ width: auto !important; }}
-  .st-key-phonetiles a {{ background: #fff; border: 1px solid #e9e5e1; border-radius: 14px; padding: .9rem .4rem !important;
+  .st-key-phonetiles a {{ background: #fff; border: 1px solid {LINE}; border-radius: {RADIUS}; padding: .9rem .4rem !important;
                           flex-direction: column; text-align: center; }}
   .st-key-phonetiles a * {{ color: {INK} !important; font-weight: 600; }}
-  .st-key-phonetiles a [data-testid="stIconMaterial"] {{ color: {RED} !important; font-size: 1.6rem; }}
+  .st-key-phonetiles a [data-testid="stIconMaterial"] {{ color: {BUTTON} !important; font-size: 1.6rem; }}
   .st-key-bottomnav {{ display: flex; flex-direction: row; justify-content: space-around; gap: 0;
                        position: fixed; left: 0; right: 0; bottom: 0; z-index: 1000;
-                       background: #fff; border-top: 1px solid #e9e5e1; padding: .35rem .3rem .6rem .3rem; }}
+                       background: #fff; border-top: 1px solid {LINE}; padding: .35rem .3rem .6rem .3rem; }}
   .st-key-bottomnav > div {{ width: auto !important; flex: 1 1 0; min-width: 0; }}
   .st-key-bottomnav a {{ flex-direction: column; text-align: center; padding: .2rem 0 !important; }}
-  .st-key-bottomnav a * {{ color: #4a4442 !important; font-size: .75rem !important; }}
+  .st-key-bottomnav a * {{ color: {INK} !important; font-size: .75rem !important; }}
+  .st-key-bottomnav a [data-testid="stIconMaterial"] {{ color: {FOREST} !important; }}
 }}
 </style>
 """
@@ -195,10 +212,10 @@ def apply_style() -> None:
 
 def notice() -> None:
     """The required test notice. Always the first thing on every page."""
-    st.error(f"**{logic.NOTICE}**", icon="⚠️")
+    st.error(f"**{logic.NOTICE}**", icon=":material/warning:")
 
 
-LOGO_HTML = ("<div class='am-logo'><span class='flame'>🔥</span>"
+LOGO_HTML = (f"<div class='am-logo'>{icon('flame', 30, ORANGE)}"
              "<div><b>AlertMe</b><small>Zimbabwe Veld Fire Risk</small></div></div>")
 
 
@@ -235,7 +252,7 @@ def example_banner(info: dict) -> None:
         example = info["example"]
         st.warning(f"**{example['label']}** ({logic.nice_week(example['week_start'], example['week_end'])}). "
                    "A past week, shown so you can see the map when many fires are expected. "
-                   "It is not this week's forecast.", icon="📅")
+                   "It is not this week's forecast.", icon=":material/calendar_month:")
 
 
 def week_row(info: dict) -> None:
@@ -248,7 +265,7 @@ def week_row(info: dict) -> None:
 
 
 def header(title: str, subtitle: str, info: dict) -> None:
-    """Title for the inner pages (the Dashboard page has the sunset banner instead)."""
+    """Title for the inner pages (the Overview page has the green banner instead)."""
     phone_bar()
     st.markdown(f"## {title}")
     st.caption(subtitle)
@@ -289,8 +306,8 @@ def bottom_nav(current: str) -> None:
 
 
 def phone_bar() -> None:
-    """Red AlertMe bar at the top of phone screens."""
-    st.markdown(f"<div class='am-phone-only'><div class='am-phone-bar'>{LOGO_HTML}<span>🔔</span></div></div>",
+    """Green AlertMe bar at the top of phone screens."""
+    st.markdown(f"<div class='am-phone-only'><div class='am-phone-bar'>{LOGO_HTML}{icon('bell', 22)}</div></div>",
                 unsafe_allow_html=True)
 
 
@@ -303,24 +320,24 @@ def phone_tiles() -> None:
     with st.container(key="phonetiles"):
         st.page_link("page_map.py", label="Risk Map", icon=":material/map:")
         st.page_link("page_weather.py", label="Weather", icon=":material/partly_cloudy_day:")
-        st.page_link("page_fires.py", label="Satellite Fires", icon=":material/local_fire_department:")
+        st.page_link("page_fires.py", label="Fire Detections", icon=":material/local_fire_department:")
         st.page_link("page_alerts.py", label="Fire Safety Tips", icon=":material/menu_book:")
 
 
-# --- the Dashboard banner -----------------------------------------------------------------------
+# --- the Overview banner ------------------------------------------------------------------------
 
 def greeting_part() -> str:
     return logic.part_of_day(datetime.now(ZoneInfo(logic.LOCAL_TZ)).hour)
 
 
 def banner(tester: dict, forecast, alert: dict, alert_count: int) -> None:
-    """Sunset banner: bell and initials, greeting, district search with its risk level."""
+    """Green banner: bell and initials, greeting, district search with its risk level."""
     part = greeting_part()
     shona = alert.get("greeting", {})
     name = html.escape(tester["first_name"])
     with st.container(key="banner"):
         st.markdown(
-            f"<div class='am-top am-computer-only'><span class='am-bell'>🔔 {alert_count} on alert</span>"
+            f"<div class='am-top am-computer-only'><span class='am-bell'>{icon('bell', 16)} {alert_count} on alert</span>"
             f"<span class='am-avatar'>{html.escape(initials(tester))}</span></div>"
             f"<div class='am-computer-only'><h1>Good {part}, {name}</h1>"
             "<div>Here's the veld fire outlook for Zimbabwe</div></div>"
@@ -329,7 +346,7 @@ def banner(tester: dict, forecast, alert: dict, alert_count: int) -> None:
             unsafe_allow_html=True,
         )
         districts = logic.load_districts()["district"].tolist()
-        found = st.selectbox("Search district", districts, index=None, placeholder="🔍 Search district…",
+        found = st.selectbox("Search district", districts, index=None, placeholder="Search district…",
                              label_visibility="collapsed", key="district_search")
         if found:
             level = logic.district_level(forecast, found)
@@ -344,11 +361,14 @@ def stat_cards(forecast, info_week: dict) -> None:
     before = previous.get("districts", {})
     fires = logic.fires_last_week(forecast)["fires"]
     items = [
-        ("🔥", "#fde3e0", "High risk districts", counts["high"], logic.change_text(counts["high"], before.get("high"))),
-        ("🔥", "#fdebd7", "Medium risk districts", counts["medium"],
+        (icon("warning", 22, RED), "#fbe6e3", "High risk districts", counts["high"],
+         logic.change_text(counts["high"], before.get("high"))),
+        (icon("flame", 22, "#9a6b00"), "#fdf3d6", "Medium risk districts", counts["medium"],
          logic.change_text(counts["medium"], before.get("medium"))),
-        ("🌿", "#e5f0dc", "Low risk districts", counts["low"], logic.change_text(counts["low"], before.get("low"))),
-        ("🛰️", "#ecebea", "Satellite fires (last week)", fires, logic.change_text(fires, previous.get("fires"))),
+        (icon("leaf", 22, "#4c7a26"), "#e9f1df", "Low risk districts", counts["low"],
+         logic.change_text(counts["low"], before.get("low"))),
+        (icon("satellite", 22, BUTTON), "#fbece0", "Satellite fires (last week)", fires,
+         logic.change_text(fires, previous.get("fires"))),
     ]
     st.markdown("<div class='am-stats'>" + "".join(
         f"<div class='am-stat'><div class='icon' style='background:{bg}'>{icon}</div><div>"
@@ -380,8 +400,7 @@ def legend(vertical: bool = False) -> None:
 
 
 def pill(level: str) -> str:
-    colour = logic.RISK_HEX[level]
-    return (f"<span class='am-pill' style='color:{colour};background:{colour}1f'>"
+    return (f"<span class='am-pill' style='color:{logic.RISK_TEXT[level]};background:{logic.RISK_HEX[level]}'>"
             f"{logic.RISK_LABELS[level]}</span>")
 
 
