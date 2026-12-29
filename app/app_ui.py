@@ -3,8 +3,10 @@
 Every public page uses these, so they all look the same. The pages themselves (page_*.py)
 only decide *what* to show.
 
-Pictures: no photos yet, and no emojis. Icons are tiny line drawings made in code below (our own,
-no licence needed, nothing to download on slow phones).
+Pictures: 7 AI-generated illustrations made by Petra for AlertMe, saved small (WebP) in app/static/images/
+and served by Streamlit (enableStaticServing in .streamlit/config.toml). They are labelled as
+illustrations, never as photos of real places or events. Icons are tiny line drawings made in code
+below. No emojis.
 """
 
 import html
@@ -70,6 +72,27 @@ def icon(name: str, size: int = 20, colour: str = "currentColor") -> str:
             f"aria-hidden='true'>{_ICON_PATHS[name]}</svg>")
 
 
+# --- pictures (AI-generated illustrations; originals in images/, small copies in app/static/images/) ---
+STATIC = "app/static/images"  # URL path where Streamlit serves app/static/images
+PICTURES = {  # file name -> alt text (what the picture shows, for people who can't see it)
+    "hero": "Illustration: dry savanna grassland at sunset with trees, granite hills and distant smoke",
+    "banner": "Illustration: dry grassland and trees at sunset",
+    "veld-fire": "Illustration: a grass fire spreading across dry veld",
+    "fireguard": "Illustration: a farmer with a hoe clearing a fireguard between dry grass and a maize field",
+    "no-burn": "Illustration: a family working maize stalks into the soil and piling them for compost "
+               "instead of burning them",
+    "extension-officer": "Illustration: an extension officer talking with farmers under a tree",
+    "homestead": "Illustration: a rural homestead with thatched huts and a cleared fireguard around it",
+}
+PICTURE_NOTE = "Pictures are AI-generated illustrations, not photos of real places or events."
+
+
+def picture(name: str, css_class: str = "am-photo") -> str:
+    """An <img> for one of our pictures, with alt text, loaded only when scrolled into view."""
+    return (f"<img class='{css_class}' src='{STATIC}/{name}.webp' alt='{html.escape(PICTURES[name])}' "
+            f"title='{html.escape(PICTURES[name])}' loading='lazy'>")
+
+
 CSS = f"""
 <style>
 /* page background, width and type */
@@ -116,7 +139,9 @@ section[data-testid="stSidebar"] [data-testid="stPageLink"] a:hover {{ backgroun
 .st-key-card_signin {{ max-width: 640px; }}
 
 /* forest-green top banner with greeting and district search */
-.st-key-banner {{ background: {FOREST}; border-radius: {RADIUS}; padding: 1.4rem 1.6rem 1.1rem 1.6rem; color: #fff; }}
+.st-key-banner {{ background: linear-gradient(90deg, rgba(21,59,45,.96) 0%, rgba(21,59,45,.85) 45%,
+                  rgba(21,59,45,.45) 100%), {FOREST} url("{STATIC}/banner.webp") center 62% / cover no-repeat;
+                  border-radius: {RADIUS}; padding: 1.4rem 1.6rem 1.1rem 1.6rem; color: #fff; }}
 .st-key-banner * {{ color: #fff; }}
 .st-key-banner h1 {{ font-size: 1.8rem; margin: 0; padding: 0; color: #fff; }}
 .st-key-banner [data-testid="stSelectbox"] {{ max-width: 460px; }}
@@ -153,6 +178,7 @@ section[data-testid="stSidebar"] [data-testid="stPageLink"] a:hover {{ backgroun
 .am-weather {{ display: grid; grid-template-columns: repeat(2, 1fr); gap: .6rem 1rem; margin: .4rem 0 .6rem 0; }}
 .am-weather b {{ font-size: 1.35rem; display: flex; gap: .35rem; align-items: center; white-space: nowrap; }}
 .am-weather small {{ color: {MUTED}; }}
+.st-key-card_weather .am-weather b {{ font-size: 1.12rem; gap: .25rem; }}
 
 /* red Shona alert card */
 .st-key-alertcard, .st-key-alertcard_phone {{ background: {RED_SOFT}; border: 1px solid #f0c8c2; border-left: 4px solid {RED};
@@ -199,7 +225,17 @@ section[data-testid="stSidebar"] [data-testid="stPageLink"] a:hover {{ backgroun
 .am-navlinks a:hover {{ color: {ORANGE} !important; }}
 .st-key-topnav .stButton button {{ background: #fff; color: {FOREST}; border: none; font-weight: 700; }}
 .st-key-topnav .stButton button * {{ color: {FOREST} !important; }}
-.st-key-hero {{ background: {FOREST}; border-radius: {RADIUS}; padding: 2.4rem 2.2rem; margin-top: .8rem; }}
+.st-key-hero {{ background: linear-gradient(90deg, rgba(12,34,26,.9) 0%, rgba(12,34,26,.62) 42%,
+                rgba(12,34,26,.08) 100%), {FOREST} url("{STATIC}/hero.webp") center / cover no-repeat;
+                border-radius: {RADIUS}; padding: 2.6rem 2.2rem 1.4rem 2.2rem; margin-top: .8rem; }}
+.st-key-overview {{ background: rgba(12,34,26,.82); border: 1px solid rgba(255,255,255,.12); border-radius: {RADIUS};
+                    padding: .9rem 1rem .6rem 1rem; margin-top: 1.4rem; }}
+.am-overview-title {{ display: flex; gap: .8rem; align-items: baseline; color: #fff; }}
+.am-overview-title b {{ color: #fff; font-size: 1.05rem; }}
+.am-overview-title span {{ color: #c9d8cf; font-size: .85rem; }}
+.st-key-overview .am-stat {{ background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.14); }}
+.st-key-overview .am-stat .label, .st-key-overview .am-stat .num {{ color: #fff; }}
+.st-key-overview .am-stat .chg {{ color: #c9d8cf; }}
 .st-key-hero h1 {{ color: #fff; font-size: 3rem; line-height: 1.08; margin: 0 0 1rem 0; padding: 0; }}
 .am-lead {{ color: #dfe8e2; font-size: 1.15rem; line-height: 1.5; max-width: 34rem; }}
 .am-small {{ color: #b9cbbf; font-size: .82rem; margin-top: .8rem; }}
@@ -209,12 +245,21 @@ section[data-testid="stSidebar"] [data-testid="stPageLink"] a:hover {{ backgroun
 .am-ghost:hover {{ background: rgba(255,255,255,.08); }}
 .am-anchor {{ position: relative; top: -1rem; }}
 .am-steps, .am-users {{ display: grid; grid-template-columns: repeat(4, 1fr); gap: .8rem; margin-bottom: 1rem; }}
-.am-step, .am-user-card {{ background: #fff; border: 1px solid {LINE}; border-radius: {RADIUS}; padding: 1.1rem; }}
+.am-step {{ text-align: center; padding: .4rem .2rem; }}
+.am-step .am-step-icon {{ margin: 0 auto .4rem auto; background: #fbece0; }}
+.am-user-card {{ background: #fff; border: 1px solid {LINE}; border-radius: {RADIUS}; overflow: hidden; }}
+.am-user-text {{ padding: .9rem 1rem 1rem 1rem; }}
+.am-user-photo {{ width: 100%; aspect-ratio: 3 / 2; object-fit: cover !important; display: block; }}
+.am-photo {{ width: 100%; aspect-ratio: 3 / 2; object-fit: cover !important; display: block; border-radius: {RADIUS}; }}
+.am-photo-short {{ aspect-ratio: 16 / 7; margin-bottom: .3rem; }}
+.am-photo-square {{ width: 100%; aspect-ratio: 1; object-fit: cover !important; display: block; border-radius: {RADIUS}; }}
+.am-weather-col > div {{ text-align: center; }}
+.am-weather-col b {{ justify-content: center; }}
 .am-step h4, .am-user-card h4 {{ margin: .4rem 0 .3rem 0; padding: 0; font-size: 1.05rem; color: {INK}; }}
 .am-step p, .am-user-card p {{ color: {MUTED}; font-size: .9rem; margin: 0; }}
 .am-step-icon {{ width: 48px; height: 48px; border-radius: 50%; background: #e9efe9; display: flex;
                 align-items: center; justify-content: center; margin-bottom: .5rem; }}
-.am-user-card {{ border-top: 4px solid {GREEN_2}; }}
+.am-user-card {{ border-bottom: 4px solid {GREEN_2}; }}
 .am-shona {{ background: {RED_SOFT}; border-radius: 8px; padding: .7rem .9rem; margin-top: .6rem; font-size: .92rem; }}
 .am-facts {{ display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; margin-top: .6rem; }}
 .am-facts b {{ font-size: 1.9rem; color: {RED}; display: block; line-height: 1.1; }}
@@ -246,6 +291,8 @@ section[data-testid="stSidebar"] [data-testid="stPageLink"] a:hover {{ backgroun
   .st-key-hero {{ padding: 1.4rem 1.1rem; }}
   .st-key-hero h1 {{ font-size: 2.1rem; }}
   .am-steps, .am-users {{ grid-template-columns: 1fr 1fr; }}
+  .st-key-hero {{ background-position: 70% center; }}
+  .am-overview-title {{ flex-direction: column; gap: 0; }}
   .am-weather-4 {{ grid-template-columns: 1fr 1fr; }}
   .st-key-topnav [data-testid="stHorizontalBlock"] {{ flex-wrap: nowrap; align-items: center; }}
   .st-key-topnav [data-testid="stColumn"] {{ min-width: 0 !important; width: auto !important; flex: 1 1 auto !important; }}
@@ -628,10 +675,16 @@ def sign_in_form() -> None:
 
     st.button("← Back to the homepage", key="back_home",
               on_click=lambda: st.session_state.update(signing_in=False, after_sign_in=None))
-    st.markdown("## Welcome to AlertMe")
-    st.caption("Weekly veld fire risk for Zimbabwe, from NASA satellite and weather data. "
-               "Please sign in to test it.")
-    with st.container(key="card_signin"):
+    form_col, picture_col = st.columns([3, 2], gap="large")
+    with picture_col:
+        st.markdown(picture("homestead"), unsafe_allow_html=True)
+        st.caption("Protect homes, fields and grazing land from veld fires.")
+    with form_col:
+        st.markdown("## Welcome to AlertMe")
+        st.caption("Weekly veld fire risk for Zimbabwe, from NASA satellite and weather data. "
+                   "Please sign in to test it.")
+        signin_card = st.container(key="card_signin")
+    with signin_card:
         with st.form("sign_in", border=False):
             name = st.text_input("Your name", max_chars=logic.MAX_NAME)
             role = st.selectbox("Your role", logic.ROLES, index=None, placeholder="Choose your role")

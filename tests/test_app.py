@@ -129,11 +129,19 @@ def test_design_numbers_and_features_were_not_copied():
 
 
 def test_only_our_own_small_pictures():
+    import app_home
     import app_ui
-    assert not [p for p in APP.rglob("*") if p.suffix.lower() in {".png", ".jpg", ".jpeg", ".webp", ".gif"}]
-    assert len(app_ui.CSS.encode()) < 20_000  # no pictures hidden inside the style sheet
+    pictures = [p for p in APP.rglob("*") if p.suffix.lower() in {".png", ".jpg", ".jpeg", ".webp", ".gif", ".svg"}]
+    folder = APP / "static" / "images"
+    assert sorted(p.name for p in pictures) == sorted(f"{name}.webp" for name in app_ui.PICTURES)
+    assert all(p.parent == folder and p.stat().st_size < 250_000 for p in pictures)  # fast on slow phones
+    assert all(len(alt) > 20 and alt.startswith("Illustration") for alt in app_ui.PICTURES.values())
+    assert "AI-generated illustrations" in app_ui.PICTURE_NOTE
+    assert "PICTURE_NOTE" in (APP / "app_home.py").read_text(encoding="utf-8") and app_home.footer
+    assert len(app_ui.CSS.encode()) < 30_000  # no pictures hidden inside the style sheet
     for path in APP.rglob("*.py"):
         assert not re.search(r"https?://\S+\.(png|jpe?g|webp|gif)", path.read_text(encoding="utf-8")), path
+    assert "enableStaticServing = true" in (PROJECT / ".streamlit" / "config.toml").read_text()
 
 
 def test_no_emojis_in_the_website():

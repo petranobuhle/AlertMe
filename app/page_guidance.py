@@ -15,6 +15,12 @@ lang = ui.language()
 
 ui.header("Guidance", "Simple steps to prevent veld fires", info)
 
+left, right = st.columns([3, 2], gap="medium")
+left.markdown(ui.picture("fireguard"), unsafe_allow_html=True)
+left.caption("Make fireguards early: clear strips of land before the dry season.")
+right.markdown(ui.picture("no-burn", "am-photo"), unsafe_allow_html=True)
+right.caption("Instead of burning: work crop residue into the soil or make compost.")
+
 tips, translated = logic.guidance_tips(lang)
 if lang == "sn":
     with ui.card("shonaguidance"):

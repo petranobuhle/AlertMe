@@ -5,5 +5,8 @@ primaryColor = "#B3541E"        # burnt orange (buttons, links)
 backgroundColor = "#F4F2EA"     # warm off-white
 textColor = "#23262A"           # dark charcoal
 
+[server]
+enableStaticServing = true  # serves app/static/ (our small pictures) at app/static/...
+
 [client]
 toolbarMode = "minimal"   # hide developer menu options from testers

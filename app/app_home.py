@@ -1,7 +1,9 @@
-"""The public homepage (before sign-in): what AlertMe does, this week's real risk overview and map,
-how it works, guidance, who it is for, and the footer with the disclaimer.
+"""The public homepage (before sign-in), laid out like the AlertMe design:
+photo hero with this week's real map, the weekly risk overview, why early warnings matter with
+last week's weather, how it works, guidance, who it is for, and the footer with the disclaimer.
 
-Every number here comes from app/data/ (this week's forecast), never from the design pictures.
+Every number comes from app/data/ (this week's forecast), never from the design pictures.
+The pictures are AI-generated illustrations (see app_ui.PICTURES), and the footer says so.
 """
 
 import html
@@ -14,17 +16,16 @@ import app_ui as ui
 CONTACT = "[CONTACT DETAILS]"  # Petra: put the team's contact details here (also used on the sign-in page)
 
 STEPS = [
-    ("satellite", "Monitor", "NASA satellites record fires across Zimbabwe every day."),
-    ("flame", "Predict", "Every Monday a model uses recent fires, past fire seasons and weather to estimate "
-                         "each 11 km square's chance of fire that week."),
-    ("bell", "Alert", "Districts are marked High, Medium or Low, with alerts in Shona and English."),
-    ("leaf", "Act", "Farmers, AGRITEX and EMA officers plan fire prevention before fires start."),
+    ("satellite", "Monitor", "NASA satellites detect fires and hotspots every day."),
+    ("flame", "Predict", "A model reads recent fires, past fire seasons and weather."),
+    ("bell", "Alert", "Clear weekly warnings in Shona and English."),
+    ("leaf", "Act", "Take action and protect your community."),
 ]
-USERS = [
-    ("Farmers", "See your district's risk each week and plan land clearing safely."),
-    ("AGRITEX officers", "Know which districts to visit first with fire-prevention advice."),
-    ("EMA and environmental groups", "Spot high-risk areas early and plan awareness campaigns."),
-    ("Communities", "Agree on fireguards and safe burning before the dry season peaks."),
+USERS = [  # (picture, title, text)
+    ("fireguard", "Farmers", "See your district's risk each week and plan land clearing safely."),
+    ("extension-officer", "AGRITEX officers", "Know which districts to visit first with fire-prevention advice."),
+    ("veld-fire", "EMA and environmental groups", "Spot high-risk areas early and plan awareness campaigns."),
+    ("homestead", "Communities", "Agree on fireguards and safe burning before the dry season peaks."),
 ]
 
 
@@ -58,7 +59,7 @@ def landing() -> None:
 
     top_nav()
 
-    # --- hero: message and buttons, with this week's real map beside it
+    # --- hero: photo, message and buttons, this week's real map, then the weekly overview strip
     with st.container(key="hero"):
         text, preview = st.columns([5, 4], gap="large", vertical_alignment="center")
         with text:
@@ -73,65 +74,77 @@ def landing() -> None:
         with preview:
             anchor("risk-map")
             with ui.card("homemap"):
-                ui.card_title("This week's risk", week_text)
-                ui.risk_map(forecast, key="home_map", height=330)
+                ui.card_title("This week's fire risk", week_text)
+                ui.risk_map(forecast, key="home_map", height=320)
                 ui.legend()
+        with st.container(key="overview"):
+            st.markdown(f"<div class='am-overview-title'><b>This Week's Risk Overview</b>"
+                        f"<span>{html.escape(week_text)}</span></div>", unsafe_allow_html=True)
+            ui.stat_cards(forecast, week)
 
-    # --- this week's overview (real numbers)
-    st.markdown(f"### This week's risk overview <span class='am-muted'>{week_text}</span>", unsafe_allow_html=True)
-    ui.stat_cards(forecast, week)
-    national = logic.national_weather(weather)
-    with ui.card("homeweather"):
-        ui.card_title("Last week's weather across Zimbabwe", "national average, NASA POWER")
-        st.markdown(
-            "<div class='am-weather am-weather-4'>"
-            f"<div><b>{ui.icon('sun', 22, ui.BUTTON)}{national['hottest_c']:.0f}°C</b><small>Hottest day</small></div>"
-            f"<div><b>{ui.icon('drop', 22, ui.GREEN_2)}{national['humidity_pct']:.0f}%</b><small>Humidity</small></div>"
-            f"<div><b>{ui.icon('wind', 22, ui.GREEN_2)}{national['wind_max_kmh']:.0f} km/h</b>"
-            "<small>Strongest wind</small></div>"
-            f"<div><b>{ui.icon('rain', 22, ui.GREEN_2)}{national['rain_mm']:.0f} mm</b><small>Rain (week)</small></div>"
-            "</div>", unsafe_allow_html=True)
-        st.caption(f"Measured {logic.nice_week(week['weather_start'], week['weather_end'])}. Not a weather forecast.")
-
-    # --- how it works
+    # --- why early warnings matter (with the 4 steps), and last week's weather
     anchor("how-it-works")
-    st.markdown("### How AlertMe works")
-    st.markdown("<div class='am-steps'>" + "".join(
-        f"<div class='am-step'><div class='am-step-icon'>{ui.icon(name, 26, ui.FOREST)}</div>"
-        f"<span class='am-tag'>Step {n}</span><h4>{title}</h4><p>{html.escape(text)}</p></div>"
-        for n, (name, title, text) in enumerate(STEPS, 1)) + "</div>", unsafe_allow_html=True)
+    left, right = st.columns([3, 2], gap="medium")
+    with left, ui.card("why"):
+        ui.card_title("Why Early Warnings Save Lives and Livelihoods")
+        st.markdown(
+            "<p class='am-muted' style='font-size:.95rem'>Veld fires destroy crops, grazing land, homes and wildlife. "
+            "Many start when land is cleared by burning in hot, dry and windy weather. A warning a few days ahead "
+            "gives time to make fireguards, delay burning and warn neighbours.</p>"
+            "<div class='am-steps'>" + "".join(
+                f"<div class='am-step'><div class='am-step-icon'>{ui.icon(name, 26, ui.BUTTON)}</div>"
+                f"<h4>{title}</h4><p>{html.escape(text)}</p></div>" for name, title, text in STEPS) + "</div>",
+            unsafe_allow_html=True)
+    with right, ui.card("homeweather"):
+        national = logic.national_weather(weather)
+        ui.card_title("Last week's weather", "Zimbabwe average")
+        st.markdown(
+            "<div class='am-weather am-weather-4 am-weather-col'>"
+            f"<div><b>{ui.icon('sun', 26, ui.BUTTON)}</b><b>{national['hottest_c']:.0f}°C</b><small>Hottest day</small></div>"
+            f"<div><b>{ui.icon('drop', 26, ui.GREEN_2)}</b><b>{national['humidity_pct']:.0f}%</b><small>Humidity</small></div>"
+            f"<div><b>{ui.icon('wind', 26, ui.GREEN_2)}</b><b>{national['wind_max_kmh']:.0f} km/h</b>"
+            "<small>Wind</small></div>"
+            f"<div><b>{ui.icon('rain', 26, ui.GREEN_2)}</b><b>{national['rain_mm']:.0f} mm</b><small>Rain (week)</small></div>"
+            "</div>", unsafe_allow_html=True)
+        st.caption(f"Measured by NASA POWER, {logic.nice_week(week['weather_start'], week['weather_end'])}. "
+                   "Not a weather forecast.")
 
-    # --- guidance and why it matters
+    # --- the fire picture with two real facts
+    left, right = st.columns([1, 1], gap="medium", vertical_alignment="center")
+    with left:
+        st.markdown(ui.picture("veld-fire", "am-photo"), unsafe_allow_html=True)
+    with right, ui.card("impact"):
+        example = info["example"]
+        example_fires = logic.fires_last_week(logic.load_forecast("example"))["fires"]
+        tested = info["tested_2024_2025"]
+        ui.card_title("What the data shows")
+        st.markdown(
+            f"<div class='am-facts'><div><b>{example_fires:,}</b><small>fires seen by satellite in one week of the "
+            f"2026 fire season ({logic.nice_week(example['fires_start'], example['fires_end'])})</small></div>"
+            f"<div><b>{tested['fires_caught_%']:.0f}%</b><small>of the 11 km squares that burned had been marked "
+            "High risk in a test on 2024–2025</small></div></div>", unsafe_allow_html=True)
+        st.caption("Satellite fires from NASA FIRMS. The test used years the model never saw.")
+
+    # --- guidance
     anchor("guidance")
-    left, right = st.columns(2, gap="medium")
-    with left, ui.card("homeguidance"):
-        ui.card_title("Farmer guidance")
+    left, right = st.columns([2, 3], gap="medium", vertical_alignment="center")
+    with left:
+        st.markdown(ui.picture("no-burn", "am-photo"), unsafe_allow_html=True)
+    with right, ui.card("homeguidance"):
+        ui.card_title("Farmer Guidance")
         tips, _ = logic.guidance_tips("en")
         ui.tips(tips[:4])
         shona = logic.load_alert("sn")
         st.markdown(f"<div class='am-shona'><span class='am-tag'>Shona</span> "
                     f"<b>{html.escape(shona.get('card_title', ''))}</b> {html.escape(shona.get('card_text', ''))}"
                     "</div>", unsafe_allow_html=True)
-    with right, ui.card("impact"):
-        example = info["example"]
-        example_fires = logic.fires_last_week(logic.load_forecast("example"))["fires"]
-        tested = info["tested_2024_2025"]
-        ui.card_title("Why early warnings matter")
-        st.markdown(
-            "Veld fires burn crops, grazing land, homes and wildlife. Many start when land is cleared by burning "
-            "in hot, dry and windy weather. A warning a few days ahead gives time to make fireguards, delay "
-            "burning and warn neighbours.")
-        st.markdown(
-            f"<div class='am-facts'><div><b>{example_fires:,}</b><small>fires seen by satellite in one week of the "
-            f"2026 fire season ({logic.nice_week(example['fires_start'], example['fires_end'])})</small></div>"
-            f"<div><b>{tested['fires_caught_%']:.0f}%</b><small>of the 11 km squares that burned had been marked High risk "
-            "in a test on 2024–2025</small></div></div>", unsafe_allow_html=True)
 
     # --- who uses it
     st.markdown("### Who AlertMe is for")
     st.markdown("<div class='am-users'>" + "".join(
-        f"<div class='am-user-card'><h4>{html.escape(title)}</h4><p>{html.escape(text)}</p></div>"
-        for title, text in USERS) + "</div>", unsafe_allow_html=True)
+        f"<div class='am-user-card'>{ui.picture(name, 'am-user-photo')}<div class='am-user-text'>"
+        f"<h4>{html.escape(title)}</h4><p>{html.escape(text)}</p></div></div>"
+        for name, title, text in USERS) + "</div>", unsafe_allow_html=True)
 
     with st.container(key="cta"):
         a, b = st.columns([3, 1], vertical_alignment="center")
@@ -158,5 +171,5 @@ def footer(info: dict) -> None:
             "you open and your feedback. Names never appear in reports or downloads.", unsafe_allow_html=True)
         st.markdown(
             "<p class='am-disclaimer'>Forecasts are experimental. They show chances, not certainties, and must "
-            "not be the only reason for deciding when to burn. Low risk: still follow the fire rules.</p>",
-            unsafe_allow_html=True)
+            "not be the only reason for deciding when to burn. Low risk: still follow the fire rules.<br>"
+            f"{ui.PICTURE_NOTE}</p>", unsafe_allow_html=True)

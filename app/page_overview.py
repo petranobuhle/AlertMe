@@ -46,18 +46,20 @@ ui.stat_cards(forecast, week)
 
 left, right = st.columns([3, 2], gap="medium")
 
-with left:
-    with ui.card("map"):
-        head, link = st.columns([3, 1], vertical_alignment="center")
-        with head:
-            ui.card_title("Veld Fire Risk Map")
-            st.caption(f"Forecast for the week {week_text}. Click a district for details.")
-        link.page_link("page_map.py", label="Full map", icon=":material/open_in_full:")
-        clicked = ui.risk_map(forecast, key=f"overview_map_{which}", height=430)
-        ui.legend()
-        if clicked:
-            ui.district_panel(forecast, weather, clicked)
+with left, ui.card("map"):  # the main map, as in the design
+    head, link = st.columns([3, 1], vertical_alignment="center")
+    with head:
+        ui.card_title("Veld Fire Risk Map")
+        st.caption(f"Forecast for the week {week_text}. Click a district for details.")
+    link.page_link("page_map.py", label="Full map", icon=":material/open_in_full:")
+    clicked = ui.risk_map(forecast, key=f"overview_map_{which}", height=430)
+    ui.legend()
+    if clicked:
+        ui.district_panel(forecast, weather, clicked)
 
+with right:
+    alert_card("alertcard")  # computers: beside the map (phones show it near the top instead)
+    ui.phone_tiles()
     with ui.card("recentalerts"):
         ui.card_title("Recent alerts", f"week of {week_text}")
         if alerts.empty:
@@ -69,49 +71,49 @@ with left:
                     f"<div class='am-row'><span><b>{html.escape(row.district)}</b>, {html.escape(row.province)}"
                     f"<br><span class='am-muted'>{row.high} high and {row.medium} medium of {row.squares} squares"
                     f"</span></span>{ui.pill(row.level)}</div>", unsafe_allow_html=True)
-            st.page_link("page_alerts.py", label="All alerts and alert history", icon=":material/arrow_forward:")
+        st.page_link("page_alerts.py", label="All alerts and alert history", icon=":material/arrow_forward:")
 
-    with ui.card("guidance"):
-        tips, _translated = logic.guidance_tips(lang)
-        ui.card_title("Farmer guidance")
-        ui.tips(tips[:3])
-        st.page_link("page_guidance.py", label="All guidance", icon=":material/arrow_forward:")
+fires_col, weather_col, guide_col = st.columns([5, 3, 4], gap="medium")
 
-with right:
-    alert_card("alertcard")  # computers: top of the right column
-    ui.phone_tiles()
+with fires_col, ui.card("fires"):
+    fires = logic.fires_last_week(forecast)
+    previous = (week.get("previous_week") or {}).get("fires")
+    ui.card_title("Latest Satellite Detections", logic.nice_week(week["fires_start"], week["fires_end"]))
+    change = logic.change_text(fires["fires"], previous)
+    st.markdown(f"<span class='am-big'>{fires['fires']:,}</span> fires in **{fires['squares']:,}** squares of "
+                f"about 11 km <span class='am-muted'>{html.escape(change)}</span>", unsafe_allow_html=True)
+    if detections.empty:
+        ui.empty_state("No fires detected", "NASA satellites saw no fires last week.")
+    else:
+        latest = detections.sort_values(["date", "time"], ascending=False).head(5)
+        st.dataframe(latest[["district", "date", "time", "confidence"]].rename(columns=str.title),
+                     hide_index=True, width="stretch")
+    st.caption("Confirmed detections from NASA FIRMS satellites.")
+    st.page_link("page_fires.py", label="View all detections", icon=":material/arrow_forward:")
 
-    with ui.card("weather"):
-        national = logic.national_weather(weather)
-        ui.card_title("Weather & Fire Conditions", "national average, last week")
-        st.markdown(
-            "<div class='am-weather'>"
-            f"<div><b>{ui.icon('sun', 22, ui.BUTTON)}{national['hottest_c']:.0f}°C</b><small>Hottest day</small></div>"
-            f"<div><b>{ui.icon('drop', 22, ui.GREEN_2)}{national['humidity_pct']:.0f}%</b><small>Humidity</small></div>"
-            f"<div><b>{ui.icon('wind', 22, ui.GREEN_2)}{national['wind_max_kmh']:.0f} km/h</b>"
-            "<small>Strongest wind</small></div>"
-            f"<div><b>{ui.icon('rain', 22, ui.GREEN_2)}{national['rain_mm']:.0f} mm</b><small>Rain (week)</small></div>"
-            "</div>", unsafe_allow_html=True)
-        mine = weather[weather["district"] == me["district"]]
-        if not mine.empty:
-            w = mine.iloc[0]
-            st.markdown(f"<span class='am-muted'>{html.escape(me['district'])}: hottest {w['hottest_c']:.0f}°C, "
-                        f"wind {w['wind_max_kmh']:.0f} km/h, humidity {w['humidity_pct']:.0f}%, "
-                        f"rain {w['rain_mm']:.0f} mm</span>", unsafe_allow_html=True)
-        st.caption(f"Measured weather from NASA POWER, {logic.nice_week(week['weather_start'], week['weather_end'])}. "
-                   "Not a weather forecast.")
+with weather_col, ui.card("weather"):
+    national = logic.national_weather(weather)
+    ui.card_title("Weather", "Zimbabwe average, last week")
+    st.markdown(
+        "<div class='am-weather'>"
+        f"<div><b>{ui.icon('sun', 22, ui.BUTTON)}{national['hottest_c']:.0f}°C</b><small>Hottest day</small></div>"
+        f"<div><b>{ui.icon('drop', 22, ui.GREEN_2)}{national['humidity_pct']:.0f}%</b><small>Humidity</small></div>"
+        f"<div><b>{ui.icon('wind', 22, ui.GREEN_2)}{national['wind_max_kmh']:.0f} km/h</b>"
+        "<small>Strongest wind</small></div>"
+        f"<div><b>{ui.icon('rain', 22, ui.GREEN_2)}{national['rain_mm']:.0f} mm</b><small>Rain (week)</small></div>"
+        "</div>", unsafe_allow_html=True)
+    mine = weather[weather["district"] == me["district"]]
+    if not mine.empty:
+        w = mine.iloc[0]
+        st.markdown(f"<span class='am-muted'>{html.escape(me['district'])}: hottest {w['hottest_c']:.0f}°C, "
+                    f"wind {w['wind_max_kmh']:.0f} km/h, humidity {w['humidity_pct']:.0f}%, "
+                    f"rain {w['rain_mm']:.0f} mm</span>", unsafe_allow_html=True)
+    st.caption(f"Measured by NASA POWER, {logic.nice_week(week['weather_start'], week['weather_end'])}. "
+               "Not a weather forecast.")
 
-    with ui.card("fires"):
-        fires = logic.fires_last_week(forecast)
-        previous = (week.get("previous_week") or {}).get("fires")
-        ui.card_title("Satellite Fire Detections", "last week")
-        st.markdown(f"<span class='am-big'>{fires['fires']:,}</span> fires detected in "
-                    f"**{fires['squares']:,}** squares of about 11 km", unsafe_allow_html=True)
-        change = logic.change_text(fires["fires"], previous)
-        if change:
-            st.caption(change)
-        if not detections.empty:
-            latest = detections.sort_values(["date", "time"], ascending=False).head(4)
-            st.dataframe(latest[["district", "date", "time", "confidence"]], hide_index=True, width="stretch")
-        st.caption(f"Confirmed by NASA FIRMS satellites, {logic.nice_week(week['fires_start'], week['fires_end'])}")
-        st.page_link("page_fires.py", label="All detections", icon=":material/arrow_forward:")
+with guide_col, ui.card("guidance"):
+    tips, _translated = logic.guidance_tips(lang)
+    ui.card_title("Farmer Guidance")
+    st.markdown(ui.picture("fireguard", "am-photo am-photo-short"), unsafe_allow_html=True)
+    ui.tips(tips[:3])
+    st.page_link("page_guidance.py", label="View all guidance", icon=":material/arrow_forward:")

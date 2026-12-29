@@ -28,10 +28,12 @@ with ui.card("datasources"):
         "- [NASA FIRMS](https://firms.modaps.eosdis.nasa.gov/): satellite fire detections.\n"
         "- [NASA POWER](https://power.larc.nasa.gov/): daily weather (temperature, humidity, wind, rain).\n"
         "- [geoBoundaries](https://www.geoboundaries.org/): district boundaries (CC BY 3.0 IGO).\n"
-        f"- Forecast files last updated {logic.nice_date(info['generated'])}.")
+        f"- Forecast files last updated {logic.nice_date(info['generated'])}.\n"
+        f"- {ui.PICTURE_NOTE}")
 
 with ui.card("help"):
     ui.card_title("Who to contact about fires")
+    st.markdown(ui.picture("extension-officer", "am-photo am-photo-short"), unsafe_allow_html=True)
     st.markdown(
         "- **An uncontrolled fire:** your local leaders and neighbours first, then EMA "
         "([Environmental Management Agency](https://www.ema.co.zw/)).\n"
