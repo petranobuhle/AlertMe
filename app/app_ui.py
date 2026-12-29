@@ -37,6 +37,10 @@ NAV = [
     ("page_alerts.py", "Alerts", "Alerts", ":material/notifications:"),
     ("page_weather.py", "Weather", None, ":material/partly_cloudy_day:"),
     ("page_fires.py", "Fire Detections", None, ":material/local_fire_department:"),
+    ("page_reports.py", "Reports", None, ":material/download:"),
+    ("page_guidance.py", "Guidance", "Guidance", ":material/menu_book:"),
+    ("page_resources.py", "Resources", None, ":material/library_books:"),
+    ("page_settings.py", "Settings", None, ":material/settings:"),
     ("page_feedback.py", "Feedback", None, ":material/rate_review:"),
     ("page_more.py", "About", "More", ":material/menu:"),
 ]
@@ -121,6 +125,9 @@ section[data-testid="stSidebar"] [data-testid="stPageLink"] a:hover {{ backgroun
 .am-top {{ display: flex; justify-content: flex-end; gap: .6rem; align-items: center; }}
 .am-bell {{ background: rgba(255,255,255,.12); border-radius: 999px; padding: .25rem .7rem; font-size: .9rem;
            display: inline-flex; gap: .35rem; align-items: center; }}
+.st-key-banner [data-testid="stButtonGroup"] button {{ background: transparent; border-color: rgba(255,255,255,.55); }}
+.st-key-banner [data-testid="stButtonGroup"] button[aria-checked="true"] {{ background: #fff; border-color: #fff; }}
+.st-key-banner [data-testid="stButtonGroup"] button[aria-checked="true"] * {{ color: {FOREST} !important; font-weight: 700; }}
 .am-found {{ background: #fff; color: {INK} !important; border-radius: 8px; padding: .35rem .7rem;
             display: inline-block; font-size: .9rem; }}
 .am-found b, .am-found span:not(.am-pill) {{ color: {INK} !important; }}
@@ -143,18 +150,18 @@ section[data-testid="stSidebar"] [data-testid="stPageLink"] a:hover {{ backgroun
 .am-stat .chg {{ font-size: .76rem; color: {MUTED}; }}
 
 /* weather numbers in one row */
-.am-weather {{ display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; margin: .4rem 0; }}
+.am-weather {{ display: grid; grid-template-columns: repeat(2, 1fr); gap: .6rem 1rem; margin: .4rem 0 .6rem 0; }}
 .am-weather b {{ font-size: 1.35rem; display: flex; gap: .35rem; align-items: center; white-space: nowrap; }}
 .am-weather small {{ color: {MUTED}; }}
 
 /* red Shona alert card */
-.st-key-alertcard {{ background: {RED_SOFT}; border: 1px solid #f0c8c2; border-left: 4px solid {RED};
+.st-key-alertcard, .st-key-alertcard_phone {{ background: {RED_SOFT}; border: 1px solid #f0c8c2; border-left: 4px solid {RED};
                      border-radius: {RADIUS}; padding: 1.2rem 1.3rem; }}
-.st-key-alertcard h3 {{ color: {RED}; margin: 0 0 .5rem 0; font-size: 1.25rem; display: flex; gap: .45rem;
+.st-key-alertcard h3, .st-key-alertcard_phone h3 {{ color: {RED}; margin: 0 0 .5rem 0; font-size: 1.25rem; display: flex; gap: .45rem;
                         align-items: center; }}
-.st-key-alertcard [data-testid="stPageLink"] a {{ background: {RED}; border-radius: 8px; padding: .45rem 1rem;
+.st-key-alertcard [data-testid="stPageLink"] a, .st-key-alertcard_phone [data-testid="stPageLink"] a {{ background: {RED}; border-radius: 8px; padding: .45rem 1rem;
                                                  display: inline-flex; }}
-.st-key-alertcard [data-testid="stPageLink"] a * {{ color: #fff !important; font-weight: 600; }}
+.st-key-alertcard [data-testid="stPageLink"] a *, .st-key-alertcard_phone [data-testid="stPageLink"] a * {{ color: #fff !important; font-weight: 600; }}
 
 /* legend: colour + words, always together */
 .am-legend span {{ display: inline-flex; align-items: center; gap: .4rem; margin: .15rem 1rem .15rem 0;
@@ -167,8 +174,61 @@ section[data-testid="stSidebar"] [data-testid="stPageLink"] a:hover {{ backgroun
 .am-row:last-child {{ border-bottom: none; }}
 .am-pill {{ border-radius: 5px; padding: .05rem .5rem; font-size: .75rem; font-weight: 700; }}
 
+/* empty states, risk indicator, guidance, homepage */
+.am-empty {{ border: 1px dashed {LINE}; border-radius: {RADIUS}; padding: 1.2rem; text-align: center;
+            color: {MUTED}; background: #fbfaf6; }}
+.am-empty b {{ color: {INK}; }}
+.am-myrisk {{ background: #fff; border: 1px solid {LINE}; border-left: 6px solid; border-radius: {RADIUS};
+             padding: .8rem 1rem; margin: .2rem 0 .6rem 0; }}
+.am-myrisk-row {{ display: flex; gap: .8rem; align-items: center; margin-top: .3rem; font-size: 1.05rem; }}
+.am-myrisk-dot {{ width: 44px; height: 44px; border-radius: 50%; flex-shrink: 0; }}
+.am-tip {{ display: flex; gap: .7rem; padding: .55rem 0; border-bottom: 1px solid #efece4; }}
+.am-tip:last-child {{ border-bottom: none; }}
+.am-tip .n {{ background: {FOREST}; color: #fff; border-radius: 50%; width: 26px; height: 26px; flex-shrink: 0;
+             display: flex; align-items: center; justify-content: center; font-size: .8rem; font-weight: 700; }}
+.am-tip small {{ color: {MUTED}; display: block; }}
+.am-tag {{ display: inline-block; border-radius: 5px; padding: 0 .45rem; font-size: .72rem; font-weight: 700;
+          background: #e9efe9; color: {FOREST}; }}
+
+/* homepage */
+.st-key-topnav {{ background: {FOREST}; border-radius: {RADIUS}; padding: .8rem 1.2rem; }}
+.st-key-topnav * {{ color: #fff; }}
+.st-key-topnav .am-logo {{ margin: 0; }}
+.am-navlinks {{ display: flex; gap: 1.6rem; justify-content: center; flex-wrap: wrap; }}
+.am-navlinks a {{ color: #eef2ee !important; text-decoration: none; font-weight: 600; font-size: .95rem; }}
+.am-navlinks a:hover {{ color: {ORANGE} !important; }}
+.st-key-topnav .stButton button {{ background: #fff; color: {FOREST}; border: none; font-weight: 700; }}
+.st-key-topnav .stButton button * {{ color: {FOREST} !important; }}
+.st-key-hero {{ background: {FOREST}; border-radius: {RADIUS}; padding: 2.4rem 2.2rem; margin-top: .8rem; }}
+.st-key-hero h1 {{ color: #fff; font-size: 3rem; line-height: 1.08; margin: 0 0 1rem 0; padding: 0; }}
+.am-lead {{ color: #dfe8e2; font-size: 1.15rem; line-height: 1.5; max-width: 34rem; }}
+.am-small {{ color: #b9cbbf; font-size: .82rem; margin-top: .8rem; }}
+.am-ghost {{ display: flex; justify-content: center; align-items: center; min-height: 2.5rem;
+            border: 1px solid #fff; border-radius: 8px; color: #fff !important; text-decoration: none !important;
+            font-weight: 600; }}
+.am-ghost:hover {{ background: rgba(255,255,255,.08); }}
+.am-anchor {{ position: relative; top: -1rem; }}
+.am-steps, .am-users {{ display: grid; grid-template-columns: repeat(4, 1fr); gap: .8rem; margin-bottom: 1rem; }}
+.am-step, .am-user-card {{ background: #fff; border: 1px solid {LINE}; border-radius: {RADIUS}; padding: 1.1rem; }}
+.am-step h4, .am-user-card h4 {{ margin: .4rem 0 .3rem 0; padding: 0; font-size: 1.05rem; color: {INK}; }}
+.am-step p, .am-user-card p {{ color: {MUTED}; font-size: .9rem; margin: 0; }}
+.am-step-icon {{ width: 48px; height: 48px; border-radius: 50%; background: #e9efe9; display: flex;
+                align-items: center; justify-content: center; margin-bottom: .5rem; }}
+.am-user-card {{ border-top: 4px solid {GREEN_2}; }}
+.am-shona {{ background: {RED_SOFT}; border-radius: 8px; padding: .7rem .9rem; margin-top: .6rem; font-size: .92rem; }}
+.am-facts {{ display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; margin-top: .6rem; }}
+.am-facts b {{ font-size: 1.9rem; color: {RED}; display: block; line-height: 1.1; }}
+.am-facts small {{ color: {MUTED}; }}
+.st-key-cta {{ background: #fbece0; border: 1px solid #f1d5bd; border-radius: {RADIUS}; padding: 1.2rem 1.5rem; margin: .6rem 0 1rem 0; }}
+.st-key-cta h3 {{ margin: 0; padding: 0; }}
+.st-key-footer {{ background: {FOREST}; border-radius: {RADIUS}; padding: 1.6rem 1.8rem 1rem 1.8rem; color: #dfe8e2; }}
+.st-key-footer * {{ color: #dfe8e2; }}
+.st-key-footer b {{ color: #fff; }}
+.am-disclaimer {{ border-top: 1px solid rgba(255,255,255,.18); padding-top: .8rem; margin-top: .6rem; font-size: .85rem; }}
+.am-weather-4 {{ grid-template-columns: repeat(4, 1fr); }}
+
 /* phone-only parts: hidden on computers */
-.st-key-bottomnav, .st-key-phonetiles {{ display: none; }}
+.st-key-bottomnav, .st-key-phonetiles, .st-key-alertcard_phone {{ display: none; }}
 .am-phone-only {{ display: none; }}
 
 @media (max-width: 700px) {{
@@ -183,11 +243,22 @@ section[data-testid="stSidebar"] [data-testid="stPageLink"] a:hover {{ backgroun
   .am-phone-bar .am-logo {{ margin: 0; }}
   .st-key-banner {{ padding: 1.1rem 1rem .9rem 1rem; }}
   .st-key-banner h1 {{ font-size: 1.45rem; }}
+  .st-key-hero {{ padding: 1.4rem 1.1rem; }}
+  .st-key-hero h1 {{ font-size: 2.1rem; }}
+  .am-steps, .am-users {{ grid-template-columns: 1fr 1fr; }}
+  .am-weather-4 {{ grid-template-columns: 1fr 1fr; }}
+  .st-key-topnav [data-testid="stHorizontalBlock"] {{ flex-wrap: nowrap; align-items: center; }}
+  .st-key-topnav [data-testid="stColumn"] {{ min-width: 0 !important; width: auto !important; flex: 1 1 auto !important; }}
+  .st-key-topnav [data-testid="stColumn"]:nth-child(2) {{ display: none; }}
+  .st-key-topnav [data-testid="stColumn"]:nth-child(3) {{ flex: 0 0 7rem !important; }}
+  .st-key-banner [data-testid="stHorizontalBlock"] {{ flex-wrap: nowrap; }}
   .am-stats {{ grid-template-columns: 1fr 1fr; gap: .55rem; }}
   .am-stat {{ padding: .7rem; gap: .5rem; }}
   .am-stat .icon {{ width: 36px; height: 36px; }}
   .am-stat .num {{ font-size: 1.4rem; }}
   .am-weather b {{ font-size: 1.1rem; gap: .25rem; }}
+  .st-key-alertcard_phone {{ display: block; }}
+  .st-key-alertcard {{ display: none; }}
   .st-key-phonetiles {{ display: grid; grid-template-columns: 1fr 1fr; gap: .55rem; }}
   .st-key-phonetiles > div {{ width: auto !important; }}
   .st-key-phonetiles a {{ background: #fff; border: 1px solid {LINE}; border-radius: {RADIUS}; padding: .9rem .4rem !important;
@@ -199,7 +270,7 @@ section[data-testid="stSidebar"] [data-testid="stPageLink"] a:hover {{ backgroun
                        background: #fff; border-top: 1px solid {LINE}; padding: .35rem .3rem .6rem .3rem; }}
   .st-key-bottomnav > div {{ width: auto !important; flex: 1 1 0; min-width: 0; }}
   .st-key-bottomnav a {{ flex-direction: column; text-align: center; padding: .2rem 0 !important; }}
-  .st-key-bottomnav a * {{ color: {INK} !important; font-size: .75rem !important; }}
+  .st-key-bottomnav a * {{ color: {INK} !important; font-size: .72rem !important; }}
   .st-key-bottomnav a [data-testid="stIconMaterial"] {{ color: {FOREST} !important; }}
 }}
 </style>
@@ -247,6 +318,39 @@ def week_switch(info: dict) -> None:
     )
 
 
+def language() -> str:
+    """'sn' (Shona, the default) or 'en'. Changes the alert, greeting and guidance; menus stay English."""
+    return st.session_state.get("language", "sn")
+
+
+def language_switch(key: str = "language_switch") -> None:
+    def changed():
+        st.session_state.language = st.session_state[key] or language()
+
+    st.session_state[key] = language()
+    st.segmented_control("Language", list(logic.LANGUAGES), key=key, on_change=changed,
+                         format_func=logic.LANGUAGES.get, label_visibility="collapsed")
+
+
+def empty_state(title: str, text: str) -> None:
+    """Shown when there is nothing to list (not an error)."""
+    st.markdown(f"<div class='am-empty'><b>{html.escape(title)}</b><br>{html.escape(text)}</div>",
+                unsafe_allow_html=True)
+
+
+def load_or_stop(load, *args):
+    """Read a data file; if it is missing or broken, say so with a Retry button instead of crashing."""
+    try:
+        return load(*args)
+    except Exception:
+        with card("dataerror"):
+            st.markdown(f"### {icon('warning', 22, RED)} No data available", unsafe_allow_html=True)
+            st.write("We couldn't read the forecast files for this page. Please try again later.")
+            if st.button("Retry", key=f"retry_{load.__name__}"):
+                st.rerun()
+        st.stop()
+
+
 def example_banner(info: dict) -> None:
     if week_choice() == "example":
         example = info["example"]
@@ -265,10 +369,14 @@ def week_row(info: dict) -> None:
 
 
 def header(title: str, subtitle: str, info: dict) -> None:
-    """Title for the inner pages (the Overview page has the green banner instead)."""
+    """Top bar of the inner pages: title, dates, language (the Overview page has the green banner instead)."""
     phone_bar()
-    st.markdown(f"## {title}")
-    st.caption(subtitle)
+    left, right = st.columns([3, 1], vertical_alignment="bottom")
+    with left:
+        st.markdown(f"## {html.escape(title)}")
+        st.caption(subtitle)
+    with right:
+        language_switch(f"language_{title}")
     week_row(info)
 
 
@@ -311,10 +419,6 @@ def phone_bar() -> None:
                 unsafe_allow_html=True)
 
 
-def phone_logo() -> None:  # kept for the sign-in screen
-    phone_bar()
-
-
 def phone_tiles() -> None:
     """2 x 2 shortcut tiles on phones, as in the design (hidden on computers)."""
     with st.container(key="phonetiles"):
@@ -331,18 +435,21 @@ def greeting_part() -> str:
 
 
 def banner(tester: dict, forecast, alert: dict, alert_count: int) -> None:
-    """Green banner: bell and initials, greeting, district search with its risk level."""
-    part = greeting_part()
-    shona = alert.get("greeting", {})
+    """Green banner: language, bell and initials, greeting, district search with its risk level."""
+    greeting = alert.get("greeting", {})
+    hello = greeting.get(greeting_part(), "")
     name = html.escape(tester["first_name"])
     with st.container(key="banner"):
+        top_left, top_right = st.columns([3, 2], vertical_alignment="center")
+        with top_left:
+            language_switch("language_banner")
+        top_right.markdown(
+            f"<div class='am-top'><span class='am-bell'>{icon('bell', 16)} {alert_count} on alert</span>"
+            f"<span class='am-avatar am-computer-only'>{html.escape(initials(tester))}</span></div>",
+            unsafe_allow_html=True)
         st.markdown(
-            f"<div class='am-top am-computer-only'><span class='am-bell'>{icon('bell', 16)} {alert_count} on alert</span>"
-            f"<span class='am-avatar'>{html.escape(initials(tester))}</span></div>"
-            f"<div class='am-computer-only'><h1>Good {part}, {name}</h1>"
-            "<div>Here's the veld fire outlook for Zimbabwe</div></div>"
-            f"<div class='am-phone-only'><h1>{html.escape(shona.get(part, ''))}</h1>"
-            f"<div>{html.escape(shona.get('subtitle', ''))}</div></div>",
+            f"<h1>{html.escape(hello.rstrip('!'))}<span class='am-computer-only' style='display:inline'>, {name}</span></h1>"
+            f"<div>{html.escape(greeting.get('subtitle', ''))}</div>",
             unsafe_allow_html=True,
         )
         districts = logic.load_districts()["district"].tolist()
@@ -383,6 +490,11 @@ def card(key: str):
     return st.container(key=f"card_{key}")
 
 
+def plural(n: int, word: str) -> str:
+    """plural(1, 'district') -> '1 district'; plural(3, 'district') -> '3 districts'."""
+    return f"{n:,} {word}{'' if n == 1 else 's'}"
+
+
 def card_title(text: str, note: str = "") -> None:
     extra = f" <span class='am-muted'>{html.escape(note)}</span>" if note else ""
     st.markdown(f"<div class='am-card-title'>{html.escape(text)}{extra}</div>", unsafe_allow_html=True)
@@ -397,6 +509,14 @@ def legend(vertical: bool = False) -> None:
             for level in logic.RISK_ORDER) + "</div>",
         unsafe_allow_html=True,
     )
+
+
+def tips(items: list[dict]) -> None:
+    """Numbered guidance tips: bold title, then one plain sentence."""
+    st.markdown("".join(
+        f"<div class='am-tip'><span class='n'>{n}</span><div><b>{html.escape(tip['title'])}</b>"
+        f"<small>{html.escape(tip['text'])}</small></div></div>" for n, tip in enumerate(items, 1)),
+        unsafe_allow_html=True)
 
 
 def pill(level: str) -> str:
@@ -415,26 +535,84 @@ CITY_LAYER = pdk.Layer(
 )
 
 
-def district_map(forecast, height: int = 470) -> None:
-    layer = pdk.Layer("GeoJsonLayer", logic.district_map(forecast), get_fill_color="properties.colour",
-                      get_line_color=[255, 255, 255, 160], line_width_min_pixels=0.6, pickable=True)
-    st.pydeck_chart(
-        pdk.Deck(layers=[layer, CITY_LAYER], initial_view_state=VIEW, map_style=None,
-                 tooltip={"html": "<b>{district}</b><br/><b>{words}</b><br/>{detail}"}),
-        height=height, width="stretch",
-    )
+LAYERS = {"districts": "Risk by district", "squares": "Risk by 11 km square", "fires": "Satellite fires last week"}
+HIDDEN = [228, 226, 218, 140]  # risk levels switched off by the filter
 
 
-def square_map(forecast, height: int = 470) -> None:
-    squares = logic.square_polygons(forecast)
-    squares["words"] = squares["risk"].map(logic.RISK_WORDS)
-    layer = pdk.Layer("PolygonLayer", squares, get_polygon="polygon",
-                      get_fill_color="colour", stroked=False, pickable=True)
-    st.pydeck_chart(
-        pdk.Deck(layers=[layer, CITY_LAYER], initial_view_state=VIEW, map_style=None,
-                 tooltip={"html": "<b>{district}</b>, {province}<br/><b>{words}</b>"}),
-        height=height, width="stretch",
+def risk_map(forecast, key: str, height: int = 470, layer: str = "districts", levels=None,
+             detections=None) -> str | None:
+    """The Zimbabwe map. Districts can be clicked: returns the district clicked (or None).
+
+    layer:  'districts', 'squares' or 'fires' (last week's satellite detections over the district map)
+    levels: risk levels to colour (the rest are drawn pale grey); None = all
+    """
+    levels = list(logic.RISK_ORDER) if levels is None else list(levels)
+    shapes = logic.district_map(forecast)
+    for feature in shapes["features"]:
+        props = feature["properties"]
+        level = props.get("level", "").lower()
+        if level in logic.RISK_ORDER and level not in levels:
+            props["colour"] = HIDDEN
+        if layer == "fires":  # fires on top: districts pale so the dots stand out
+            props["colour"] = [240, 238, 230, 200]
+    layers = [pdk.Layer("GeoJsonLayer", shapes, id="districts", get_fill_color="properties.colour",
+                        get_line_color=[90, 90, 90, 120] if layer == "fires" else [255, 255, 255, 170],
+                        line_width_min_pixels=0.6, pickable=True, auto_highlight=True,
+                        highlight_color=[21, 59, 45, 90])]
+    tooltip = {"html": "<b>{district}</b><br/><b>{words}</b><br/>{detail}"}
+    if layer == "squares":
+        squares = logic.square_polygons(forecast[forecast["risk"].isin(levels)])
+        squares["words"] = squares["risk"].map(logic.RISK_WORDS)
+        squares["detail"] = squares["province"]
+        layers.append(pdk.Layer("PolygonLayer", squares, id="squares", get_polygon="polygon",
+                                get_fill_color="colour", stroked=False, pickable=True))
+    if layer == "fires" and detections is not None:
+        dots = detections.assign(words="Satellite fire " + detections["date"] + " " + detections["time"],
+                                 detail="Confidence: " + detections["confidence"])
+        layers.append(pdk.Layer("ScatterplotLayer", dots, id="fires", get_position=["lon", "lat"],
+                                get_fill_color=[200, 61, 50, 200], get_radius=1500, radius_min_pixels=2.5,
+                                pickable=True))
+    event = st.pydeck_chart(
+        pdk.Deck(layers=layers + [CITY_LAYER], initial_view_state=VIEW, map_style=None, tooltip=tooltip),
+        height=height, width="stretch", on_select="rerun", selection_mode="single-object", key=key,
     )
+    picked = (event.selection.objects or {}).get("districts") if event and event.selection else None
+    return picked[0].get("district") if picked else None
+
+
+def district_panel(forecast, weather, district: str) -> None:
+    """What we know about one district this week (shown when it is clicked or searched)."""
+    summary = logic.district_summary(forecast)
+    row = summary[summary["district"] == district]
+    if row.empty:
+        st.info(f"{district} is a town area with no 11 km forecast square: see the district around it.")
+        return
+    row = row.iloc[0]
+    fires = int(forecast.loc[forecast["district"] == district, "fires_last_week"].sum())
+    st.markdown(f"**{html.escape(district)}**, {html.escape(row['province'])}: {pill(row['level'])} "
+                f"{html.escape(logic.RISK_WORDS[row['level']])}", unsafe_allow_html=True)
+    lines = [f"{row['high']} high and {row['medium']} medium of {row['squares']} squares",
+             f"{fires:,} satellite fires last week"]
+    mine = weather[weather["district"] == district]
+    if not mine.empty:
+        w = mine.iloc[0]
+        lines.append(f"Last week: hottest {w['hottest_c']:.0f}°C, humidity {w['humidity_pct']:.0f}%, "
+                     f"wind up to {w['wind_max_kmh']:.0f} km/h, rain {w['rain_mm']:.0f} mm")
+    st.markdown("<div class='am-muted'>" + "<br>".join(html.escape(x) for x in lines) + "</div>",
+                unsafe_allow_html=True)
+
+
+def my_risk(tester: dict, forecast, week_text: str) -> None:
+    """Big risk indicator for the tester's own district (phones)."""
+    level = logic.district_level(forecast, tester["district"])
+    if level is None:
+        return
+    st.markdown(
+        f"<div class='am-phone-only'><div class='am-myrisk' style='border-color:{logic.RISK_HEX[level]}'>"
+        f"<div class='am-muted'>Your district this week ({html.escape(week_text)})</div>"
+        f"<div class='am-myrisk-row'><span class='am-myrisk-dot' style='background:{logic.RISK_HEX[level]}'></span>"
+        f"<div><b>{html.escape(tester['district'])}</b><br>{html.escape(logic.RISK_WORDS[level])}</div></div>"
+        "</div></div>", unsafe_allow_html=True)
 
 
 # --- sign-in (name, role, district, consent; no password) -------------------------------------
@@ -448,7 +626,8 @@ def sign_in_form() -> None:
     districts = logic.load_districts()
     provinces = dict(zip(districts["district"], districts["province"]))
 
-    phone_logo()
+    st.button("← Back to the homepage", key="back_home",
+              on_click=lambda: st.session_state.update(signing_in=False, after_sign_in=None))
     st.markdown("## Welcome to AlertMe")
     st.caption("Weekly veld fire risk for Zimbabwe, from NASA satellite and weather data. "
                "Please sign in to test it.")
@@ -477,4 +656,5 @@ def sign_in_form() -> None:
             if save("sign_ins", row):
                 st.session_state.tester = {"key": key, "role": role, "district": district,
                                            "first_name": name.strip().split()[0]}
+                st.session_state.signing_in = False
                 st.rerun()

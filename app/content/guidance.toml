@@ -1,0 +1,17 @@
+# Fire-safety guidance shown on the Guidance page, the Overview and the homepage.
+# General fire-prevention practice, not data. Each tip: a short title and one or two plain sentences.
+#
+# tips_sn (Shona) is empty on purpose: it needs a Shona speaker, not a machine translation.
+# Petra: to add Shona, copy the English tips into tips_sn and write each one in Shona.
+# Until then, Shona readers see the advice from the Shona alert (alert_sn.toml) and the English tips.
+
+tips_en = [
+  { title = "Make fireguards early", text = "Clear strips of land around your fields, homes, grazing land and stores before the dry season, and keep them clear." },
+  { title = "Don't burn on hot, dry or windy days", text = "Fires spread fastest when it is hot, dry and windy. Check the risk map and the weather first." },
+  { title = "Use other ways to clear land", text = "Plough crop residue into the soil or make compost instead of burning it." },
+  { title = "If you must burn, be ready", text = "Tell your neighbours and local leaders first. Burn early in the morning, with people, water and beaters ready." },
+  { title = "Never leave a fire alone", text = "Stay until the fire is completely out, and check again later for smoke or hot ash." },
+  { title = "Report uncontrolled fires at once", text = "Tell your local leaders, AGRITEX officer or EMA (Environmental Management Agency) straight away." },
+]
+
+tips_sn = []

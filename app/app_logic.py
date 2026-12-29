@@ -11,7 +11,10 @@ import pandas as pd
 
 APP_DIR = Path(__file__).resolve().parent
 DATA_DIR = APP_DIR / "data"
-ALERT_FILE = APP_DIR / "content" / "alert_sn.toml"
+CONTENT_DIR = APP_DIR / "content"
+ALERT_FILE = CONTENT_DIR / "alert_sn.toml"
+# Farmer-facing text: alert_sn.toml (Shona, by Petra) and alert_en.toml (English). Menus stay in English.
+LANGUAGES = {"sn": "Shona", "en": "English"}
 
 NOTICE = "Test version. Do not use this to decide when to burn."
 ROLES = ["Small-scale farmer", "AGRITEX extension officer", "EMA officer", "Other"]
@@ -144,6 +147,39 @@ def part_of_day(hour: int) -> str:
     return "morning" if hour < 12 else "afternoon" if hour < 17 else "evening"
 
 
+def load_detections(which: str) -> pd.DataFrame:
+    """Each satellite fire seen last week (NASA FIRMS): date, time, lat, lon, district, province, confidence."""
+    return pd.read_csv(DATA_DIR / f"detections_{which}.csv", keep_default_na=False)
+
+
+def load_history() -> pd.DataFrame:
+    """Every district's level for every forecast week we have (newest week first)."""
+    history = pd.read_csv(DATA_DIR / "alert_history.csv", keep_default_na=False)
+    return history.sort_values(["week_start", "high", "medium"], ascending=[False, False, False])
+
+
+def week_end(week_start: str) -> str:
+    return str((pd.Timestamp(week_start) + pd.Timedelta(days=6)).date())
+
+
+def district_report(forecast: pd.DataFrame, weather: pd.DataFrame, info_week: dict) -> pd.DataFrame:
+    """One row per district for the downloadable report: level, squares, fires and weather last week."""
+    summary = district_summary(forecast)
+    fires = forecast.groupby("district")["fires_last_week"].sum()
+    report = summary.assign(
+        week=f"{info_week['week_start']} to {info_week['week_end']}",
+        risk=summary["level"].map(RISK_WORDS),
+        fires_last_week=summary["district"].map(fires).astype(int),
+    ).merge(weather, on="district", how="left")
+    return report[["week", "district", "province", "risk", "high", "medium", "squares", "fires_last_week",
+                   "hottest_c", "humidity_pct", "wind_max_kmh", "rain_mm"]].rename(columns={
+        "high": "high_squares", "medium": "medium_squares", "squares": "all_squares"})
+
+
+def to_csv(table: pd.DataFrame) -> bytes:
+    return table.to_csv(index=False).encode("utf-8")
+
+
 def load_weather(which: str) -> pd.DataFrame:
     """Weather last week per district (NASA POWER): hottest day, humidity, strongest wind, total rain."""
     return pd.read_csv(DATA_DIR / f"weather_{which}.csv", keep_default_na=False)
@@ -177,8 +213,23 @@ class _KeepMissing(dict):
         return "{" + key + "}"
 
 
-def load_alert() -> dict:
-    return tomllib.loads(ALERT_FILE.read_text(encoding="utf-8"))
+def load_alert(language: str = "sn") -> dict:
+    """The alert text in Shona ("sn", the default) or English ("en")."""
+    if language not in LANGUAGES:
+        raise ValueError(f"unknown language {language}")
+    return tomllib.loads((CONTENT_DIR / f"alert_{language}.toml").read_text(encoding="utf-8"))
+
+
+def load_guidance() -> dict:
+    """Fire-safety tips: tips_en (English) and tips_sn (Shona, empty until a Shona speaker writes them)."""
+    return tomllib.loads((CONTENT_DIR / "guidance.toml").read_text(encoding="utf-8"))
+
+
+def guidance_tips(language: str) -> tuple[list[dict], bool]:
+    """Tips in the chosen language, and whether they really are in that language (else English is shown)."""
+    guidance = load_guidance()
+    tips = guidance.get(f"tips_{language}") or []
+    return (tips, True) if tips else (guidance["tips_en"], language == "en")
 
 
 def fill_alert(alert: dict, district: str, level: str | None) -> tuple[str, str]:

@@ -120,7 +120,9 @@ def test_risk_words_and_never_safer_to_burn():
 def test_design_numbers_and_features_were_not_copied():
     # the design picture's made-up dates, numbers and features we have no data for
     copied = ["26 Dec", "1 Jan", "Last 24 hours", "Report a Fire", "Teerera", "32°C", "Good morning, Farmer",
-              "+5 from yesterday", "7-Day Fire Risk Forecast"]
+              "+5 from yesterday", "7-Day Fire Risk Forecast",
+              # second design picture: a 4th level, made-up weather and 24-hour fires
+              "Very High", "Mostly sunny", "Feels like", "(24h)", "Highfield", "Chikomba District"]
     for path in list(APP.rglob("*.py")) + list(APP.rglob("*.toml")):
         text = path.read_text(encoding="utf-8")
         assert not [c for c in copied if c in text], path
@@ -167,7 +169,7 @@ def test_every_menu_item_opens_a_real_page():
         assert (APP / file).exists(), file
     labels = [label for _f, label, _p, _i in app_ui.NAV]
     assert len(labels) == len(set(labels))  # the router finds the current page by its label
-    assert [p for *_x, p, _i in app_ui.NAV if p] == ["Home", "Map", "Alerts", "More"]
+    assert [p for *_x, p, _i in app_ui.NAV if p] == ["Home", "Map", "Alerts", "Guidance", "More"]
 
 
 def test_district_counts_and_change_from_last_week():
@@ -204,10 +206,63 @@ def test_alert_fills_district_and_level():
     assert message == "Njodzi HURU {unknown}"  # unknown placeholders stay visible instead of crashing
 
 
-def test_alert_file_loads_and_has_all_levels():
-    alert = logic.load_alert()
-    assert {"title", "message", "levels"} <= set(alert)
+@pytest.mark.parametrize("language", ["sn", "en"])
+def test_alert_file_loads_and_has_all_levels(language):
+    alert = logic.load_alert(language)
+    assert {"title", "message", "levels", "card_title", "card_text", "button", "greeting"} <= set(alert)
     assert set(alert["levels"]) == {"high", "medium", "low"}
+    assert "Do not use it to decide when to burn" in alert["message"] or language == "sn"
+
+
+def test_shona_is_the_default_and_unknown_languages_are_refused():
+    assert logic.load_alert() == logic.load_alert("sn")
+    with pytest.raises(ValueError):
+        logic.load_alert("fr")
+
+
+def test_guidance_falls_back_to_english_until_shona_tips_are_written():
+    tips_en, really_en = logic.guidance_tips("en")
+    assert really_en and len(tips_en) >= 4 and all(tip["title"] and tip["text"] for tip in tips_en)
+    tips, really_shona = logic.guidance_tips("sn")
+    if not logic.load_guidance()["tips_sn"]:
+        assert tips == tips_en and not really_shona  # shown in English, and the page says so
+
+
+# --- satellite detections, alert history and reports ---------------------------------------------
+
+
+@pytest.mark.parametrize("which", ["latest", "example"])
+def test_detections_add_up_to_the_forecasts_fire_counts(which):
+    detections = logic.load_detections(which)
+    forecast = logic.load_forecast(which)
+    assert list(detections.columns) == ["date", "time", "lat", "lon", "district", "province", "confidence"]
+    assert len(detections) == forecast["fires_last_week"].sum()
+    assert set(detections["confidence"]) <= {"High", "Nominal"}
+    week = logic.load_info()[which]
+    assert detections["date"].between(week["fires_start"], week["fires_end"]).all()
+    by_district = detections.groupby("district").size()
+    assert (by_district == logic.fires_last_week(forecast)["by_district"].reindex(by_district.index)).all()
+    assert (APP / "data" / f"detections_{which}.csv").stat().st_size < 500_000
+
+
+def test_alert_history_has_every_district_each_week_and_includes_the_weeks_shown():
+    history = logic.load_history()
+    districts = len(logic.load_districts())
+    assert (history.groupby("week_start").size() == districts).all()
+    info = logic.load_info()
+    assert {info["latest"]["week_start"], info["example"]["week_start"]} <= set(history["week_start"])
+    latest = history[history["week_start"] == info["latest"]["week_start"]]
+    assert dict(latest["level"].value_counts()) == {
+        k: v for k, v in logic.district_counts(logic.load_forecast("latest")).items() if v}
+
+
+def test_district_report_has_one_row_per_district_with_words():
+    info = logic.load_info()["latest"]
+    report = logic.district_report(logic.load_forecast("latest"), logic.load_weather("latest"), info)
+    assert len(report) == len(logic.load_districts())
+    assert set(report["risk"]) <= set(logic.RISK_WORDS.values())
+    assert report["hottest_c"].notna().all()
+    assert b"district" in logic.to_csv(report)[:200]
 
 
 # --- testers and privacy -------------------------------------------------------------------------
@@ -352,6 +407,7 @@ def test_app_code_contains_no_keys_or_passwords():
 
 
 PAGES = ["page_overview.py", "page_map.py", "page_alerts.py", "page_weather.py", "page_fires.py",
+         "page_reports.py", "page_guidance.py", "page_resources.py", "page_settings.py",
          "page_feedback.py", "page_more.py"]
 
 
@@ -370,12 +426,17 @@ def public_app() -> AppTest:
     return app("streamlit_app.py").run()
 
 
-def sign_in(at: AppTest, consent: bool = True) -> AppTest:
+def button(at: AppTest, label: str):
+    return [b for b in at.button if b.label == label][0]
+
+
+def sign_in(at: AppTest, consent: bool = True, start: str = "nav_sign_in") -> AppTest:
+    at.button(key=start).click().run()  # homepage -> sign-in form
     at.text_input[0].set_value("Tendai Moyo")
     at.selectbox[0].set_value("Small-scale farmer")
     at.selectbox[1].set_value("Makoni")
     at.checkbox[0].set_value(consent)
-    at.button[0].click()
+    button(at, "Sign in").click()
     return at.run()
 
 
@@ -385,10 +446,42 @@ def test_notice_is_first_on_the_page():
     assert at.error[0].value.strip("* ") == logic.NOTICE
 
 
-def test_nothing_but_sign_in_before_signing_in():
+def test_homepage_shows_this_weeks_real_numbers_but_nothing_personal():
     at = public_app()
+    assert not at.exception
+    page = " ".join(m.value for m in at.markdown)
+    assert "Know the risk.<br>Protect your land." in page
+    counts = logic.district_counts(logic.load_forecast("latest"))
+    for level, label in [("high", "High risk districts"), ("medium", "Medium risk districts")]:
+        assert f"<div class='label'>{label}</div><div class='num'>{counts[level]:,}</div>" in page
+    assert "Forecasts are experimental" in page and at.error[0].value.strip("* ") == logic.NOTICE
+    assert at.get("deck_gl_json_chart")  # the real map preview
+    assert not at.text_input and not at.radio  # no sign-in or feedback form until asked
+    assert app_storage.MEMORY.rows["sign_ins"] == []
+
+
+def test_sign_in_form_opens_from_the_homepage_and_back():
+    at = public_app()
+    at.button(key="nav_sign_in").click().run()
     assert at.text_input[0].label == "Your name"
-    assert not at.metric and not at.get("deck_gl_json_chart")
+    at.button(key="back_home").click().run()
+    assert not at.text_input and at.button(key="nav_sign_in")
+
+
+def test_explore_risk_map_goes_to_the_map_after_sign_in():
+    at = sign_in(public_app(), start="hero_map")
+    assert not at.exception
+    assert any(m.value == "## Fire Risk Map" for m in at.markdown)
+
+
+def test_english_and_shona_alert_card():
+    at = sign_in(public_app())
+    shona = logic.load_alert("sn")["card_title"]
+    assert any(shona in m.value for m in at.markdown)
+    at.session_state["language"] = "en"
+    at.run()
+    english = logic.load_alert("en")["card_title"]
+    assert any(english in m.value for m in at.markdown) and not any(shona in m.value for m in at.markdown)
 
 
 def test_sign_in_without_consent_is_refused():
@@ -454,7 +547,7 @@ def test_sign_out_returns_to_sign_in():
     [b for b in at.button if b.label == "Sign out"][0].click()
     at.run()
     assert "tester" not in at.session_state
-    assert at.text_input[0].label == "Your name"
+    assert at.button(key="nav_sign_in")  # back on the homepage
 
 
 def test_more_page_has_team_login_link_to_the_locked_dashboard():

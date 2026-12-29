@@ -1,0 +1,34 @@
+# AlertMe alert in English. Same slots and parts as alert_sn.toml (the Shona alert).
+#   {district} -> the tester's district, {level} -> the English word for the risk level from [levels]
+# The advice follows Petra's Shona alert. Petra: please check it says the same thing.
+
+# --- Short card at the top of the Overview page -------------------------------------------
+card_title = "FIRE WARNING"
+card_text = "Fire risk is highest in the red areas. Avoid burning crop residue or lighting fires in your fields."
+button = "View the map"
+
+# --- Full alert on the Alerts page ---------------------------------------------------------
+title = "Veld fire warning for {district}"
+
+message = """
+Fire risk in {district} this week: **{level}**.
+
+Instead of burning:
+- After clearing weeds and crop residue (for example with a tractor), you can plough them into the soil.
+- You can dig them in and make compost or manure.
+
+
+This is only a guide. Do not use it to decide when to burn.
+"""
+
+[levels]
+high = "High"
+medium = "Medium"
+low = "Low"
+
+# --- Greeting in the banner ----------------------------------------------------------------
+[greeting]
+morning = "Good morning!"
+afternoon = "Good afternoon!"
+evening = "Good evening!"
+subtitle = "Here's the veld fire outlook for Zimbabwe."

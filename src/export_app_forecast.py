@@ -7,7 +7,10 @@ It also writes, for each week shown:
     - weather last week per district (NASA POWER, Saturday to Friday before the forecast Monday,
       the same days the model used), and
     - fires seen by satellite last week per square (Monday to Sunday before the forecast),
-and once: simplified district boundaries for the map (geoBoundaries ADM2, CC BY 3.0 IGO).
+    - each of those satellite detections (place, local time, confidence, district), checked to add up
+      exactly to the per-square counts the model used,
+and once:
+    - alert history: every district's level for every 2026 forecast week we have, and simplified district boundaries for the map (geoBoundaries ADM2, CC BY 3.0 IGO).
 
 Risk levels use the model's validated cut-offs:
     high   : probability >= alert_cutoff (high-risk list; ~59-63% of these burned in tests)
@@ -28,13 +31,13 @@ import sys
 import numpy as np
 import pandas as pd
 
-from clean_fires import PROJECT_DIR
+from clean_fires import PROJECT_DIR, clean_detections, static_source_boxes
 from build_weekly_table import load_weather
 from download_weather import WEATHER_DIR
 from features import WEATHER_LAG_DAYS
 from forecast import FORECAST_DIR, load_bundle
-from grid import load_grid
-from live_data import ARCHIVE_LAST_DAY
+from grid import load_grid, square_index
+from live_data import ARCHIVE_LAST_DAY, LIVE_FIRES_DIR, LIVE_SATELLITE, SWITCH_DATE
 
 LIVE_WEATHER_DIR = PROJECT_DIR / "data" / "raw" / "live" / "weather"
 DISTRICT_SHAPES = PROJECT_DIR / "data" / "raw" / "zimbabwe_adm2_simple.geojson"
@@ -70,6 +73,7 @@ def export(date: str, name: str, bundle: dict) -> dict:
     print(f"  {path.relative_to(PROJECT_DIR)}: week of {date}, {len(small):,} squares, "
           f"high {counts.get('high', 0):,}, medium {counts.get('medium', 0):,} ({path.stat().st_size / 1000:.0f} KB)")
     weather_days = export_weather(forecast, week_start, name)
+    export_detections(forecast, week_start, name)
     previous = previous_week(week_start, bundle)
     day = pd.Timedelta(days=1)
     return {"file": path.name, "week_start": str(week_start.date()),
@@ -122,6 +126,79 @@ def export_weather(forecast: pd.DataFrame, week_start: pd.Timestamp, name: str) 
     return days
 
 
+def last_week_detections(week_start: pd.Timestamp) -> pd.DataFrame:
+    """Cleaned satellite detections from Monday to Sunday before the forecast (local dates).
+
+    Reads only the FIRMS files forecast.py already saved (no internet). Science-quality (SP) files
+    are used for days they cover, live (NRT) files for the rest, as in live_data.fetch_fires."""
+    first, last = week_start - pd.Timedelta(days=7), week_start - pd.Timedelta(days=1)
+    if first < SWITCH_DATE:
+        raise ValueError("detections before the satellite switch are not exported")
+    parts = []
+    for path in sorted(LIVE_FIRES_DIR.glob(f"{LIVE_SATELLITE}_*.csv")):
+        part = pd.read_csv(path)
+        parts.append(part.assign(kind="SP" if "_SP_" in path.name else "NRT"))
+    raw = pd.concat(parts, ignore_index=True)
+    day = pd.to_datetime(raw["acq_date"])  # UTC days: keep one extra day each side for local time
+    raw = raw[(day >= first - pd.Timedelta(days=1)) & (day <= last + pd.Timedelta(days=1))]
+    sp_days = set(raw.loc[raw["kind"] == "SP", "acq_date"])
+    raw = raw[(raw["kind"] == "SP") | ~raw["acq_date"].isin(sp_days)]
+    raw = raw.drop_duplicates(["latitude", "longitude", "acq_date", "acq_time"]).drop(columns="kind")
+    clean = clean_detections(raw, static_boxes=static_source_boxes(), verbose=False)
+    local = pd.to_datetime(clean["date_local"])
+    return clean[(local >= first) & (local <= last)]
+
+
+def export_detections(forecast: pd.DataFrame, week_start: pd.Timestamp, name: str) -> None:
+    """Each satellite fire of last week, with its district. Must match the model's counts exactly."""
+    found = last_week_detections(week_start)
+    grid = load_grid()
+    rows, cols = square_index(found["latitude"], found["longitude"])
+    cell = pd.Series(grid["cell_id"].to_numpy(), index=pd.MultiIndex.from_arrays([grid["row"], grid["col"]]))
+    found = found.assign(cell_id=cell.reindex(pd.MultiIndex.from_arrays([rows, cols])).to_numpy())
+
+    counted = found["cell_id"].value_counts()
+    used = forecast.set_index("cell_id")["fires_7d"]
+    used = used[used > 0]
+    if not counted.sort_index().equals(used.astype(int).sort_index().rename("count")):
+        raise ValueError(f"detections for {week_start.date()} don't match the forecast's fire counts")
+
+    where = forecast.set_index("cell_id")[["district", "province"]]
+    time_local = pd.to_datetime(found["datetime_local"].astype(str).str[:16])  # local time, as written
+    small = pd.DataFrame({
+        "date": time_local.dt.strftime("%Y-%m-%d"),
+        "time": time_local.dt.strftime("%H:%M"),
+        "lat": found["latitude"].round(3),
+        "lon": found["longitude"].round(3),
+        "district": found["cell_id"].map(where["district"]),
+        "province": found["cell_id"].map(where["province"]),
+        "confidence": found["confidence"].map({"h": "High", "n": "Nominal"}),
+    }).sort_values(["date", "time", "district"])
+    if small.isna().any().any():
+        raise ValueError("a detection has no district or an unknown confidence")
+    path = APP_DATA / f"detections_{name}.csv"
+    small.to_csv(path, index=False)
+    print(f"  {path.relative_to(PROJECT_DIR)}: {len(small):,} satellite detections ({path.stat().st_size / 1000:.0f} KB)")
+
+
+def export_history(bundle: dict) -> None:
+    """Every district's level for every 2026 forecast week we have (the alert history)."""
+    rows = []
+    for path in sorted(FORECAST_DIR.glob("forecast_2026-*.csv")):
+        forecast = pd.read_csv(path, keep_default_na=False)
+        forecast["risk"] = risk_levels(forecast["fire_probability"], bundle["alert_cutoff"], bundle["watch_cutoff"])
+        summary = district_summary(forecast)
+        fires = forecast.groupby("district")["fires_7d"].sum()
+        summary["fires_last_week"] = summary["district"].map(fires).astype(int)
+        summary.insert(0, "week_start", path.stem.removeprefix("forecast_"))
+        rows.append(summary[["week_start", "district", "province", "level", "high", "medium", "squares",
+                             "fires_last_week"]])
+    history = pd.concat(rows, ignore_index=True)
+    path = APP_DATA / "alert_history.csv"
+    history.to_csv(path, index=False)
+    print(f"  {path.relative_to(PROJECT_DIR)}: {history['week_start'].nunique()} forecast weeks")
+
+
 def export_district_shapes() -> None:
     """District outlines for the map, made smaller: 3 decimals (~100 m) and very close points dropped."""
     shapes = json.loads(DISTRICT_SHAPES.read_text())
@@ -169,6 +246,7 @@ def main() -> None:
     districts[["district", "province"]].drop_duplicates().sort_values(["province", "district"]).to_csv(
         APP_DATA / "districts.csv", index=False)
     export_district_shapes()
+    export_history(bundle)
     print("  app/data/forecast_info.json, app/data/districts.csv")
 
 

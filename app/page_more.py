@@ -1,4 +1,4 @@
-"""About (More on phones): links for phones, how accurate the forecast is, data sources, sign out."""
+"""About (More on phones): links to the other pages, how accurate the forecast is, data sources, sign out."""
 
 import streamlit as st
 
@@ -12,9 +12,10 @@ tested = info["tested_2024_2025"]
 
 ui.header("About AlertMe", "How the forecast works and how accurate it is", info)
 
-with ui.card("morelinks"):
-    st.page_link("page_fires.py", label="Satellite fires last week", icon=":material/local_fire_department:")
-    st.page_link("page_feedback.py", label="Give feedback", icon=":material/rate_review:")
+with ui.card("morelinks"):  # every page that is not in the phone's bottom menu
+    for file, label, phone, icon in ui.NAV:
+        if phone is None:
+            st.page_link(file, label=label, icon=icon)
 
 with ui.card("accuracy"):
     ui.card_title("How accurate is this?")

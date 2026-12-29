@@ -1,0 +1,346 @@
+week_start,district,province,level,high,medium,squares,fires_last_week
+2026-09-07,Hurungwe,Mashonaland West,high,105,8,179,729
+2026-09-07,Makonde,Mashonaland West,high,54,7,69,283
+2026-09-07,Zvimba,Mashonaland West,high,51,0,51,354
+2026-09-07,Chikomba,Mashonaland East,high,49,7,56,100
+2026-09-07,Makoni,Manicaland,high,48,12,66,161
+2026-09-07,Chegutu,Mashonaland West,high,44,0,44,230
+2026-09-07,Kariba,Mashonaland West,high,42,9,77,233
+2026-09-07,Mhondoro-Ngezi,Mashonaland West,high,40,1,41,110
+2026-09-07,Mazowe,Mashonaland Central,high,38,0,38,199
+2026-09-07,Insiza,Matabeleland South,high,37,13,69,205
+2026-09-07,Chirumhanzu,Midlands,high,35,5,40,112
+2026-09-07,Kwekwe,Midlands,high,34,19,75,59
+2026-09-07,Mbire,Mashonaland Central,high,33,8,49,124
+2026-09-07,Gutu,Masvingo,high,32,9,58,80
+2026-09-07,Murehwa,Mashonaland East,high,30,0,30,73
+2026-09-07,Marondera,Mashonaland East,high,29,0,29,137
+2026-09-07,Gweru,Midlands,high,28,15,54,52
+2026-09-07,Shurugwi,Midlands,high,28,1,29,146
+2026-09-07,Masvingo,Masvingo,high,27,10,61,93
+2026-09-07,Mount Darwin,Mashonaland Central,high,27,3,41,80
+2026-09-07,Guruve,Mashonaland Central,high,27,1,28,115
+2026-09-07,Sanyati,Mashonaland West,high,25,11,42,42
+2026-09-07,Shamva,Mashonaland Central,high,24,0,24,145
+2026-09-07,Nyanga,Manicaland,high,22,13,56,38
+2026-09-07,Centenary/ Muzarabani,Mashonaland Central,high,22,4,38,72
+2026-09-07,Goromonzi,Mashonaland East,high,22,0,22,76
+2026-09-07,Binga,Matabeleland North,high,21,21,123,80
+2026-09-07,Seke,Mashonaland East,high,21,0,21,68
+2026-09-07,Chimanimani,Manicaland,high,19,7,36,27
+2026-09-07,Hwedza,Mashonaland East,high,19,3,22,53
+2026-09-07,Bindura,Mashonaland Central,high,19,0,19,85
+2026-09-07,Mutasa,Manicaland,high,18,6,29,38
+2026-09-07,Mutare,Manicaland,high,17,8,49,49
+2026-09-07,Uzumba Maramba Pfungwe,Mashonaland East,high,17,4,23,29
+2026-09-07,Mutoko,Mashonaland East,high,15,10,35,35
+2026-09-07,Rushinga,Mashonaland Central,high,15,6,24,44
+2026-09-07,Hwange,Matabeleland North,low,14,8,263,165
+2026-09-07,Gokwe North,Midlands,high,13,13,63,50
+2026-09-07,Umzingwane,Matabeleland South,high,12,6,23,111
+2026-09-07,Bubi,Matabeleland North,high,11,12,54,50
+2026-09-07,Chipinge,Manicaland,high,10,12,54,41
+2026-09-07,Chiredzi,Masvingo,medium,10,11,172,49
+2026-09-07,Matobo,Matabeleland South,high,9,3,67,31
+2026-09-07,Mberengwa,Midlands,high,7,22,46,63
+2026-09-07,Gokwe South,Midlands,medium,7,11,98,18
+2026-09-07,Umguza,Matabeleland North,high,7,9,51,19
+2026-09-07,Buhera,Manicaland,high,7,6,50,22
+2026-09-07,Harare,Harare,high,6,0,6,8
+2026-09-07,Mudzi,Mashonaland East,high,5,10,40,8
+2026-09-07,Bulawayo,Bulawayo,high,4,1,5,5
+2026-09-07,Zvishavane,Midlands,high,3,11,23,21
+2026-09-07,Bikita,Masvingo,medium,2,3,42,11
+2026-09-07,Harare Rural,Harare,high,2,0,2,1
+2026-09-07,Kadoma Urban,Mashonaland West,high,2,0,2,5
+2026-09-07,Mutare Urban,Manicaland,high,2,0,2,11
+2026-09-07,Zaka,Masvingo,medium,1,8,28,14
+2026-09-07,Gwanda,Matabeleland South,low,1,3,95,24
+2026-09-07,Chinhoyi,Mashonaland West,high,1,0,1,5
+2026-09-07,Chivi,Masvingo,medium,0,5,28,6
+2026-09-07,Bulilima,Matabeleland South,low,0,4,63,35
+2026-09-07,Lupane,Matabeleland North,low,0,3,83,6
+2026-09-07,Tsholotsho,Matabeleland North,low,0,3,67,36
+2026-09-07,Mwenezi,Masvingo,low,0,2,115,1
+2026-09-07,Nkayi,Matabeleland North,low,0,2,41,4
+2026-09-07,Beitbridge,Matabeleland South,low,0,1,123,3
+2026-09-07,Beitbridge Urban,Matabeleland South,low,0,0,2,1
+2026-09-07,Kariba Urban,Mashonaland West,low,0,0,1,0
+2026-09-07,Mangwe,Matabeleland South,low,0,0,59,0
+2026-09-07,Plumtree,Matabeleland South,low,0,0,2,0
+2026-09-14,Hurungwe,Mashonaland West,high,100,11,179,505
+2026-09-14,Makonde,Mashonaland West,high,54,6,69,289
+2026-09-14,Zvimba,Mashonaland West,high,51,0,51,173
+2026-09-14,Makoni,Manicaland,high,50,10,66,65
+2026-09-14,Chikomba,Mashonaland East,high,49,7,56,69
+2026-09-14,Chegutu,Mashonaland West,high,44,0,44,118
+2026-09-14,Insiza,Matabeleland South,high,41,13,69,175
+2026-09-14,Mhondoro-Ngezi,Mashonaland West,high,40,1,41,72
+2026-09-14,Mazowe,Mashonaland Central,high,38,0,38,56
+2026-09-14,Chirumhanzu,Midlands,high,37,3,40,121
+2026-09-14,Kariba,Mashonaland West,high,36,14,77,104
+2026-09-14,Kwekwe,Midlands,high,35,17,75,78
+2026-09-14,Gweru,Midlands,high,34,10,54,64
+2026-09-14,Gutu,Masvingo,high,31,11,58,74
+2026-09-14,Murehwa,Mashonaland East,high,30,0,30,48
+2026-09-14,Marondera,Mashonaland East,high,29,0,29,62
+2026-09-14,Guruve,Mashonaland Central,high,28,0,28,88
+2026-09-14,Mount Darwin,Mashonaland Central,high,27,4,41,36
+2026-09-14,Shurugwi,Midlands,high,27,2,29,89
+2026-09-14,Mbire,Mashonaland Central,high,26,10,49,47
+2026-09-14,Sanyati,Mashonaland West,high,25,10,42,36
+2026-09-14,Centenary/ Muzarabani,Mashonaland Central,high,24,4,38,99
+2026-09-14,Shamva,Mashonaland Central,high,24,0,24,50
+2026-09-14,Masvingo,Masvingo,high,23,13,61,56
+2026-09-14,Goromonzi,Mashonaland East,high,22,0,22,66
+2026-09-14,Seke,Mashonaland East,high,21,0,21,57
+2026-09-14,Hwedza,Mashonaland East,high,19,2,22,40
+2026-09-14,Bindura,Mashonaland Central,high,19,0,19,48
+2026-09-14,Nyanga,Manicaland,high,18,18,56,18
+2026-09-14,Mutoko,Mashonaland East,high,16,9,35,39
+2026-09-14,Mutare,Manicaland,high,16,6,49,23
+2026-09-14,Chimanimani,Manicaland,high,15,8,36,4
+2026-09-14,Mutasa,Manicaland,high,15,6,29,8
+2026-09-14,Binga,Matabeleland North,high,14,20,123,49
+2026-09-14,Gokwe North,Midlands,high,14,11,63,32
+2026-09-14,Uzumba Maramba Pfungwe,Mashonaland East,high,14,4,23,8
+2026-09-14,Umzingwane,Matabeleland South,high,13,6,23,35
+2026-09-14,Hwange,Matabeleland North,medium,11,17,263,132
+2026-09-14,Chiredzi,Masvingo,medium,10,12,172,38
+2026-09-14,Rushinga,Mashonaland Central,high,10,9,24,11
+2026-09-14,Matobo,Matabeleland South,high,10,4,67,35
+2026-09-14,Chipinge,Manicaland,high,8,12,54,11
+2026-09-14,Umguza,Matabeleland North,high,8,11,51,34
+2026-09-14,Buhera,Manicaland,high,8,3,50,6
+2026-09-14,Gokwe South,Midlands,medium,7,11,98,20
+2026-09-14,Bubi,Matabeleland North,high,6,16,54,17
+2026-09-14,Harare,Harare,high,6,0,6,9
+2026-09-14,Mudzi,Mashonaland East,high,5,11,40,5
+2026-09-14,Bulawayo,Bulawayo,high,5,0,5,11
+2026-09-14,Mberengwa,Midlands,medium,4,15,46,18
+2026-09-14,Gwanda,Matabeleland South,low,4,0,95,12
+2026-09-14,Zvishavane,Midlands,high,3,10,23,12
+2026-09-14,Nkayi,Matabeleland North,medium,2,3,41,26
+2026-09-14,Harare Rural,Harare,high,2,0,2,2
+2026-09-14,Kadoma Urban,Mashonaland West,high,2,0,2,0
+2026-09-14,Mutare Urban,Manicaland,high,2,0,2,1
+2026-09-14,Lupane,Matabeleland North,medium,1,8,83,74
+2026-09-14,Zaka,Masvingo,medium,1,5,28,12
+2026-09-14,Bikita,Masvingo,medium,1,4,42,4
+2026-09-14,Mwenezi,Masvingo,low,1,4,115,12
+2026-09-14,Tsholotsho,Matabeleland North,low,1,2,67,11
+2026-09-14,Chinhoyi,Mashonaland West,high,1,0,1,0
+2026-09-14,Bulilima,Matabeleland South,low,0,3,63,10
+2026-09-14,Chivi,Masvingo,low,0,2,28,3
+2026-09-14,Beitbridge,Matabeleland South,low,0,1,123,5
+2026-09-14,Plumtree,Matabeleland South,medium,0,1,2,3
+2026-09-14,Beitbridge Urban,Matabeleland South,low,0,0,2,0
+2026-09-14,Kariba Urban,Mashonaland West,low,0,0,1,0
+2026-09-14,Mangwe,Matabeleland South,low,0,0,59,6
+2026-09-21,Hurungwe,Mashonaland West,high,105,11,179,1151
+2026-09-21,Makoni,Manicaland,high,60,3,66,215
+2026-09-21,Makonde,Mashonaland West,high,55,5,69,524
+2026-09-21,Chikomba,Mashonaland East,high,53,3,56,183
+2026-09-21,Zvimba,Mashonaland West,high,51,0,51,386
+2026-09-21,Insiza,Matabeleland South,high,45,12,69,320
+2026-09-21,Chegutu,Mashonaland West,high,44,0,44,181
+2026-09-21,Kwekwe,Midlands,high,42,23,75,171
+2026-09-21,Kariba,Mashonaland West,high,42,10,77,418
+2026-09-21,Mhondoro-Ngezi,Mashonaland West,high,40,1,41,184
+2026-09-21,Gweru,Midlands,high,38,9,54,222
+2026-09-21,Mazowe,Mashonaland Central,high,38,0,38,222
+2026-09-21,Gutu,Masvingo,high,37,6,58,216
+2026-09-21,Chirumhanzu,Midlands,high,37,3,40,268
+2026-09-21,Sanyati,Mashonaland West,high,31,9,42,107
+2026-09-21,Mbire,Mashonaland Central,high,30,11,49,192
+2026-09-21,Murehwa,Mashonaland East,high,30,0,30,188
+2026-09-21,Marondera,Mashonaland East,high,29,0,29,163
+2026-09-21,Mount Darwin,Mashonaland Central,high,28,2,41,121
+2026-09-21,Guruve,Mashonaland Central,high,28,0,28,268
+2026-09-21,Masvingo,Masvingo,high,27,10,61,159
+2026-09-21,Shurugwi,Midlands,high,27,2,29,177
+2026-09-21,Centenary/ Muzarabani,Mashonaland Central,high,25,3,38,207
+2026-09-21,Shamva,Mashonaland Central,high,24,0,24,149
+2026-09-21,Nyanga,Manicaland,high,23,14,56,68
+2026-09-21,Mutare,Manicaland,high,22,10,49,86
+2026-09-21,Goromonzi,Mashonaland East,high,22,0,22,120
+2026-09-21,Hwedza,Mashonaland East,high,21,1,22,58
+2026-09-21,Seke,Mashonaland East,high,21,0,21,130
+2026-09-21,Binga,Matabeleland North,high,20,26,123,109
+2026-09-21,Chimanimani,Manicaland,high,19,7,36,42
+2026-09-21,Bindura,Mashonaland Central,high,19,0,19,125
+2026-09-21,Mutoko,Mashonaland East,high,18,11,35,54
+2026-09-21,Mutasa,Manicaland,high,18,5,29,43
+2026-09-21,Umzingwane,Matabeleland South,high,18,1,23,161
+2026-09-21,Uzumba Maramba Pfungwe,Mashonaland East,high,17,4,23,24
+2026-09-21,Gokwe North,Midlands,high,16,13,63,82
+2026-09-21,Rushinga,Mashonaland Central,high,16,7,24,108
+2026-09-21,Chiredzi,Masvingo,medium,13,14,172,58
+2026-09-21,Chipinge,Manicaland,high,13,6,54,34
+2026-09-21,Buhera,Manicaland,high,11,6,50,27
+2026-09-21,Bubi,Matabeleland North,high,10,11,54,56
+2026-09-21,Mberengwa,Midlands,high,10,11,46,80
+2026-09-21,Mudzi,Mashonaland East,high,10,11,40,41
+2026-09-21,Matobo,Matabeleland South,high,10,3,67,49
+2026-09-21,Gokwe South,Midlands,medium,9,12,98,40
+2026-09-21,Hwange,Matabeleland North,medium,7,20,263,77
+2026-09-21,Zvishavane,Midlands,high,6,7,23,26
+2026-09-21,Umguza,Matabeleland North,high,6,4,51,39
+2026-09-21,Harare,Harare,high,6,0,6,20
+2026-09-21,Zaka,Masvingo,high,5,6,28,47
+2026-09-21,Lupane,Matabeleland North,medium,4,6,83,183
+2026-09-21,Bulawayo,Bulawayo,high,3,2,5,2
+2026-09-21,Bikita,Masvingo,medium,2,8,42,37
+2026-09-21,Nkayi,Matabeleland North,medium,2,5,41,27
+2026-09-21,Harare Rural,Harare,high,2,0,2,1
+2026-09-21,Kadoma Urban,Mashonaland West,high,2,0,2,2
+2026-09-21,Mutare Urban,Manicaland,high,2,0,2,18
+2026-09-21,Gwanda,Matabeleland South,low,1,4,95,17
+2026-09-21,Tsholotsho,Matabeleland North,low,1,4,67,67
+2026-09-21,Mwenezi,Masvingo,low,1,3,115,34
+2026-09-21,Chinhoyi,Mashonaland West,high,1,0,1,7
+2026-09-21,Bulilima,Matabeleland South,low,0,2,63,18
+2026-09-21,Chivi,Masvingo,low,0,2,28,13
+2026-09-21,Beitbridge,Matabeleland South,low,0,1,123,5
+2026-09-21,Beitbridge Urban,Matabeleland South,low,0,0,2,0
+2026-09-21,Kariba Urban,Mashonaland West,low,0,0,1,0
+2026-09-21,Mangwe,Matabeleland South,low,0,0,59,2
+2026-09-21,Plumtree,Matabeleland South,low,0,0,2,0
+2026-12-14,Chimanimani,Manicaland,high,5,8,36,32
+2026-12-14,Chiredzi,Masvingo,low,2,2,172,78
+2026-12-14,Nyanga,Manicaland,medium,0,6,56,25
+2026-12-14,Mutasa,Manicaland,medium,0,3,29,11
+2026-12-14,Beitbridge,Matabeleland South,low,0,2,123,28
+2026-12-14,Chipinge,Manicaland,low,0,2,54,12
+2026-12-14,Chirumhanzu,Midlands,low,0,2,40,10
+2026-12-14,Hurungwe,Mashonaland West,low,0,1,179,13
+2026-12-14,Beitbridge Urban,Matabeleland South,low,0,0,2,0
+2026-12-14,Bikita,Masvingo,low,0,0,42,0
+2026-12-14,Bindura,Mashonaland Central,low,0,0,19,3
+2026-12-14,Binga,Matabeleland North,low,0,0,123,1
+2026-12-14,Bubi,Matabeleland North,low,0,0,54,1
+2026-12-14,Buhera,Manicaland,low,0,0,50,0
+2026-12-14,Bulawayo,Bulawayo,low,0,0,5,0
+2026-12-14,Bulilima,Matabeleland South,low,0,0,63,0
+2026-12-14,Centenary/ Muzarabani,Mashonaland Central,low,0,0,38,4
+2026-12-14,Chegutu,Mashonaland West,low,0,0,44,4
+2026-12-14,Chikomba,Mashonaland East,low,0,0,56,10
+2026-12-14,Chinhoyi,Mashonaland West,low,0,0,1,0
+2026-12-14,Chivi,Masvingo,low,0,0,28,0
+2026-12-14,Gokwe North,Midlands,low,0,0,63,4
+2026-12-14,Gokwe South,Midlands,low,0,0,98,0
+2026-12-14,Goromonzi,Mashonaland East,low,0,0,22,3
+2026-12-14,Guruve,Mashonaland Central,low,0,0,28,4
+2026-12-14,Gutu,Masvingo,low,0,0,58,0
+2026-12-14,Gwanda,Matabeleland South,low,0,0,95,1
+2026-12-14,Gweru,Midlands,low,0,0,54,7
+2026-12-14,Harare,Harare,low,0,0,6,1
+2026-12-14,Harare Rural,Harare,low,0,0,2,1
+2026-12-14,Hwange,Matabeleland North,low,0,0,263,4
+2026-12-14,Hwedza,Mashonaland East,low,0,0,22,4
+2026-12-14,Insiza,Matabeleland South,low,0,0,69,4
+2026-12-14,Kadoma Urban,Mashonaland West,low,0,0,2,0
+2026-12-14,Kariba,Mashonaland West,low,0,0,77,0
+2026-12-14,Kariba Urban,Mashonaland West,low,0,0,1,0
+2026-12-14,Kwekwe,Midlands,low,0,0,75,10
+2026-12-14,Lupane,Matabeleland North,low,0,0,83,0
+2026-12-14,Makonde,Mashonaland West,low,0,0,69,1
+2026-12-14,Makoni,Manicaland,low,0,0,66,1
+2026-12-14,Mangwe,Matabeleland South,low,0,0,59,0
+2026-12-14,Marondera,Mashonaland East,low,0,0,29,3
+2026-12-14,Masvingo,Masvingo,low,0,0,61,3
+2026-12-14,Matobo,Matabeleland South,low,0,0,67,0
+2026-12-14,Mazowe,Mashonaland Central,low,0,0,38,9
+2026-12-14,Mberengwa,Midlands,low,0,0,46,7
+2026-12-14,Mbire,Mashonaland Central,low,0,0,49,0
+2026-12-14,Mhondoro-Ngezi,Mashonaland West,low,0,0,41,1
+2026-12-14,Mount Darwin,Mashonaland Central,low,0,0,41,3
+2026-12-14,Mudzi,Mashonaland East,low,0,0,40,0
+2026-12-14,Murehwa,Mashonaland East,low,0,0,30,1
+2026-12-14,Mutare,Manicaland,low,0,0,49,0
+2026-12-14,Mutare Urban,Manicaland,low,0,0,2,0
+2026-12-14,Mutoko,Mashonaland East,low,0,0,35,6
+2026-12-14,Mwenezi,Masvingo,low,0,0,115,7
+2026-12-14,Nkayi,Matabeleland North,low,0,0,41,0
+2026-12-14,Plumtree,Matabeleland South,low,0,0,2,0
+2026-12-14,Rushinga,Mashonaland Central,low,0,0,24,2
+2026-12-14,Sanyati,Mashonaland West,low,0,0,42,0
+2026-12-14,Seke,Mashonaland East,low,0,0,21,1
+2026-12-14,Shamva,Mashonaland Central,low,0,0,24,4
+2026-12-14,Shurugwi,Midlands,low,0,0,29,5
+2026-12-14,Tsholotsho,Matabeleland North,low,0,0,67,0
+2026-12-14,Umguza,Matabeleland North,low,0,0,51,0
+2026-12-14,Umzingwane,Matabeleland South,low,0,0,23,0
+2026-12-14,Uzumba Maramba Pfungwe,Mashonaland East,low,0,0,23,1
+2026-12-14,Zaka,Masvingo,low,0,0,28,0
+2026-12-14,Zvimba,Mashonaland West,low,0,0,51,6
+2026-12-14,Zvishavane,Midlands,low,0,0,23,0
+2026-12-21,Chimanimani,Manicaland,medium,1,5,36,16
+2026-12-21,Chiredzi,Masvingo,low,0,5,172,66
+2026-12-21,Chipinge,Manicaland,low,0,3,54,9
+2026-12-21,Nyanga,Manicaland,low,0,2,56,23
+2026-12-21,Kwekwe,Midlands,low,0,1,75,16
+2026-12-21,Makonde,Mashonaland West,low,0,1,69,12
+2026-12-21,Rushinga,Mashonaland Central,low,0,1,24,15
+2026-12-21,Beitbridge,Matabeleland South,low,0,0,123,6
+2026-12-21,Beitbridge Urban,Matabeleland South,low,0,0,2,0
+2026-12-21,Bikita,Masvingo,low,0,0,42,0
+2026-12-21,Bindura,Mashonaland Central,low,0,0,19,0
+2026-12-21,Binga,Matabeleland North,low,0,0,123,0
+2026-12-21,Bubi,Matabeleland North,low,0,0,54,4
+2026-12-21,Buhera,Manicaland,low,0,0,50,0
+2026-12-21,Bulawayo,Bulawayo,low,0,0,5,0
+2026-12-21,Bulilima,Matabeleland South,low,0,0,63,2
+2026-12-21,Centenary/ Muzarabani,Mashonaland Central,low,0,0,38,1
+2026-12-21,Chegutu,Mashonaland West,low,0,0,44,1
+2026-12-21,Chikomba,Mashonaland East,low,0,0,56,1
+2026-12-21,Chinhoyi,Mashonaland West,low,0,0,1,0
+2026-12-21,Chirumhanzu,Midlands,low,0,0,40,4
+2026-12-21,Chivi,Masvingo,low,0,0,28,0
+2026-12-21,Gokwe North,Midlands,low,0,0,63,2
+2026-12-21,Gokwe South,Midlands,low,0,0,98,0
+2026-12-21,Goromonzi,Mashonaland East,low,0,0,22,1
+2026-12-21,Guruve,Mashonaland Central,low,0,0,28,2
+2026-12-21,Gutu,Masvingo,low,0,0,58,2
+2026-12-21,Gwanda,Matabeleland South,low,0,0,95,0
+2026-12-21,Gweru,Midlands,low,0,0,54,4
+2026-12-21,Harare,Harare,low,0,0,6,2
+2026-12-21,Harare Rural,Harare,low,0,0,2,0
+2026-12-21,Hurungwe,Mashonaland West,low,0,0,179,10
+2026-12-21,Hwange,Matabeleland North,low,0,0,263,6
+2026-12-21,Hwedza,Mashonaland East,low,0,0,22,4
+2026-12-21,Insiza,Matabeleland South,low,0,0,69,3
+2026-12-21,Kadoma Urban,Mashonaland West,low,0,0,2,0
+2026-12-21,Kariba,Mashonaland West,low,0,0,77,1
+2026-12-21,Kariba Urban,Mashonaland West,low,0,0,1,0
+2026-12-21,Lupane,Matabeleland North,low,0,0,83,0
+2026-12-21,Makoni,Manicaland,low,0,0,66,4
+2026-12-21,Mangwe,Matabeleland South,low,0,0,59,0
+2026-12-21,Marondera,Mashonaland East,low,0,0,29,1
+2026-12-21,Masvingo,Masvingo,low,0,0,61,3
+2026-12-21,Matobo,Matabeleland South,low,0,0,67,2
+2026-12-21,Mazowe,Mashonaland Central,low,0,0,38,1
+2026-12-21,Mberengwa,Midlands,low,0,0,46,4
+2026-12-21,Mbire,Mashonaland Central,low,0,0,49,0
+2026-12-21,Mhondoro-Ngezi,Mashonaland West,low,0,0,41,3
+2026-12-21,Mount Darwin,Mashonaland Central,low,0,0,41,1
+2026-12-21,Mudzi,Mashonaland East,low,0,0,40,1
+2026-12-21,Murehwa,Mashonaland East,low,0,0,30,2
+2026-12-21,Mutare,Manicaland,low,0,0,49,2
+2026-12-21,Mutare Urban,Manicaland,low,0,0,2,0
+2026-12-21,Mutasa,Manicaland,low,0,0,29,1
+2026-12-21,Mutoko,Mashonaland East,low,0,0,35,6
+2026-12-21,Mwenezi,Masvingo,low,0,0,115,8
+2026-12-21,Nkayi,Matabeleland North,low,0,0,41,0
+2026-12-21,Plumtree,Matabeleland South,low,0,0,2,0
+2026-12-21,Sanyati,Mashonaland West,low,0,0,42,3
+2026-12-21,Seke,Mashonaland East,low,0,0,21,2
+2026-12-21,Shamva,Mashonaland Central,low,0,0,24,2
+2026-12-21,Shurugwi,Midlands,low,0,0,29,1
+2026-12-21,Tsholotsho,Matabeleland North,low,0,0,67,0
+2026-12-21,Umguza,Matabeleland North,low,0,0,51,0
+2026-12-21,Umzingwane,Matabeleland South,low,0,0,23,3
+2026-12-21,Uzumba Maramba Pfungwe,Mashonaland East,low,0,0,23,1
+2026-12-21,Zaka,Masvingo,low,0,0,28,0
+2026-12-21,Zvimba,Mashonaland West,low,0,0,51,8
+2026-12-21,Zvishavane,Midlands,low,0,0,23,0

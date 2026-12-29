@@ -3,12 +3,14 @@
     .venv\\Scripts\\streamlit run app\\streamlit_app.py
 
 This file is the "router": it draws what every page shares (test notice, sidebar on computers,
-bottom bar on phones, sign-in), then runs the page the tester chose.
+bottom bar on phones), shows the public homepage or the sign-in form to visitors, then runs the
+page the tester chose.
 """
 
 import streamlit as st
 
 import app_logic as logic
+import app_home as home
 import app_ui as ui
 from app_common import save, storage
 
@@ -33,10 +35,17 @@ if not storage().saves_permanently:
 if not st.session_state.get("visit_logged"):  # count one visit per browser session
     st.session_state.visit_logged = save("visits", {"page": "public"})
 
-if "tester" not in st.session_state:  # (1) sign in before seeing anything else
-    ui.sidebar(None, None, 0)
-    ui.sign_in_form()
+if "tester" not in st.session_state:  # visitors: public homepage, or the sign-in form
+    if st.session_state.get("signing_in"):
+        home.top_nav(home=False)
+        ui.sign_in_form()
+    else:
+        home.landing()
     st.stop()
+
+after = st.session_state.pop("after_sign_in", None)  # e.g. "Explore Risk Map" on the homepage
+if after:
+    st.switch_page(after)
 
 forecast = logic.load_forecast(ui.week_choice())
 current = next(file for file, label, *_ in ui.NAV if label == page.title)
