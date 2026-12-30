@@ -4,7 +4,7 @@ import uuid
 
 import streamlit as st
 
-from app_storage import get_storage
+from app_storage import get_auth, get_storage
 
 LOCAL_SALT = "local-test-only"  # used only when no Supabase is configured (nothing is saved then)
 
@@ -19,6 +19,11 @@ def secrets() -> dict:
 
 def storage():
     return get_storage(secrets())
+
+
+def auth():
+    """Accounts: Supabase Auth when Supabase is set up, otherwise in-memory test accounts."""
+    return get_auth(secrets())
 
 
 def privacy_salt() -> str | None:

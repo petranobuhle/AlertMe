@@ -17,7 +17,7 @@ import pydeck as pdk
 import streamlit as st
 
 import app_logic as logic
-from app_common import privacy_salt, save
+from app_common import auth, privacy_salt, save
 
 # --- design system: every colour the website uses ---------------------------------------------
 FOREST = "#153B2D"  # menus, top banner, phone bar
@@ -662,7 +662,141 @@ def my_risk(tester: dict, forecast, week_text: str) -> None:
         "</div></div>", unsafe_allow_html=True)
 
 
-# --- sign-in (name, role, district, consent; no password) -------------------------------------
+# --- sign-in: an account (email + password, Supabase Auth) or a guest (name, role, district) ----
+
+AUTH_MODES = {"signin": "Sign in", "create": "Create account", "guest": "Continue as guest"}
+MAX_FAILED_SIGN_INS, FAILED_WINDOW_S = 5, 300
+
+PRIVACY_TEXT = (
+    "**What we collect and why:** your name, role and district, which pages you open, and your "
+    "feedback. We use it only to improve this test of AlertMe. Your name is never shown in reports "
+    "or downloads. You can ask us to delete your data at any time: [CONTACT DETAILS]."
+)
+ACCOUNT_PRIVACY = (" If you create an account, your email and password are kept by our sign-in service "
+                   "(Supabase). Your password is stored only in scrambled form: nobody, including us, can read it.")
+
+
+def _start(key: str, name: str, role: str, district: str, email: str = "") -> None:
+    """Record the sign-in and open the app."""
+    if save("sign_ins", {"tester_key": key, "name": name, "role": role, "district": district, "consent": True}):
+        st.session_state.tester = {"key": key, "role": role, "district": district,
+                                   "first_name": name.split()[0], "email": email}
+        st.session_state.signing_in = False
+        st.session_state.pop("failed_sign_ins", None)
+        st.rerun()
+
+
+def _go_to_sign_in(note: tuple[str, str], email: str = "") -> None:
+    # A widget's value can't change after it is drawn in this run, so ask for it before the next run
+    st.session_state.auth_mode_next = "signin"
+    st.session_state.signin_email_next = email
+    st.session_state.auth_note = note
+    st.rerun()
+
+
+def _too_many_failed_sign_ins() -> bool:
+    now = datetime.now().timestamp()
+    recent = [t for t in st.session_state.get("failed_sign_ins", []) if now - t < FAILED_WINDOW_S]
+    st.session_state.failed_sign_ins = recent
+    return len(recent) >= MAX_FAILED_SIGN_INS
+
+
+def _account_sign_in(auth, salt: str, provinces: dict) -> None:
+    with st.form("account_sign_in", border=False):
+        email = st.text_input("Email", key="signin_email", autocomplete="email", max_chars=254)
+        password = st.text_input("Password", type="password", autocomplete="current-password",
+                                 max_chars=logic.MAX_PASSWORD)
+        submitted = st.form_submit_button("Sign in", type="primary", width="stretch")
+    st.caption("New to AlertMe? Choose **Create account** above. No email? Choose **Continue as guest**.")
+    if not submitted:
+        return
+    if _too_many_failed_sign_ins():
+        st.warning("Too many wrong tries. Please wait 5 minutes and try again.")
+        return
+    errors = logic.email_errors(email) + ([] if password else ["Please enter your password."])
+    for error in errors:
+        st.warning(error)
+    if errors:
+        return
+    result = auth.sign_in(email.strip(), password)
+    if result.status == "signed_in":
+        profile = result.profile
+        name, role, district = str(profile.get("name", "")).strip(), profile.get("role"), profile.get("district")
+        if logic.sign_in_errors(name, role, district, True) or district not in provinces:
+            st.error("Your account is missing your name, role or district. Please contact us: [CONTACT DETAILS].")
+            return
+        _start(logic.account_key(result.user_id, salt), name, role, district, result.email)
+        return
+    if result.status == "wrong_password":
+        st.session_state.failed_sign_ins.append(datetime.now().timestamp())
+    st.warning({
+        "wrong_password": "Wrong email or password. Please try again.",
+        "not_confirmed": "Please confirm your email first: open the link we sent you, then sign in.",
+        "rate_limited": "Too many tries just now. Please wait a few minutes and try again.",
+    }.get(result.status, "Sorry, we couldn't reach the sign-in service. Please try again in a minute."))
+
+
+def _create_account(auth, districts) -> None:
+    provinces = dict(zip(districts["district"], districts["province"]))
+    with st.form("create_account", border=False):
+        name = st.text_input("Your name", max_chars=logic.MAX_NAME)
+        role = st.selectbox("Your role", logic.ROLES, index=None, placeholder="Choose your role")
+        district = st.selectbox("Your district", districts["district"].tolist(), index=None,
+                                placeholder="Choose your district",
+                                format_func=lambda d: f"{d} ({provinces[d]})")
+        email = st.text_input("Email", autocomplete="email", max_chars=254)
+        password = st.text_input(f"Password (at least {logic.MIN_PASSWORD} characters)", type="password",
+                                 autocomplete="new-password", max_chars=logic.MAX_PASSWORD)
+        password_again = st.text_input("Type the password again", type="password",
+                                       autocomplete="new-password", max_chars=logic.MAX_PASSWORD)
+        st.markdown(PRIVACY_TEXT + ACCOUNT_PRIVACY)
+        consent = st.checkbox("I agree to take part in this test and for my answers to be stored as described.")
+        submitted = st.form_submit_button("Create account", type="primary", width="stretch")
+    if not submitted:
+        return
+    errors = logic.account_errors(name, role, district, email, password, password_again, consent)
+    for error in errors:
+        st.warning(error)
+    if errors:
+        return
+    email = email.strip()
+    result = auth.sign_up(email, password, {"name": name.strip(), "role": role, "district": district,
+                                             "consent": True})
+    if result.status == "already_exists":
+        _go_to_sign_in(("info", "You already have an account with this email. Please sign in."), email)
+    elif result.status == "check_email":
+        _go_to_sign_in(("success", f"Almost done! We sent a link to {email}. Open it to confirm your "
+                                   "email, then come back here and sign in."), email)
+    elif result.status == "signed_in":
+        _go_to_sign_in(("success", "Your account is ready. Please sign in."), email)
+    else:
+        st.warning({
+            "weak_password": "Please choose a stronger password: longer, with letters and numbers.",
+            "invalid_email": "Please check your email address.",
+            "rate_limited": "Too many sign-up emails were sent in the last hour. Please try again later, "
+                            "or continue as a guest for now.",
+        }.get(result.status, "Sorry, we couldn't create your account just now. Please try again in a minute."))
+
+
+def _guest(salt: str, districts) -> None:
+    provinces = dict(zip(districts["district"], districts["province"]))
+    st.caption("No email needed. AlertMe won't remember you next time.")
+    with st.form("sign_in", border=False):
+        name = st.text_input("Your name", max_chars=logic.MAX_NAME)
+        role = st.selectbox("Your role", logic.ROLES, index=None, placeholder="Choose your role")
+        district = st.selectbox("Your district", districts["district"].tolist(), index=None,
+                                placeholder="Choose your district",
+                                format_func=lambda d: f"{d} ({provinces[d]})")
+        st.markdown(PRIVACY_TEXT)
+        consent = st.checkbox("I agree to take part in this test and for my answers to be stored as described.")
+        submitted = st.form_submit_button("Continue as guest", type="primary", width="stretch")
+    if submitted:
+        errors = logic.sign_in_errors(name, role, district, consent)
+        for error in errors:
+            st.warning(error)
+        if not errors:
+            _start(logic.tester_key(name, district, salt), name.strip(), role, district)
+
 
 def sign_in_form() -> None:
     salt = privacy_salt()
@@ -672,6 +806,12 @@ def sign_in_form() -> None:
 
     districts = logic.load_districts()
     provinces = dict(zip(districts["district"], districts["province"]))
+    state = st.session_state
+    if "auth_mode_next" in state:
+        state.auth_mode = state.pop("auth_mode_next")
+        state.signin_email = state.pop("signin_email_next", "")
+    if state.get("auth_mode") not in AUTH_MODES:
+        state.auth_mode = "signin"
 
     st.button("← Back to the homepage", key="back_home",
               on_click=lambda: st.session_state.update(signing_in=False, after_sign_in=None))
@@ -681,33 +821,17 @@ def sign_in_form() -> None:
         st.caption("Protect homes, fields and grazing land from veld fires.")
     with form_col:
         st.markdown("## Welcome to AlertMe")
-        st.caption("Weekly veld fire risk for Zimbabwe, from NASA satellite and weather data. "
-                   "Please sign in to test it.")
+        st.caption("Weekly veld fire risk for Zimbabwe, from NASA satellite and weather data.")
+        mode = st.segmented_control("How do you want to continue?", list(AUTH_MODES), required=True,
+                                    format_func=AUTH_MODES.get, key="auth_mode", label_visibility="collapsed")
+        note = state.pop("auth_note", None)
+        if note:
+            (st.success if note[0] == "success" else st.info)(note[1])
         signin_card = st.container(key="card_signin")
     with signin_card:
-        with st.form("sign_in", border=False):
-            name = st.text_input("Your name", max_chars=logic.MAX_NAME)
-            role = st.selectbox("Your role", logic.ROLES, index=None, placeholder="Choose your role")
-            district = st.selectbox("Your district", districts["district"].tolist(), index=None,
-                                    placeholder="Choose your district",
-                                    format_func=lambda d: f"{d} ({provinces[d]})")
-            st.markdown(
-                "**What we collect and why:** your name, role and district, which pages you open, and your "
-                "feedback. We use it only to improve this test of AlertMe. Your name is never shown in "
-                "reports or downloads. You can ask us to delete your data at any time: [CONTACT DETAILS]."
-            )
-            consent = st.checkbox("I agree to take part in this test and for my answers to be stored as described.")
-            submitted = st.form_submit_button("Sign in", type="primary", width="stretch")
-
-    if submitted:
-        errors = logic.sign_in_errors(name, role, district, consent)
-        for error in errors:
-            st.warning(error)
-        if not errors:
-            key = logic.tester_key(name, district, salt)
-            row = {"tester_key": key, "name": name.strip(), "role": role, "district": district, "consent": True}
-            if save("sign_ins", row):
-                st.session_state.tester = {"key": key, "role": role, "district": district,
-                                           "first_name": name.strip().split()[0]}
-                st.session_state.signing_in = False
-                st.rerun()
+        if mode == "create":
+            _create_account(auth(), districts)
+        elif mode == "guest":
+            _guest(salt, districts)
+        else:
+            _account_sign_in(auth(), salt, provinces)

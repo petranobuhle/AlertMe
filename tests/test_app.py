@@ -25,6 +25,7 @@ SQL = (APP / "supabase_schema.sql").read_text()
 @pytest.fixture(autouse=True)
 def empty_memory():
     app_storage.MEMORY.rows = {table: [] for table in app_storage.TABLES}
+    app_storage.MEMORY_AUTH.users = {}
 
 
 # --- forecast files the app reads --------------------------------------------------------------
@@ -446,13 +447,137 @@ def button(at: AppTest, label: str):
 
 
 def sign_in(at: AppTest, consent: bool = True, start: str = "nav_sign_in") -> AppTest:
+    """Continue as a guest (name, role, district)."""
     at.button(key=start).click().run()  # homepage -> sign-in form
+    at.segmented_control(key="auth_mode").set_value("guest").run()
     at.text_input[0].set_value("Tendai Moyo")
     at.selectbox[0].set_value("Small-scale farmer")
     at.selectbox[1].set_value("Makoni")
     at.checkbox[0].set_value(consent)
+    button(at, "Continue as guest").click()
+    return at.run()
+
+
+EMAIL, PASSWORD = "tendai@example.com", "veld-fire-2026"
+
+
+def create_account(at: AppTest, email: str = EMAIL, password: str = PASSWORD, again: str | None = None,
+                   consent: bool = True) -> AppTest:
+    at.button(key="nav_sign_in").click().run()
+    at.segmented_control(key="auth_mode").set_value("create").run()
+    for box, value in zip(at.text_input, ["Tendai Moyo", email, password, password if again is None else again]):
+        box.set_value(value)
+    at.selectbox[0].set_value("AGRITEX extension officer")
+    at.selectbox[1].set_value("Makoni")
+    at.checkbox[0].set_value(consent)
+    button(at, "Create account").click()
+    return at.run()
+
+
+def account_sign_in(at: AppTest, email: str = EMAIL, password: str = PASSWORD) -> AppTest:
+    at.text_input(key="signin_email").set_value(email)
+    at.text_input[1].set_value(password)
     button(at, "Sign in").click()
     return at.run()
+
+
+def test_sign_in_page_starts_on_email_and_password():
+    at = public_app()
+    at.button(key="nav_sign_in").click().run()
+    assert at.segmented_control(key="auth_mode").value == "signin"
+    assert [b.label for b in at.text_input] == ["Email", "Password"]
+    proto = at.text_input[1].proto
+    assert proto.type == proto.PASSWORD  # dots, not letters
+
+
+def test_create_account_then_sign_in_with_email_and_password():
+    at = create_account(public_app())
+    assert not at.exception
+    assert any("account is ready" in s.value for s in at.success)
+    assert at.segmented_control(key="auth_mode").value == "signin"
+    assert at.text_input(key="signin_email").value == EMAIL  # filled in for them
+    assert app_storage.MEMORY.rows["sign_ins"] == []  # not signed in until they sign in
+
+    at = account_sign_in(at)
+    assert not at.exception and at.session_state["tester"]["district"] == "Makoni"
+    row = app_storage.MEMORY.rows["sign_ins"][0]
+    assert row["role"] == "AGRITEX extension officer" and len(row["tester_key"]) == 16
+    assert EMAIL not in str(row) and PASSWORD not in str(row)  # no email or password in our tables
+    at.switch_page("page_settings.py").run()
+    assert any(EMAIL in c.value for c in at.caption)
+
+
+def test_existing_email_is_told_it_already_has_an_account():
+    at = create_account(public_app())
+    at.button(key="back_home").click().run()
+    at = create_account(at, password="another-password")
+    assert any("already have an account" in i.value for i in at.info)
+    assert at.segmented_control(key="auth_mode").value == "signin"
+    assert at.text_input(key="signin_email").value == EMAIL
+    assert len(app_storage.MEMORY_AUTH.users) == 1
+
+
+def test_returning_user_signs_back_in_after_signing_out():
+    at = account_sign_in(create_account(public_app()))
+    first_key = at.session_state["tester"]["key"]
+    at.switch_page("page_settings.py").run()
+    at.button(key="settings_sign_out").click().run()
+    assert "tester" not in at.session_state
+    at.button(key="nav_sign_in").click().run()
+    at = account_sign_in(at)
+    assert at.session_state["tester"]["key"] == first_key  # same person, same code
+
+
+def test_wrong_password_is_refused_and_many_tries_are_blocked():
+    at = create_account(public_app())
+    for _ in range(5):
+        at = account_sign_in(at, password="wrong-password")
+        assert any("Wrong email or password" in w.value for w in at.warning)
+    at = account_sign_in(at)  # even the right password must wait now
+    assert any("wait 5 minutes" in w.value for w in at.warning) and "tester" not in at.session_state
+
+
+def test_create_account_checks_the_form():
+    errors = logic.account_errors("", None, None, "not-an-email", "short", "short", False)
+    assert len(errors) == 6
+    assert logic.account_errors("Tendai", "Other", "Makoni", "t@example.com", "long-enough", "different", True) \
+        == ["The two passwords are not the same."]
+    assert logic.account_errors("Tendai", "Other", "Makoni", "t@example.com", "long-enough", "long-enough", True) == []
+    at = create_account(public_app(), again="something-else")
+    assert any("not the same" in w.value for w in at.warning) and not app_storage.MEMORY_AUTH.users
+
+
+def test_supabase_answers_are_read_correctly():
+    read_up, read_in = app_storage.sign_up_result, app_storage.sign_in_result
+    assert read_up(200, {"id": "u1", "email": "a@b.co", "identities": []}).status == "already_exists"
+    assert read_up(200, {"id": "u1", "email": "a@b.co", "identities": [{"id": "x"}]}).status == "check_email"
+    assert read_up(200, {"access_token": "t", "user": {"id": "u1", "identities": [{}]}}).status == "signed_in"
+    assert read_up(422, {"error_code": "user_already_exists"}).status == "already_exists"
+    assert read_up(422, {"error_code": "weak_password"}).status == "weak_password"
+    assert read_up(429, {"error_code": "over_email_send_rate_limit"}).status == "rate_limited"
+    assert read_up(599, {}).status == "error"
+    ok = read_in(200, {"access_token": "t", "user": {"id": "u1", "email": "a@b.co",
+                                                     "user_metadata": {"district": "Makoni"}}})
+    assert (ok.status, ok.user_id, ok.profile["district"]) == ("signed_in", "u1", "Makoni")
+    assert read_in(400, {"error_code": "invalid_credentials"}).status == "wrong_password"
+    assert read_in(400, {"error_code": "email_not_confirmed"}).status == "not_confirmed"
+    assert read_in(400, {"error": "invalid_grant", "error_description": "Email not confirmed"}).status \
+        == "not_confirmed"
+    assert read_in(599, {}).status == "error"
+
+
+def test_test_accounts_never_keep_the_password_itself():
+    app_storage.MEMORY_AUTH.sign_up(EMAIL, PASSWORD, {"name": "Tendai"})
+    assert PASSWORD not in str(app_storage.MEMORY_AUTH.users)
+    assert app_storage.MEMORY_AUTH.sign_in(EMAIL.upper(), PASSWORD).status == "signed_in"
+
+
+def test_supabase_secrets_use_supabase_auth_with_the_public_key_only():
+    auth = app_storage.get_auth({"supabase": {"url": "https://x.supabase.co", "public_key": "pub",
+                                              "secret_key": "sec"}})
+    assert isinstance(auth, app_storage.SupabaseAuth) and auth.public_key == "pub"
+    assert "sec" not in str(vars(auth))
+    assert app_storage.get_auth({}) is app_storage.MEMORY_AUTH
 
 
 def test_notice_is_first_on_the_page():
@@ -478,7 +603,7 @@ def test_homepage_shows_this_weeks_real_numbers_but_nothing_personal():
 def test_sign_in_form_opens_from_the_homepage_and_back():
     at = public_app()
     at.button(key="nav_sign_in").click().run()
-    assert at.text_input[0].label == "Your name"
+    assert at.text_input[0].label == "Email"
     at.button(key="back_home").click().run()
     assert not at.text_input and at.button(key="nav_sign_in")
 

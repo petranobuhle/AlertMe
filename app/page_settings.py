@@ -24,7 +24,12 @@ with ui.card("profile"):
         f"<div class='am-user'><div class='am-avatar'>{html.escape(ui.initials(me))}</div><div>"
         f"<b>{html.escape(me['first_name'])}</b><br><span class='am-muted'>{html.escape(me['role'])}, "
         f"{html.escape(me['district'])}</span></div></div>", unsafe_allow_html=True)
-    st.caption("To change your district, sign out and sign in again with the new district.")
+    if me.get("email"):
+        st.caption(f"Signed in with your account: {me['email']}. Changing your district here isn't "
+                   "available yet.")
+    else:
+        st.caption("You are a guest. To change your district, sign out and continue again with the new "
+                   "district, or create an account so AlertMe remembers you.")
 
 with ui.card("notifications"):
     ui.card_title("Notifications", "not available yet")

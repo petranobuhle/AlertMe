@@ -4,6 +4,7 @@ import hashlib
 import hmac
 import io
 import json
+import re
 import tomllib
 from pathlib import Path
 
@@ -266,6 +267,40 @@ def sign_in_errors(name: str, role: str | None, district: str | None, consent: b
         errors.append("Please choose your role.")
     if not district:
         errors.append("Please choose your district.")
+    if not consent:
+        errors.append("Please tick the consent box to continue.")
+    return errors
+
+
+def account_key(user_id: str, salt: str) -> str:
+    """Like tester_key, but for an account: the same code every time, without revealing who it is."""
+    return hmac.new(salt.encode(), f"account|{user_id}".encode(), hashlib.sha256).hexdigest()[:16]
+
+
+MIN_PASSWORD, MAX_PASSWORD = 8, 72  # Supabase uses bcrypt, which reads at most 72 bytes
+EMAIL_PATTERN = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
+
+
+def email_errors(email: str) -> list[str]:
+    email = email.strip()
+    if not email:
+        return ["Please enter your email address."]
+    if len(email) > 254 or not EMAIL_PATTERN.match(email):
+        return ["Please check your email address: it should look like name@example.com."]
+    return []
+
+
+def account_errors(name: str, role, district, email: str, password: str, password_again: str,
+                   consent: bool) -> list[str]:
+    errors = sign_in_errors(name, role, district, consent)
+    errors = [e for e in errors if "consent" not in e]
+    errors += email_errors(email)
+    if len(password) < MIN_PASSWORD:
+        errors.append(f"Please use a password of at least {MIN_PASSWORD} characters.")
+    elif len(password.encode()) > MAX_PASSWORD:
+        errors.append(f"Please use a password of at most {MAX_PASSWORD} characters.")
+    elif password != password_again:
+        errors.append("The two passwords are not the same.")
     if not consent:
         errors.append("Please tick the consent box to continue.")
     return errors
