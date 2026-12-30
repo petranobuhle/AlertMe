@@ -644,6 +644,15 @@ def test_sign_in_form_opens_from_the_homepage_and_back():
     assert not at.text_input and at.button(key="nav_sign_in")
 
 
+def test_feedback_is_easy_to_find():
+    at = sign_in(public_app(), start="footer_feedback")  # homepage footer -> sign in -> feedback form
+    assert not at.exception
+    assert any(m.value == "## Feedback" for m in at.markdown) and at.radio
+    at = sign_in(public_app())  # the Overview page links to it too
+    assert any(link.proto.page == "page_feedback" and link.proto.label == "Give feedback"
+               for link in at.get("page_link"))
+
+
 def test_explore_risk_map_goes_to_the_map_after_sign_in():
     at = sign_in(public_app(), start="hero_map")
     assert not at.exception

@@ -117,3 +117,10 @@ with guide_col, ui.card("guidance"):
     st.markdown(ui.picture("fireguard", "am-photo am-photo-short"), unsafe_allow_html=True)
     ui.tips(tips[:3])
     st.page_link("page_guidance.py", label="View all guidance", icon=":material/arrow_forward:")
+
+with ui.card("feedbackcta"):
+    text_col, link_col = st.columns([3, 1], vertical_alignment="center")
+    text_col.markdown("**Tell us what you think.** Was this week's alert clear? Would it change how you clear "
+                      "land? Your answers help us improve AlertMe.")
+    with link_col:
+        st.page_link("page_feedback.py", label="Give feedback", icon=":material/rate_review:")

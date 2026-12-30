@@ -164,6 +164,7 @@ def footer(info: dict) -> None:
         about, data, privacy = st.columns(3, gap="large")
         about.markdown(f"{ui.LOGO_HTML}<p>A student project testing weekly veld-fire warnings for Zimbabwe.</p>"
                        f"<p>Contact: {ui.CONTACT_LINK}</p>", unsafe_allow_html=True)
+        about.button("Give feedback", key="footer_feedback", on_click=go_sign_in, args=("page_feedback.py",))
         data.markdown(
             "<b>Data</b><br>Fires: NASA FIRMS (VIIRS)<br>Weather: NASA POWER<br>"
             "Districts: geoBoundaries (CC BY 3.0 IGO)<br>"

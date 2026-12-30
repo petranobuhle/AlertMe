@@ -15,7 +15,6 @@ from zoneinfo import ZoneInfo
 
 import pydeck as pdk
 import streamlit as st
-import streamlit.components.v1 as components
 
 import app_logic as logic
 from app_common import auth, privacy_salt, save
@@ -318,6 +317,10 @@ section[data-testid="stSidebar"] [data-testid="stPageLink"] a:hover {{ backgroun
 .st-key-footer {{ background: {FOREST}; border-radius: {RADIUS}; padding: 1.6rem 1.8rem 1rem 1.8rem; color: #dfe8e2; }}
 .st-key-footer * {{ color: #dfe8e2; }}
 .st-key-footer b {{ color: #fff; }}
+.st-key-footer a {{ color: #ffd19e !important; text-decoration: underline; }}
+.st-key-footer_feedback button {{ background: {BUTTON}; border: none; border-radius: 8px; }}
+.st-key-footer_feedback button:hover {{ background: #9a4717; }}
+.st-key-footer_feedback button p {{ color: #fff !important; font-weight: 600; }}
 .am-copyright {{ font-size: .75rem; opacity: .7; margin-top: 1.6rem; }}
 .am-disclaimer {{ border-top: 1px solid rgba(255,255,255,.18); padding-top: .8rem; margin-top: .6rem; font-size: .85rem; }}
 .am-weather-4 {{ grid-template-columns: repeat(4, 1fr); }}
@@ -884,7 +887,7 @@ def sign_in_form() -> None:
         state.auth_mode = "signin"
     mode = state.auth_mode
     if state.pop("scroll_top", False):
-        components.html(SCROLL_TOP, height=0)
+        st.iframe(SCROLL_TOP, height=1)  # our own fixed script, never user input
 
     with st.container(key="authpage"):
         form_col, side_col = st.columns([1, 1.05], gap="large")
