@@ -11,5 +11,6 @@ secrets.toml
 # Design picture: kept on this computer only
 Designer.png
 
-# Full-size AI pictures (2-3 MB each). The app uses the small copies in app/static/images/
-images/
+# Full-size AI pictures (2-3 MB each), top folder only. The app uses the small copies in
+# app/static/images/, which must be committed.
+/images/

@@ -144,6 +144,13 @@ def test_only_our_own_small_pictures():
     assert "enableStaticServing = true" in (PROJECT / ".streamlit" / "config.toml").read_text()
 
 
+def test_website_pictures_are_not_ignored_by_git():
+    # .gitignore once had "images/", which also hid app/static/images: the site went online without pictures
+    pictures = [str(p.relative_to(PROJECT)) for p in (APP / "static" / "images").glob("*.webp")]
+    ignored = subprocess.run(["git", "check-ignore", *pictures], cwd=PROJECT, capture_output=True, text=True)
+    assert pictures and ignored.stdout.strip() == "", ignored.stdout
+
+
 def test_no_emojis_in_the_website():
     emoji = re.compile("[\U0001F300-\U0001FAFF\u2600-\u27BF\uFE0F]")
     for path in list(APP.rglob("*.py")) + list(APP.rglob("*.toml")):
