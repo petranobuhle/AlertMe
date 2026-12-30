@@ -147,7 +147,7 @@ def test_only_our_own_small_pictures():
 
 def test_website_pictures_are_not_ignored_by_git():
     # .gitignore once had "images/", which also hid app/static/images: the site went online without pictures
-    pictures = [str(p.relative_to(PROJECT)) for p in (APP / "static" / "images").glob("*.webp")]
+    pictures = [str(p.relative_to(PROJECT)) for p in (APP / "static").rglob("*") if p.is_file()]
     ignored = subprocess.run(["git", "check-ignore", *pictures], cwd=PROJECT, capture_output=True, text=True)
     assert pictures and ignored.stdout.strip() == "", ignored.stdout
 
@@ -449,7 +449,7 @@ def button(at: AppTest, label: str):
 def sign_in(at: AppTest, consent: bool = True, start: str = "nav_sign_in") -> AppTest:
     """Continue as a guest (name, role, district)."""
     at.button(key=start).click().run()  # homepage -> sign-in form
-    at.segmented_control(key="auth_mode").set_value("guest").run()
+    at.button(key="go_guest").click().run()
     at.text_input[0].set_value("Tendai Moyo")
     at.selectbox[0].set_value("Small-scale farmer")
     at.selectbox[1].set_value("Makoni")
@@ -463,8 +463,7 @@ EMAIL, PASSWORD = "tendai@example.com", "veld-fire-2026"
 
 def create_account(at: AppTest, email: str = EMAIL, password: str = PASSWORD, again: str | None = None,
                    consent: bool = True) -> AppTest:
-    at.button(key="nav_sign_in").click().run()
-    at.segmented_control(key="auth_mode").set_value("create").run()
+    at.button(key="cta_start").click().run()  # "Get started" opens Create account
     for box, value in zip(at.text_input, ["Tendai Moyo", email, password, password if again is None else again]):
         box.set_value(value)
     at.selectbox[0].set_value("AGRITEX extension officer")
@@ -484,17 +483,43 @@ def account_sign_in(at: AppTest, email: str = EMAIL, password: str = PASSWORD) -
 def test_sign_in_page_starts_on_email_and_password():
     at = public_app()
     at.button(key="nav_sign_in").click().run()
-    assert at.segmented_control(key="auth_mode").value == "signin"
+    assert at.session_state["auth_mode"] == "signin"
     assert [b.label for b in at.text_input] == ["Email", "Password"]
+    assert at.button(key="go_create") and at.button(key="go_guest")
     proto = at.text_input[1].proto
     assert proto.type == proto.PASSWORD  # dots, not letters
+
+
+def test_get_started_opens_create_account_and_log_in_link_switches_back():
+    at = public_app()
+    at.button(key="cta_start").click().run()
+    assert any("Create your account" in m.value for m in at.markdown)
+    assert at.text_input[0].label == "Your name"
+    at.button(key="go_signin").click().run()  # "Have an account? Log in"
+    assert any("Welcome back" in m.value for m in at.markdown)
+    assert [b.label for b in at.text_input] == ["Email", "Password"]
+    at.button(key="go_guest").click().run()
+    assert any("Continue as a guest" in m.value for m in at.markdown)
+    at.button(key="go_email").click().run()
+    assert at.session_state["auth_mode"] == "signin"
+
+
+def test_sign_in_page_fonts_are_stored_in_the_app():
+    import app_ui as ui
+    fonts = APP / "static" / "fonts"
+    for name in ["inter-latin.woff2", "inter-tight-latin.woff2"]:
+        data = (fonts / name).read_bytes()
+        assert data[:4] == b"wOF2" and len(data) < 100_000, name
+        assert f"{ui.FONTS}/{name}" in ui.CSS
+    assert "SIL Open Font License" in (fonts / "OFL.txt").read_text(encoding="utf-8")
+    assert "fonts.googleapis" not in ui.CSS  # no request to Google for every visitor
 
 
 def test_create_account_then_sign_in_with_email_and_password():
     at = create_account(public_app())
     assert not at.exception
     assert any("account is ready" in s.value for s in at.success)
-    assert at.segmented_control(key="auth_mode").value == "signin"
+    assert at.session_state["auth_mode"] == "signin"
     assert at.text_input(key="signin_email").value == EMAIL  # filled in for them
     assert app_storage.MEMORY.rows["sign_ins"] == []  # not signed in until they sign in
 
@@ -512,7 +537,7 @@ def test_existing_email_is_told_it_already_has_an_account():
     at.button(key="back_home").click().run()
     at = create_account(at, password="another-password")
     assert any("already have an account" in i.value for i in at.info)
-    assert at.segmented_control(key="auth_mode").value == "signin"
+    assert at.session_state["auth_mode"] == "signin"
     assert at.text_input(key="signin_email").value == EMAIL
     assert len(app_storage.MEMORY_AUTH.users) == 1
 

@@ -15,6 +15,7 @@ from zoneinfo import ZoneInfo
 
 import pydeck as pdk
 import streamlit as st
+import streamlit.components.v1 as components
 
 import app_logic as logic
 from app_common import auth, privacy_salt, save
@@ -74,6 +75,7 @@ def icon(name: str, size: int = 20, colour: str = "currentColor") -> str:
 
 # --- pictures (AI-generated illustrations; originals in images/, small copies in app/static/images/) ---
 STATIC = "app/static/images"  # URL path where Streamlit serves app/static/images
+FONTS = "app/static/fonts"
 PICTURES = {  # file name -> alt text (what the picture shows, for people who can't see it)
     "hero": "Illustration: dry savanna grassland at sunset with trees, granite hills and distant smoke",
     "banner": "Illustration: dry grassland and trees at sunset",
@@ -136,7 +138,52 @@ section[data-testid="stSidebar"] [data-testid="stPageLink"] a:hover {{ backgroun
              display: inline-flex; align-items: center; justify-content: center; font-weight: 700; }}
 .am-user small {{ display: block; opacity: .8; font-size: .78rem; }}
 
-.st-key-card_signin {{ max-width: 640px; }}
+/* sign-in page: two panels, Inter / Inter Tight fonts stored in app/static/fonts (OFL licence) */
+@font-face {{ font-family: "Inter"; font-style: normal; font-weight: 400 700; font-display: swap;
+  src: url("{FONTS}/inter-latin.woff2") format("woff2"); }}
+@font-face {{ font-family: "Inter Tight"; font-style: normal; font-weight: 600 800; font-display: swap;
+  src: url("{FONTS}/inter-tight-latin.woff2") format("woff2"); }}
+.st-key-authpage :not([data-testid="stIconMaterial"]):not(.material-symbols-rounded) {{
+  font-family: "Inter", "Source Sans Pro", sans-serif; }}
+.st-key-authbar {{ background: #fff; border-radius: 999px; padding: .55rem 1.4rem; }}
+.st-key-authbar .am-logo {{ margin: 0; color: {INK}; }}
+.st-key-authbar .stButton button p {{ color: {GREEN_2}; font-weight: 600; }}
+.st-key-authcard {{ background: #fff; border-radius: 28px; padding: 2.6rem 2.8rem 2rem 2.8rem;
+  margin-top: .8rem; box-shadow: 0 1px 2px rgba(0,0,0,.04); }}
+.st-key-authpage h1.am-auth-title {{ font-family: "Inter Tight", "Inter", sans-serif !important; font-weight: 800;
+  font-size: 2.6rem; line-height: 1.05; letter-spacing: -0.035em; color: {INK}; padding: 0; margin: 0 0 .5rem 0; }}
+.am-auth-sub {{ color: {MUTED}; font-size: 1.08rem; margin-bottom: 1.2rem; }}
+.st-key-authpage [data-testid="stTextInputRootElement"], .st-key-authpage [data-baseweb="input"],
+.st-key-authpage [data-baseweb="select"] > div {{ border-radius: 999px !important; }}
+.st-key-authpage [data-testid="stTextInputRootElement"] input {{ padding-left: 1.1rem; min-height: 2.9rem; }}
+.st-key-authpage [data-testid="stSelectbox"] [role="group"] {{ border-radius: 999px !important;
+  padding-left: .6rem; padding-right: .5rem; }}
+.st-key-go_create, .st-key-go_signin {{ display: flex; justify-content: flex-end; }}
+.st-key-authpage [data-testid="stFormSubmitButton"] button, .st-key-go_guest button,
+.st-key-go_email button {{ border-radius: 999px; min-height: 3.1rem; font-size: 1.05rem; }}
+.st-key-go_guest button, .st-key-go_email button {{ background: #eceee6; border: none; color: {INK}; }}
+.st-key-go_guest button p, .st-key-go_email button p {{ font-weight: 600; font-size: 1.02rem; }}
+.am-or {{ display: flex; align-items: center; gap: .9rem; color: {MUTED}; margin: .9rem 0 .4rem 0; }}
+.am-or::before, .am-or::after {{ content: ""; flex: 1; border-top: 1px solid {LINE}; }}
+.am-auth-side {{ background: {FOREST}; border-radius: 28px; padding: 2.8rem 2.6rem 2.4rem 2.6rem;
+  color: #fff; overflow: hidden; position: relative; }}
+.am-auth-side::before {{ content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: repeating-radial-gradient(circle at 110% -10%, transparent 0 46px,
+              rgba(255,255,255,.05) 47px 48px); }}
+.am-auth-side h2 {{ font-family: "Inter Tight", "Inter", sans-serif !important; font-weight: 800;
+  font-size: 3.3rem !important; line-height: 1.02; letter-spacing: -0.04em; color: #fff !important;
+  margin: 0 0 1rem 0; position: relative; }}
+.am-auth-side p {{ color: #dfe8e2; font-size: 1.08rem; position: relative; }}
+.am-auth-side .am-photo {{ border-radius: 20px; margin-top: 1.4rem; aspect-ratio: 4 / 3; position: relative;
+  box-shadow: 0 18px 40px rgba(0,0,0,.35); }}
+.am-auth-side small {{ color: #b9c8bf; display: block; margin-top: .7rem; position: relative; }}
+@media (max-width: 640px) {{
+  .st-key-authcard {{ padding: 1.6rem 1.2rem 1.2rem 1.2rem; border-radius: 22px; }}
+  .st-key-authpage h1.am-auth-title {{ font-size: 2rem; }}
+  .am-auth-side {{ padding: 1.8rem 1.4rem; }}
+  .am-auth-side h2 {{ font-size: 2.3rem !important; }}
+  .st-key-authbar {{ border-radius: 22px; padding: .5rem .9rem; }}
+}}
 
 /* forest-green top banner with greeting and district search */
 .st-key-banner {{ background: linear-gradient(90deg, rgba(21,59,45,.96) 0%, rgba(21,59,45,.85) 45%,
@@ -707,7 +754,6 @@ def _account_sign_in(auth, salt: str, provinces: dict) -> None:
         password = st.text_input("Password", type="password", autocomplete="current-password",
                                  max_chars=logic.MAX_PASSWORD)
         submitted = st.form_submit_button("Sign in", type="primary", width="stretch")
-    st.caption("New to AlertMe? Choose **Create account** above. No email? Choose **Continue as guest**.")
     if not submitted:
         return
     if _too_many_failed_sign_ins():
@@ -780,7 +826,6 @@ def _create_account(auth, districts) -> None:
 
 def _guest(salt: str, districts) -> None:
     provinces = dict(zip(districts["district"], districts["province"]))
-    st.caption("No email needed. AlertMe won't remember you next time.")
     with st.form("sign_in", border=False):
         name = st.text_input("Your name", max_chars=logic.MAX_NAME)
         role = st.selectbox("Your role", logic.ROLES, index=None, placeholder="Choose your role")
@@ -798,6 +843,27 @@ def _guest(salt: str, districts) -> None:
             _start(logic.tester_key(name, district, salt), name.strip(), role, district)
 
 
+AUTH_TEXT = {
+    "signin": ("Welcome back", "Sign in with your email and password."),
+    "create": ("Create your account", "Free. Get this week's fire risk for your district."),
+    "guest": ("Continue as a guest", "No email needed. AlertMe won't remember you next time."),
+}
+
+
+def set_auth_mode(mode: str) -> None:
+    st.session_state.auth_mode = mode
+    st.session_state.scroll_top = True
+
+
+SCROLL_TOP = """<script>
+const doc = window.parent.document;
+for (const s of ['[data-testid="stMain"]', '[data-testid="stAppViewContainer"]', 'section.main']) {
+  const el = doc.querySelector(s); if (el) el.scrollTo(0, 0);
+}
+window.parent.scrollTo(0, 0);
+</script>"""
+
+
 def sign_in_form() -> None:
     salt = privacy_salt()
     if salt is None:
@@ -812,26 +878,47 @@ def sign_in_form() -> None:
         state.signin_email = state.pop("signin_email_next", "")
     if state.get("auth_mode") not in AUTH_MODES:
         state.auth_mode = "signin"
+    mode = state.auth_mode
+    if state.pop("scroll_top", False):
+        components.html(SCROLL_TOP, height=0)
 
-    st.button("← Back to the homepage", key="back_home",
-              on_click=lambda: st.session_state.update(signing_in=False, after_sign_in=None))
-    form_col, picture_col = st.columns([3, 2], gap="large")
-    with picture_col:
-        st.markdown(picture("homestead"), unsafe_allow_html=True)
-        st.caption("Protect homes, fields and grazing land from veld fires.")
+    with st.container(key="authpage"):
+        form_col, side_col = st.columns([1, 1.05], gap="large")
     with form_col:
-        st.markdown("## Welcome to AlertMe")
-        st.caption("Weekly veld fire risk for Zimbabwe, from NASA satellite and weather data.")
-        mode = st.segmented_control("How do you want to continue?", list(AUTH_MODES), required=True,
-                                    format_func=AUTH_MODES.get, key="auth_mode", label_visibility="collapsed")
-        note = state.pop("auth_note", None)
-        if note:
-            (st.success if note[0] == "success" else st.info)(note[1])
-        signin_card = st.container(key="card_signin")
-    with signin_card:
-        if mode == "create":
-            _create_account(auth(), districts)
-        elif mode == "guest":
-            _guest(salt, districts)
-        else:
-            _account_sign_in(auth(), salt, provinces)
+        with st.container(key="authbar"):
+            left, right = st.columns([1, 1.3], vertical_alignment="center")
+            left.markdown(LOGO_HTML.replace("<small>Zimbabwe Veld Fire Risk</small>", ""), unsafe_allow_html=True)
+            if mode == "signin":
+                right.button("New here? Create account", key="go_create", type="tertiary",
+                             on_click=set_auth_mode, args=("create",))
+            else:
+                right.button("Have an account? Log in", key="go_signin", type="tertiary",
+                             on_click=set_auth_mode, args=("signin",))
+        st.button("← Back to the homepage", key="back_home", type="tertiary",
+                  on_click=lambda: st.session_state.update(signing_in=False, after_sign_in=None))
+        with st.container(key="authcard"):
+            title, subtitle = AUTH_TEXT[mode]
+            st.markdown(f"<h1 class='am-auth-title'>{title}</h1><div class='am-auth-sub'>{subtitle}</div>",
+                        unsafe_allow_html=True)
+            note = state.pop("auth_note", None)
+            if note:
+                (st.success if note[0] == "success" else st.info)(note[1])
+            if mode == "guest":
+                _guest(salt, districts)
+                st.markdown("<div class='am-or'>or</div>", unsafe_allow_html=True)
+                st.button("Use my email instead", key="go_email", width="stretch",
+                          on_click=set_auth_mode, args=("signin",))
+            else:
+                st.button("Continue as a guest (no email needed)", key="go_guest", width="stretch",
+                          on_click=set_auth_mode, args=("guest",))
+                st.markdown("<div class='am-or'>or with your email</div>", unsafe_allow_html=True)
+                if mode == "create":
+                    _create_account(auth(), districts)
+                else:
+                    _account_sign_in(auth(), salt, provinces)
+    with side_col:
+        st.markdown(
+            "<div class='am-auth-side'><h2>Know the risk.<br>Protect your land.</h2>"
+            "<p>Every Monday, AlertMe shows where veld fires are likely in the coming week, from NASA "
+            "satellite and weather data.</p>"
+            f"{picture('fireguard')}<small>{PICTURE_NOTE}</small></div>", unsafe_allow_html=True)

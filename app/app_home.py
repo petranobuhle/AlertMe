@@ -29,8 +29,10 @@ USERS = [  # (picture, title, text)
 ]
 
 
-def go_sign_in(after: str | None = None) -> None:
+def go_sign_in(after: str | None = None, mode: str = "signin") -> None:
     st.session_state.signing_in = True
+    st.session_state.auth_mode = mode  # "create" for Get started
+    st.session_state.scroll_top = True  # open the sign-in page at its top
     if after:
         st.session_state.after_sign_in = after
 
@@ -151,7 +153,8 @@ def landing() -> None:
         a.markdown("<h3>See your district's fire risk this week</h3>"
                    "<p>Sign in with your name, role and district to see your alert and give feedback.</p>",
                    unsafe_allow_html=True)
-        b.button("Get started", key="cta_start", type="primary", on_click=go_sign_in, width="stretch")
+        b.button("Get started", key="cta_start", type="primary", on_click=go_sign_in,
+                 args=(None, "create"), width="stretch")
 
     footer(info)
 

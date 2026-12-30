@@ -37,7 +37,6 @@ if not st.session_state.get("visit_logged"):  # count one visit per browser sess
 
 if "tester" not in st.session_state:  # visitors: public homepage, or the sign-in form
     if st.session_state.get("signing_in"):
-        home.top_nav(home=False)
         ui.sign_in_form()
     else:
         home.landing()
