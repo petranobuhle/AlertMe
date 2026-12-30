@@ -137,8 +137,6 @@ def test_only_our_own_small_pictures():
     assert sorted(p.name for p in pictures) == sorted(f"{name}.webp" for name in app_ui.PICTURES)
     assert all(p.parent == folder and p.stat().st_size < 250_000 for p in pictures)  # fast on slow phones
     assert all(len(alt) > 20 and alt.startswith("Illustration") for alt in app_ui.PICTURES.values())
-    assert "AI-generated illustrations" in app_ui.PICTURE_NOTE
-    assert "PICTURE_NOTE" in (APP / "app_home.py").read_text(encoding="utf-8") and app_home.footer
     assert len(app_ui.CSS.encode()) < 30_000  # no pictures hidden inside the style sheet
     for path in APP.rglob("*.py"):
         assert not re.search(r"https?://\S+\.(png|jpe?g|webp|gif)", path.read_text(encoding="utf-8")), path
@@ -150,6 +148,19 @@ def test_website_pictures_are_not_ignored_by_git():
     pictures = [str(p.relative_to(PROJECT)) for p in (APP / "static").rglob("*") if p.is_file()]
     ignored = subprocess.run(["git", "check-ignore", *pictures], cwd=PROJECT, capture_output=True, text=True)
     assert pictures and ignored.stdout.strip() == "", ignored.stdout
+
+
+def test_contact_email_and_copyright_are_shown_and_no_placeholders_left():
+    import app_ui as ui
+    for path in list(APP.rglob("*.py")) + list(APP.rglob("*.md")):
+        assert "[CONTACT DETAILS]" not in path.read_text(encoding="utf-8"), path
+    at = public_app()
+    page = " ".join(m.value for m in at.markdown)
+    assert ui.CONTACT_LINK in page and ui.COPYRIGHT in page  # homepage footer
+    at.button(key="nav_sign_in").click().run()
+    assert ui.COPYRIGHT in " ".join(m.value for m in at.markdown)  # sign-in page
+    at = sign_in(public_app())
+    assert any(ui.COPYRIGHT in m.value for m in at.sidebar.markdown)  # every signed-in page
 
 
 def test_no_emojis_in_the_website():

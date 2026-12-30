@@ -86,7 +86,9 @@ PICTURES = {  # file name -> alt text (what the picture shows, for people who ca
     "extension-officer": "Illustration: an extension officer talking with farmers under a tree",
     "homestead": "Illustration: a rural homestead with thatched huts and a cleared fireguard around it",
 }
-PICTURE_NOTE = "Pictures are AI-generated illustrations, not photos of real places or events."
+CONTACT = "pn.mahwadu.dev@gmail.com"
+CONTACT_LINK = f"<a href='mailto:{CONTACT}'>{CONTACT}</a>"
+COPYRIGHT = "© 2026 petranobuhle. All rights reserved."
 
 
 def picture(name: str, css_class: str = "am-photo") -> str:
@@ -316,6 +318,7 @@ section[data-testid="stSidebar"] [data-testid="stPageLink"] a:hover {{ backgroun
 .st-key-footer {{ background: {FOREST}; border-radius: {RADIUS}; padding: 1.6rem 1.8rem 1rem 1.8rem; color: #dfe8e2; }}
 .st-key-footer * {{ color: #dfe8e2; }}
 .st-key-footer b {{ color: #fff; }}
+.am-copyright {{ font-size: .75rem; opacity: .7; margin-top: 1.6rem; }}
 .am-disclaimer {{ border-top: 1px solid rgba(255,255,255,.18); padding-top: .8rem; margin-top: .6rem; font-size: .85rem; }}
 .am-weather-4 {{ grid-template-columns: repeat(4, 1fr); }}
 
@@ -497,6 +500,7 @@ def sidebar(current: str | None, tester: dict | None, alert_count: int) -> None:
                 f"<small>{html.escape(tester['role'])}, {html.escape(tester['district'])}</small></div></div>",
                 unsafe_allow_html=True,
             )
+        st.markdown(f"<div class='am-copyright'>{COPYRIGHT}</div>", unsafe_allow_html=True)
 
 
 def bottom_nav(current: str) -> None:
@@ -717,7 +721,7 @@ MAX_FAILED_SIGN_INS, FAILED_WINDOW_S = 5, 300
 PRIVACY_TEXT = (
     "**What we collect and why:** your name, role and district, which pages you open, and your "
     "feedback. We use it only to improve this test of AlertMe. Your name is never shown in reports "
-    "or downloads. You can ask us to delete your data at any time: [CONTACT DETAILS]."
+    f"or downloads. You can ask us to delete your data at any time: {CONTACT}."
 )
 ACCOUNT_PRIVACY = (" If you create an account, your email and password are kept by our sign-in service "
                    "(Supabase). Your password is stored only in scrambled form: nobody, including us, can read it.")
@@ -769,7 +773,7 @@ def _account_sign_in(auth, salt: str, provinces: dict) -> None:
         profile = result.profile
         name, role, district = str(profile.get("name", "")).strip(), profile.get("role"), profile.get("district")
         if logic.sign_in_errors(name, role, district, True) or district not in provinces:
-            st.error("Your account is missing your name, role or district. Please contact us: [CONTACT DETAILS].")
+            st.error(f"Your account is missing your name, role or district. Please contact us: {CONTACT}.")
             return
         _start(logic.account_key(result.user_id, salt), name, role, district, result.email)
         return
@@ -921,4 +925,4 @@ def sign_in_form() -> None:
             "<div class='am-auth-side'><h2>Know the risk.<br>Protect your land.</h2>"
             "<p>Every Monday, AlertMe shows where veld fires are likely in the coming week, from NASA "
             "satellite and weather data.</p>"
-            f"{picture('fireguard')}<small>{PICTURE_NOTE}</small></div>", unsafe_allow_html=True)
+            f"{picture('fireguard')}<small>{COPYRIGHT}</small></div>", unsafe_allow_html=True)

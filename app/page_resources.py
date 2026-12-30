@@ -28,8 +28,7 @@ with ui.card("datasources"):
         "- [NASA FIRMS](https://firms.modaps.eosdis.nasa.gov/): satellite fire detections.\n"
         "- [NASA POWER](https://power.larc.nasa.gov/): daily weather (temperature, humidity, wind, rain).\n"
         "- [geoBoundaries](https://www.geoboundaries.org/): district boundaries (CC BY 3.0 IGO).\n"
-        f"- Forecast files last updated {logic.nice_date(info['generated'])}.\n"
-        f"- {ui.PICTURE_NOTE}")
+        f"- Forecast files last updated {logic.nice_date(info['generated'])}.")
 
 with ui.card("help"):
     ui.card_title("Who to contact about fires")

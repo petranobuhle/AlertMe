@@ -13,7 +13,6 @@ import streamlit as st
 import app_logic as logic
 import app_ui as ui
 
-CONTACT = "[CONTACT DETAILS]"  # Petra: put the team's contact details here (also used on the sign-in page)
 
 STEPS = [
     ("satellite", "Monitor", "NASA satellites detect fires and hotspots every day."),
@@ -164,15 +163,16 @@ def footer(info: dict) -> None:
     with st.container(key="footer"):
         about, data, privacy = st.columns(3, gap="large")
         about.markdown(f"{ui.LOGO_HTML}<p>A student project testing weekly veld-fire warnings for Zimbabwe.</p>"
-                       f"<p>Contact: {html.escape(CONTACT)}</p>", unsafe_allow_html=True)
+                       f"<p>Contact: {ui.CONTACT_LINK}</p>", unsafe_allow_html=True)
         data.markdown(
             "<b>Data</b><br>Fires: NASA FIRMS (VIIRS)<br>Weather: NASA POWER<br>"
             "Districts: geoBoundaries (CC BY 3.0 IGO)<br>"
             f"Forecast updated {logic.nice_date(info['generated'])}", unsafe_allow_html=True)
         privacy.markdown(
             "<b>Privacy</b><br>We store your name, role and district only if you sign in and agree, plus the pages "
-            "you open and your feedback. Names never appear in reports or downloads.", unsafe_allow_html=True)
+            "you open and your feedback. If you create an account, your email and a scrambled form of your "
+            "password are kept by our sign-in service. Names never appear in reports or downloads.", unsafe_allow_html=True)
         st.markdown(
             "<p class='am-disclaimer'>Forecasts are experimental. They show chances, not certainties, and must "
             "not be the only reason for deciding when to burn. Low risk: still follow the fire rules.<br>"
-            f"{ui.PICTURE_NOTE}</p>", unsafe_allow_html=True)
+            f"{ui.COPYRIGHT}</p>", unsafe_allow_html=True)

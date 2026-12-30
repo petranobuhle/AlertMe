@@ -89,8 +89,8 @@ Streamlit Cloud picks up the new files automatically.
 Edit `app/content/alert_sn.toml`: replace every `[PLACEHOLDER ...]`. Keep `{district}` and `{level}`
 where you want the district name and risk word to appear. The short card text at the top
 (`card_title`, `card_text`, `button`) was copied from the design: please check the Shona.
-Also replace `[CONTACT DETAILS]` in `app_ui.py` (sign-in form) with how testers can reach you to
-delete their data.
+The contact email (for testers who want their data deleted) and the copyright line are `CONTACT`
+and `COPYRIGHT` in `app_ui.py`.
 
 ## Tests
 
